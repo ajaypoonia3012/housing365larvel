@@ -1,0 +1,17 @@
+{
+  "name": "Housing365 — White-Glove Leasing Brokerage",
+  "short_name": "Housing365",
+  "description": "Full-cycle leasing execution for landlords, property managers, and institutional rental operators.",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#03234B",
+  "icons": [
+    { "src": "/icon", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" },
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "categories": ["business", "finance", "real-estate"],
+  "lang": "en-CA"
+}
