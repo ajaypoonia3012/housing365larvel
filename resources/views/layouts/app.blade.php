@@ -198,10 +198,6 @@
 
             <!-- Right CTAs -->
             <div class="hidden xl:flex items-center space-x-3">
-                <a href="{{ url('/admin') }}" class="text-xs font-semibold text-slate-600 hover:text-brand-cyan px-3 py-2 rounded-lg transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-lock text-[11px]"></i>
-                    <span>Admin</span>
-                </a>
                 <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/20 hover:bg-brand-cyan-hover transition">
                     <span>Talk to an Expert</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -210,7 +206,6 @@
 
             <!-- Mobile Hamburger Button -->
             <div class="xl:hidden flex items-center space-x-2">
-                <a href="{{ url('/admin') }}" class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-lg">Admin</a>
                 <button id="mobile-toggle-btn" class="p-2 text-slate-700 hover:text-brand-cyan focus:outline-none">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
@@ -375,7 +370,6 @@
                             <li><a href="{{ route('blog.index') }}" class="hover:text-white transition">Blog & News</a></li>
                             <li><a href="{{ route('reviews') }}" class="hover:text-white transition">Reviews</a></li>
                             <li><a href="{{ route('contact') }}" class="hover:text-white transition">Contact</a></li>
-                            <li><a href="{{ url('/admin') }}" class="text-brand-cyan font-semibold hover:underline">Admin Login</a></li>
                         </ul>
                     </div>
                 </div>
