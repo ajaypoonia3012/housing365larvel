@@ -98,6 +98,44 @@
                         {{ $settings['office_address'] ?? '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada' }}
                     </p>
                 </div>
+
+                <!-- Community & Social Channels -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm transition hover:shadow-md">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Connect on Social &amp; Community</h3>
+                    <p class="text-xs text-slate-500 mb-5 leading-relaxed">Follow our latest rental updates, tenant advisory bulletins, and community notices across networks.</p>
+                    
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="{{ $settings['nextdoor_url'] ?? 'https://nextdoor.com/agency-detail/ca/ontario/city-of-ontario/' }}" target="_blank" rel="noopener noreferrer" title="Nextdoor" class="inline-flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-emerald-700 transition">
+                            <svg class="w-4 h-4 fill-emerald-600" viewBox="0 0 180 180" aria-hidden="true" role="img">
+                                <path d="M71.2012 60.1136V48.2368H55.7597V69.8109L37.4592 81.3082L45.6741 94.385L55.8038 88.0231V131.784H124.4V88.0231L134.529 94.385L142.744 81.3082L90.1017 48.2368L71.2012 60.1136Z"/>
+                            </svg>
+                            <span>Nextdoor</span>
+                        </a>
+                        <a href="{{ $settings['linkedin_url'] ?? 'https://www.linkedin.com/company/housing365/' }}" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="inline-flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 hover:border-sky-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-sky-700 transition">
+                            <i class="fa-brands fa-linkedin-in text-[#0A66C2]"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="{{ $settings['instagram_url'] ?? 'https://instagram.com/housing365' }}" target="_blank" rel="noopener noreferrer" title="Instagram" class="inline-flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-rose-700 transition">
+                            <i class="fa-brands fa-instagram text-[#E4405F]"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="{{ $settings['facebook_url'] ?? 'https://facebook.com/housing365' }}" target="_blank" rel="noopener noreferrer" title="Facebook" class="inline-flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-blue-700 transition">
+                            <i class="fa-brands fa-facebook-f text-[#1877F2]"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="{{ $settings['x_url'] ?? 'https://x.com/housing365' }}" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="inline-flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-400 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition">
+                            <i class="fa-brands fa-x-twitter text-slate-900"></i>
+                            <span>X</span>
+                        </a>
+                        <a href="{{ $settings['tiktok_url'] ?? 'https://www.tiktok.com/@housing365' }}" target="_blank" rel="noopener noreferrer" title="TikTok" class="inline-flex items-center gap-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-400 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 transition">
+                            <i class="fa-brands fa-tiktok text-slate-900"></i>
+                            <span>TikTok</span>
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <!-- Right Form Column -->

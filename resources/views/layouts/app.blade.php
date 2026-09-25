@@ -306,11 +306,16 @@
 
                     <!-- Social Icons -->
                     <div class="mt-6 flex items-center gap-4 text-slate-400">
-                        <a href="{{ $settings['facebook_url'] ?? 'https://facebook.com/housing365' }}" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-facebook-f text-base"></i></a>
-                        <a href="{{ $settings['instagram_url'] ?? 'https://instagram.com/housing365' }}" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-instagram text-base"></i></a>
-                        <a href="{{ $settings['linkedin_url'] ?? 'https://www.linkedin.com/company/housing365/' }}" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-linkedin-in text-base"></i></a>
-                        <a href="{{ $settings['tiktok_url'] ?? 'https://www.tiktok.com/@housing365' }}" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-tiktok text-base"></i></a>
-                        <a href="{{ $settings['x_url'] ?? 'https://x.com/housing365' }}" target="_blank" class="hover:text-brand-cyan transition"><i class="fa-brands fa-x-twitter text-base"></i></a>
+                        <a href="{{ $settings['facebook_url'] ?? 'https://facebook.com/housing365' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="hover:text-brand-cyan transition"><i class="fa-brands fa-facebook-f text-base"></i></a>
+                        <a href="{{ $settings['instagram_url'] ?? 'https://instagram.com/housing365' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="hover:text-brand-cyan transition"><i class="fa-brands fa-instagram text-base"></i></a>
+                        <a href="{{ $settings['linkedin_url'] ?? 'https://www.linkedin.com/company/housing365/' }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="hover:text-brand-cyan transition"><i class="fa-brands fa-linkedin-in text-base"></i></a>
+                        <a href="{{ $settings['tiktok_url'] ?? 'https://www.tiktok.com/@housing365' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="hover:text-brand-cyan transition"><i class="fa-brands fa-tiktok text-base"></i></a>
+                        <a href="{{ $settings['x_url'] ?? 'https://x.com/housing365' }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)" class="hover:text-brand-cyan transition"><i class="fa-brands fa-x-twitter text-base"></i></a>
+                        <a href="{{ $settings['nextdoor_url'] ?? 'https://nextdoor.com/agency-detail/ca/ontario/city-of-ontario/' }}" target="_blank" rel="noopener noreferrer" aria-label="Nextdoor" title="Nextdoor" class="hover:text-brand-cyan transition inline-flex items-center">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 180 180" aria-hidden="true" role="img">
+                                <path d="M71.2012 60.1136V48.2368H55.7597V69.8109L37.4592 81.3082L45.6741 94.385L55.8038 88.0231V131.784H124.4V88.0231L134.529 94.385L142.744 81.3082L90.1017 48.2368L71.2012 60.1136Z"/>
+                            </svg>
+                        </a>
                     </div>
                 </div>
 

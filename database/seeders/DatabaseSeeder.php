@@ -93,6 +93,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'linkedin_url', 'value' => 'https://www.linkedin.com/company/housing365/', 'group' => 'social', 'label' => 'LinkedIn'],
             ['key' => 'tiktok_url', 'value' => 'https://www.tiktok.com/@housing365', 'group' => 'social', 'label' => 'TikTok'],
             ['key' => 'x_url', 'value' => 'https://x.com/housing365', 'group' => 'social', 'label' => 'X / Twitter'],
+            ['key' => 'nextdoor_url', 'value' => 'https://nextdoor.com/agency-detail/ca/ontario/city-of-ontario/', 'group' => 'social', 'label' => 'Nextdoor'],
             ['key' => 'footer_copyright', 'value' => '© 2026 Housing365 Inc. All rights reserved.', 'group' => 'brand', 'label' => 'Copyright'],
         ];
 
