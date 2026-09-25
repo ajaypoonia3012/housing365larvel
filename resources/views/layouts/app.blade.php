@@ -6,6 +6,37 @@
     <title>@yield('title', 'Housing365 | Stress-Free Property Ownership, Higher Returns across Canada and the US')</title>
     <meta name="description" content="@yield('meta_description', 'Full-service leasing and property management company delivering end-to-end leasing execution for landlords, property managers, and institutional rental operators across Canada and the United States.')">
 
+    {{-- Google Search Console Site Verification --}}
+    @php
+        $gscCode = \App\Models\Setting::get('google_search_console_code');
+        $gaId = \App\Models\Setting::get('google_analytics_id');
+        $customScript = \App\Models\Setting::get('google_analytics_script');
+    @endphp
+    @if(!empty($gscCode))
+        @if(str_contains($gscCode, '<meta'))
+            {!! $gscCode !!}
+        @else
+            <meta name="google-site-verification" content="{{ trim($gscCode) }}">
+        @endif
+    @endif
+
+    {{-- Google Analytics (GA4) --}}
+    @if(!empty($gaId))
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ trim($gaId) }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '{{ trim($gaId) }}');
+        </script>
+    @endif
+
+    {{-- Custom Header / Analytics Scripts --}}
+    @if(!empty($customScript))
+        {!! $customScript !!}
+    @endif
+
     <!-- Favicon and App Icons -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
@@ -101,19 +132,23 @@
                     </button>
                     <div class="absolute left-0 top-full pt-1.5 hidden group-hover:block z-50">
                         <div class="min-w-[280px] bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-1">
-                            <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
-                                <span class="font-semibold text-sm text-[#0B1D3A] block">Owner Hub</span>
-                                <span class="text-xs text-slate-500 block">Landlord and operator command centre</span>
+                            <a href="{{ route('owners') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
+                                <span class="font-semibold text-sm text-[#0B1D3A] block">Landlord &amp; Owner Hub</span>
+                                <span class="text-xs text-slate-500 block">Command centre for property owners</span>
                             </a>
-                            <a href="{{ route('pricing') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ route('property-managers') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
+                                <span class="font-semibold text-sm text-[#0B1D3A] block">Property Managers</span>
+                                <span class="text-xs text-slate-500 block">White-label leasing-as-a-service</span>
+                            </a>
+                            <a href="{{ route('portal-and-technology') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
+                                <span class="font-semibold text-sm text-[#0B1D3A] block">Portal &amp; Technology</span>
+                                <span class="text-xs text-slate-500 block">Owner analytics and reporting dashboard</span>
+                            </a>
+                            <a href="{{ route('pricing') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Pricing</span>
                                 <span class="text-xs text-slate-500 block">Transparent leasing fees, no monthly lock-in</span>
                             </a>
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
-                                <span class="font-semibold text-sm text-[#0B1D3A] block">Portal & Technology</span>
-                                <span class="text-xs text-slate-500 block">Owner portal and reporting tools</span>
-                            </a>
-                            <a href="{{ route('reviews') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ route('reviews') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Reviews</span>
                                 <span class="text-xs text-slate-500 block">See what landlords say about Housing365</span>
                             </a>
@@ -129,13 +164,17 @@
                     </button>
                     <div class="absolute left-0 top-full pt-1.5 hidden group-hover:block z-50">
                         <div class="min-w-[280px] bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-1">
-                            <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ route('tenants') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Tenant Hub</span>
                                 <span class="text-xs text-slate-500 block">Everything renters need in one place</span>
                             </a>
-                            <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Browse Properties</span>
                                 <span class="text-xs text-slate-500 block">Current verified rental listings</span>
+                            </a>
+                            <a href="{{ url('/services/tenant-insurance') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
+                                <span class="font-semibold text-sm text-[#0B1D3A] block">Tenant Insurance</span>
+                                <span class="text-xs text-slate-500 block">Mandatory and contents coverage</span>
                             </a>
                         </div>
                     </div>
@@ -148,70 +187,43 @@
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
                     </button>
                     <div class="absolute left-0 top-full pt-1.5 hidden group-hover:block z-50">
-                        <div class="min-w-[300px] bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-1">
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                        <div class="min-w-[320px] bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-1">
+                            <a href="{{ url('/services/tenant-placement') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Tenant Placement</span>
                                 <span class="text-xs text-slate-500 block">Marketing, showings, and lease signing</span>
                             </a>
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ url('/services/leasing-services') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Leasing Services</span>
                                 <span class="text-xs text-slate-500 block">Full-service leasing for owners</span>
                             </a>
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ url('/services/tenant-screening') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Tenant Screening</span>
-                                <span class="text-xs text-slate-500 block">Multi-step applicant verification</span>
+                                <span class="text-xs text-slate-500 block">75-point applicant verification</span>
                             </a>
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
+                            <a href="{{ url('/services/rent-guarantee') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
                                 <span class="font-semibold text-sm text-[#0B1D3A] block">Rent Guarantee</span>
                                 <span class="text-xs text-slate-500 block">Protection against missed payments</span>
                             </a>
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
-                                <span class="font-semibold text-sm text-[#0B1D3A] block">Tenant Insurance</span>
-                                <span class="text-xs text-slate-500 block">Coverage for renters and units</span>
+                            <a href="{{ url('/services/institutional-lease-up') }}" class="block px-3 py-2 rounded-lg hover:bg-brand-cyan/5 transition">
+                                <span class="font-semibold text-sm text-[#0B1D3A] block">Institutional Lease-Up</span>
+                                <span class="text-xs text-slate-500 block">High-velocity multi-family lease-up</span>
                             </a>
-                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
-                                <span class="font-semibold text-sm text-[#0B1D3A] block">Tenant Guarantor</span>
-                                <span class="text-xs text-slate-500 block">Co-signer support for applicants</span>
+                            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg bg-slate-50 hover:bg-brand-cyan/10 transition mt-1 text-center">
+                                <span class="font-bold text-xs uppercase tracking-wider text-brand-cyan block">View All 14 Services &rarr;</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
+                <a href="{{ route('properties.index') }}" class="px-3 py-2 rounded-lg text-brand-navy/75 hover:text-brand-navy hover:bg-slate-100 transition">Properties</a>
                 <a href="{{ route('locations') }}" class="px-3 py-2 rounded-lg text-brand-navy/75 hover:text-brand-navy hover:bg-slate-100 transition">Locations</a>
                 <a href="{{ route('pricing') }}" class="px-3 py-2 rounded-lg text-brand-navy/75 hover:text-brand-navy hover:bg-slate-100 transition">Pricing</a>
-                
-                <!-- Resources Dropdown -->
-                <div class="relative group">
-                    <button class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-brand-navy/75 hover:text-brand-navy hover:bg-slate-100 transition">
-                        <span>Resources</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
-                    </button>
-                    <div class="absolute left-0 top-full pt-1.5 hidden group-hover:block z-50">
-                        <div class="min-w-[260px] bg-white rounded-xl shadow-xl border border-slate-100 p-2 space-y-1">
-                            <a href="{{ route('blog.index') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
-                                <span class="font-semibold text-sm text-[#0B1D3A] block">Blog</span>
-                                <span class="text-xs text-slate-500 block">Insights for serious rental operators</span>
-                            </a>
-                            <a href="{{ route('blog.index') }}" class="block px-3 py-2 rounded-lg hover:bg-emerald-50 transition">
-                                <span class="font-semibold text-sm text-[#0B1D3A] block">News</span>
-                                <span class="text-xs text-slate-500 block">Press, announcements, and milestones</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
                 <a href="{{ route('about') }}" class="px-3 py-2 rounded-lg text-brand-navy/75 hover:text-brand-navy hover:bg-slate-100 transition">About</a>
                 <a href="{{ route('contact') }}" class="px-3 py-2 rounded-lg text-brand-navy/75 hover:text-brand-navy hover:bg-slate-100 transition">Contact</a>
             </nav>
 
             <!-- Right CTAs -->
             <div class="hidden xl:flex items-center space-x-3">
-                <a href="{{ $settings['nextdoor_url'] ?? 'https://nextdoor.com/agency-detail/ca/ontario/city-of-ontario/' }}" target="_blank" rel="noopener noreferrer" title="Nextdoor Ontario Agency" class="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/80 px-3 py-2 text-xs font-bold uppercase tracking-wider text-brand-navy hover:text-brand-cyan hover:border-brand-cyan/40 hover:bg-white shadow-sm transition">
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 34 30" aria-hidden="true" role="img">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M4 10.2C4 8 4.2 6.5 4.8 5.7C5.4 4.9 6.6 4.6 8.5 4.6C10.2 4.6 11 5.3 11.4 7.2C12.8 5.4 15.6 4 19.8 4C26.5 4 30 7.8 30 14V26H24.5V14.6C24.5 10.8 22.8 8.6 19.2 8.6C15.2 8.6 13.5 11.2 13.5 15.4V26H8V13.8C8 12.2 7.4 10.8 5.8 11.2C4.7 11.5 4 11 4 10.2Z"/>
-                    </svg>
-                    <span>Nextdoor</span>
-                </a>
                 <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/20 hover:bg-brand-cyan-hover transition">
                     <span>Talk to an Expert</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -229,19 +241,18 @@
         <!-- Mobile Drawer -->
         <div id="mobile-drawer" class="hidden xl:hidden border-t border-slate-100 bg-white px-4 py-4 space-y-2 text-sm font-medium">
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Home</a>
-            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Services</a>
-            <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Properties & Rentals</a>
+            <a href="{{ route('owners') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-bold text-brand-navy">Landlords &amp; Owners</a>
+            <a href="{{ route('tenants') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-bold text-brand-navy">Tenants &amp; Renters</a>
+            <a href="{{ route('property-managers') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-bold text-brand-navy">Property Managers</a>
+            <a href="{{ route('portal-and-technology') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Portal &amp; Technology</a>
+            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Services (14 Sub-Services)</a>
+            <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Properties &amp; Rentals</a>
             <a href="{{ route('locations') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Locations</a>
+            <a href="{{ url('/us') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">U.S. Expansion Markets</a>
             <a href="{{ route('pricing') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Pricing</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">About</a>
             <a href="{{ route('reviews') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Reviews</a>
             <a href="{{ route('blog.index') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Blog</a>
-            <a href="{{ $settings['nextdoor_url'] ?? 'https://nextdoor.com/agency-detail/ca/ontario/city-of-ontario/' }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">
-                <svg class="w-4 h-4 fill-brand-navy" viewBox="0 0 34 30" aria-hidden="true" role="img">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M4 10.2C4 8 4.2 6.5 4.8 5.7C5.4 4.9 6.6 4.6 8.5 4.6C10.2 4.6 11 5.3 11.4 7.2C12.8 5.4 15.6 4 19.8 4C26.5 4 30 7.8 30 14V26H24.5V14.6C24.5 10.8 22.8 8.6 19.2 8.6C15.2 8.6 13.5 11.2 13.5 15.4V26H8V13.8C8 12.2 7.4 10.8 5.8 11.2C4.7 11.5 4 11 4 10.2Z"/>
-                </svg>
-                <span>Nextdoor Community</span>
-            </a>
             <a href="{{ route('contact') }}" class="block px-3 py-2.5 rounded-xl bg-brand-cyan text-white text-center font-bold mt-2">Talk to an Expert</a>
         </div>
     </header>
@@ -336,14 +347,14 @@
                     <div>
                         <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan">Core Services</h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Tenant Placement</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Leasing Services</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Tenant Screening</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Rent Guarantee</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Tenant Insurance</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Tenant Guarantor</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Rental Preparation</a></li>
-                            <li><a href="{{ route('services') }}" class="hover:text-white transition">Portal & Technology</a></li>
+                            <li><a href="{{ url('/services/tenant-placement') }}" class="hover:text-white transition">Tenant Placement</a></li>
+                            <li><a href="{{ url('/services/leasing-services') }}" class="hover:text-white transition">Leasing Services</a></li>
+                            <li><a href="{{ url('/services/tenant-screening') }}" class="hover:text-white transition">Tenant Screening</a></li>
+                            <li><a href="{{ url('/services/rent-guarantee') }}" class="hover:text-white transition">Rent Guarantee</a></li>
+                            <li><a href="{{ url('/services/tenant-insurance') }}" class="hover:text-white transition">Tenant Insurance</a></li>
+                            <li><a href="{{ url('/services/tenant-guarantor') }}" class="hover:text-white transition">Tenant Guarantor</a></li>
+                            <li><a href="{{ url('/services/rental-preparation') }}" class="hover:text-white transition">Rental Preparation</a></li>
+                            <li><a href="{{ url('/services/institutional-lease-up') }}" class="hover:text-white transition">Institutional Lease-Up</a></li>
                         </ul>
                     </div>
 
@@ -362,20 +373,22 @@
                     <div>
                         <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan">United States</h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li><a href="{{ route('locations') }}" class="hover:text-white transition">Florida</a></li>
-                            <li><a href="{{ route('locations') }}" class="hover:text-white transition">Texas</a></li>
-                            <li><a href="{{ route('locations') }}" class="hover:text-white transition">California</a></li>
-                            <li><a href="{{ route('locations') }}" class="hover:text-white transition">New York</a></li>
-                            <li><a href="{{ route('locations') }}" class="hover:text-white transition">Illinois</a></li>
-                            <li><a href="{{ route('locations') }}" class="hover:text-white transition">Georgia</a></li>
+                            <li><a href="{{ url('/us/florida') }}" class="hover:text-white transition">Florida</a></li>
+                            <li><a href="{{ url('/us/texas') }}" class="hover:text-white transition">Texas</a></li>
+                            <li><a href="{{ url('/us/california') }}" class="hover:text-white transition">California</a></li>
+                            <li><a href="{{ url('/us/new-york') }}" class="hover:text-white transition">New York</a></li>
+                            <li><a href="{{ url('/us/illinois') }}" class="hover:text-white transition">Illinois</a></li>
+                            <li><a href="{{ url('/us') }}" class="hover:text-brand-cyan transition font-semibold">View All U.S. States &rarr;</a></li>
                         </ul>
                     </div>
 
                     <div>
                         <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan">Owner Resources</h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li><a href="{{ route('about') }}" class="hover:text-white transition">Owner Hub</a></li>
-                            <li><a href="{{ route('pricing') }}" class="hover:text-white transition">Pricing</a></li>
+                            <li><a href="{{ route('owners') }}" class="hover:text-white transition">Owner Hub</a></li>
+                            <li><a href="{{ route('property-managers') }}" class="hover:text-white transition">Property Managers</a></li>
+                            <li><a href="{{ route('portal-and-technology') }}" class="hover:text-white transition">Portal &amp; Technology</a></li>
+                            <li><a href="{{ route('pricing') }}" class="hover:text-white transition">Pricing Guide</a></li>
                             <li><a href="{{ route('contact') }}" class="hover:text-white transition">Contact Us</a></li>
                         </ul>
                     </div>
@@ -383,8 +396,10 @@
                     <div>
                         <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan">Tenant Resources</h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
-                            <li><a href="{{ route('properties.index') }}" class="hover:text-white transition">Tenant Hub</a></li>
+                            <li><a href="{{ route('tenants') }}" class="hover:text-white transition">Tenant Hub</a></li>
                             <li><a href="{{ route('properties.index') }}" class="hover:text-white transition">Browse Rentals</a></li>
+                            <li><a href="{{ url('/services/tenant-insurance') }}" class="hover:text-white transition">Tenant Insurance</a></li>
+                            <li><a href="{{ url('/services/tenant-guarantor') }}" class="hover:text-white transition">Tenant Guarantor</a></li>
                         </ul>
                     </div>
 

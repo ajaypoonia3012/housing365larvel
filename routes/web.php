@@ -9,11 +9,24 @@ use App\Http\Controllers\BlogController;
 Route::get('/', [FrontendController::class, 'home'])->name('home');
 Route::get('/about', [FrontendController::class, 'about'])->name('about');
 Route::get('/services', [FrontendController::class, 'services'])->name('services');
+Route::get('/services/{slug}', [FrontendController::class, 'serviceDetail'])->name('services.show');
 Route::get('/locations', [FrontendController::class, 'locations'])->name('locations');
+Route::get('/locations/{city}', [FrontendController::class, 'locationDetail'])->name('locations.show');
 Route::get('/pricing', [FrontendController::class, 'pricing'])->name('pricing');
 Route::get('/reviews', [FrontendController::class, 'reviews'])->name('reviews');
 Route::get('/contact', [FrontendController::class, 'contact'])->name('contact');
 Route::post('/inquiry', [FrontendController::class, 'storeInquiry'])->name('inquiry.store');
+
+// Role-Based Silo Hubs
+Route::get('/owners', [FrontendController::class, 'owners'])->name('owners');
+Route::get('/tenants', [FrontendController::class, 'tenants'])->name('tenants');
+Route::get('/property-managers', [FrontendController::class, 'propertyManagers'])->name('property-managers');
+Route::get('/portal-and-technology', [FrontendController::class, 'portalTechnology'])->name('portal-and-technology');
+
+// Programmatic SEO City/State Pages
+Route::get('/us', [FrontendController::class, 'usIndex'])->name('us.index');
+Route::get('/us/{state}', [FrontendController::class, 'usState'])->name('us.state');
+Route::get('/us/{state}/{city}', [FrontendController::class, 'usCity'])->name('us.city');
 
 // Properties
 Route::get('/properties', [PropertyListingController::class, 'index'])->name('properties.index');
@@ -22,3 +35,4 @@ Route::get('/properties/{slug}', [PropertyListingController::class, 'show'])->na
 // Blog & Guides
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+

@@ -34,11 +34,12 @@ class PropertyListingController extends Controller
             $query->where('status', 'Available');
         }
 
+        $allProperties = (clone $query)->get(['id', 'title', 'slug', 'price', 'bedrooms', 'bathrooms', 'sqft', 'address', 'city', 'state', 'latitude', 'longitude', 'image', 'property_type']);
         $properties = $query->latest()->paginate(9)->withQueryString();
         $cities = CityLocation::orderBy('name')->pluck('name');
         $types = ['Apartment', 'Condo', 'House', 'Loft', 'Penthouse', 'Townhouse'];
 
-        return view('properties.index', compact('properties', 'cities', 'types'));
+        return view('properties.index', compact('properties', 'allProperties', 'cities', 'types'));
     }
 
     public function show(string $slug)

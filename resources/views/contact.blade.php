@@ -63,16 +63,16 @@
                     </div>
                     <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Direct Phone Support</h3>
                     <p class="text-xs text-slate-500 mb-4">Monday – Friday: 8:00 AM – 8:00 PM EST<br>Saturday – Sunday: 9:00 AM – 5:00 PM EST</p>
-                    <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2">
-                        <i class="fa-solid fa-phone text-xs"></i>
-                        <span>{{ $settings['contact_phone'] ?? '+1 (647) 335-6449' }}</span>
-                    </a>
-                    @if(isset($settings['contact_phone_alt']))
-                        <a href="tel:{{ $settings['contact_phone_alt'] }}" class="text-slate-600 font-medium text-xs hover:underline flex items-center gap-2 mt-2">
-                            <i class="fa-solid fa-phone text-[10px] text-slate-400"></i>
-                            <span>{{ $settings['contact_phone_alt'] }}</span>
+                    <div class="space-y-2.5">
+                        <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2 transition">
+                            <i class="fa-solid fa-phone text-xs"></i>
+                            <span>{{ $settings['contact_phone'] ?? '+1 (647) 335-6449' }}</span>
                         </a>
-                    @endif
+                        <a href="tel:{{ $settings['contact_phone_alt'] ?? '+16474704513' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2 transition">
+                            <i class="fa-solid fa-phone text-xs"></i>
+                            <span>{{ $settings['contact_phone_alt'] ?? '+1 (647) 470-4513' }}</span>
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Email -->

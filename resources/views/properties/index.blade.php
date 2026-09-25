@@ -107,13 +107,32 @@
             </form>
         </div>
 
-        <!-- Listings Count -->
-        <div class="mb-8 flex justify-between items-center text-xs font-semibold text-slate-500">
+        <!-- Listings Header & View Switcher -->
+        <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-semibold text-slate-500">
             <span>Showing <strong class="text-brand-navy">{{ $properties->total() }}</strong> verified available suites</span>
+
+            <!-- Grid vs Map Switcher -->
+            <div class="flex items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <button type="button" id="btn-view-grid" onclick="switchView('grid')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-cyan text-white shadow-sm transition">
+                    <i class="fa-solid fa-grip text-xs"></i>
+                    <span>Grid</span>
+                </button>
+                <button type="button" id="btn-view-map" onclick="switchView('map')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-navy transition">
+                    <i class="fa-solid fa-map-location-dot text-xs"></i>
+                    <span>Map View</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Interactive Leaflet Map Container -->
+        <div id="properties-map-wrapper" class="hidden mb-12">
+            <div class="relative w-full h-[600px] rounded-3xl overflow-hidden border border-slate-200/80 shadow-xl bg-slate-100">
+                <div id="properties-leaflet-map" class="w-full h-full"></div>
+            </div>
         </div>
 
         <!-- Properties Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div id="properties-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($properties as $prop)
                 <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group">
                     <!-- Image Header -->
@@ -213,6 +232,103 @@
             </div>
         </div>
     </div>
-</section>
+@push('scripts')
+<!-- Leaflet JS & CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+    const geoProperties = @json($allProperties ?? []);
+    let mapInstance = null;
+
+    function switchView(mode) {
+        const gridEl = document.getElementById('properties-grid-container');
+        const mapEl = document.getElementById('properties-map-wrapper');
+        const btnGrid = document.getElementById('btn-view-grid');
+        const btnMap = document.getElementById('btn-view-map');
+
+        if (mode === 'map') {
+            if (gridEl) gridEl.classList.add('hidden');
+            if (mapEl) mapEl.classList.remove('hidden');
+            if (btnGrid) btnGrid.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-navy transition';
+            if (btnMap) btnMap.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-cyan text-white shadow-sm transition';
+            initMap();
+        } else {
+            if (mapEl) mapEl.classList.add('hidden');
+            if (gridEl) gridEl.classList.remove('hidden');
+            if (btnMap) btnMap.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-navy transition';
+            if (btnGrid) btnGrid.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-cyan text-white shadow-sm transition';
+        }
+    }
+
+    function initMap() {
+        if (mapInstance) {
+            setTimeout(() => mapInstance.invalidateSize(), 150);
+            return;
+        }
+
+        const defaultLat = 43.6532; // Toronto
+        const defaultLng = -79.3832;
+
+        mapInstance = L.map('properties-leaflet-map').setView([defaultLat, defaultLng], 11);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(mapInstance);
+
+        const bounds = [];
+
+        geoProperties.forEach(p => {
+            let lat = parseFloat(p.latitude);
+            let lng = parseFloat(p.longitude);
+
+            if (!lat || !lng || isNaN(lat) || isNaN(lng)) {
+                if (p.city && p.city.toLowerCase().includes('vancouver')) {
+                    lat = 49.2827; lng = -123.1207;
+                } else if (p.city && p.city.toLowerCase().includes('new york')) {
+                    lat = 40.7128; lng = -74.0060;
+                } else if (p.city && p.city.toLowerCase().includes('miami')) {
+                    lat = 25.7617; lng = -80.1918;
+                } else {
+                    lat = 43.6532 + (Math.random() - 0.5) * 0.08;
+                    lng = -79.3832 + (Math.random() - 0.5) * 0.08;
+                }
+            }
+
+            bounds.push([lat, lng]);
+
+            const priceFormatted = '$' + Number(p.price || 0).toLocaleString();
+
+            const icon = L.divIcon({
+                className: 'custom-map-marker',
+                html: `<div style="background:#03234B; color:white; font-weight:bold; font-size:11px; padding:4px 8px; border-radius:9999px; border:2px solid #00AEEF; box-shadow:0 4px 12px rgba(0,0,0,0.3); white-space:nowrap; cursor:pointer;">${priceFormatted}</div>`,
+                iconSize: [60, 24],
+                iconAnchor: [30, 12]
+            });
+
+            const popupContent = `
+                <div style="width:230px; font-family:Inter, sans-serif; padding:4px;">
+                    <img src="${p.image || '/city-placeholder-b.svg'}" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-bottom:8px;" />
+                    <div style="font-weight:bold; font-size:15px; color:#03234B;">${priceFormatted}<span style="font-size:11px; color:#64748B; font-weight:normal;">/mo</span></div>
+                    <div style="font-weight:bold; font-size:12px; color:#0F172A; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
+                    <div style="font-size:11px; color:#64748B; margin-top:2px;">${p.city}, ${p.state}</div>
+                    <div style="font-size:11px; color:#00AEEF; font-weight:bold; margin-top:6px; display:flex; gap:8px;">
+                        <span>${p.bedrooms || 1} Beds</span> &bull; <span>${p.bathrooms || 1} Baths</span>
+                    </div>
+                    <a href="/properties/${p.slug}" style="display:block; text-align:center; background:#00AEEF; color:white; font-size:11px; font-weight:bold; padding:6px 12px; border-radius:8px; margin-top:8px; text-decoration:none;">View Details &rarr;</a>
+                </div>
+            `;
+
+            L.marker([lat, lng], { icon: icon })
+                .addTo(mapInstance)
+                .bindPopup(popupContent);
+        });
+
+        if (bounds.length > 0) {
+            mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 });
+        }
+    }
+</script>
+@endpush
 
 @endsection
