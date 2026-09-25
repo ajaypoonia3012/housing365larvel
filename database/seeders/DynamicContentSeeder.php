@@ -27,7 +27,7 @@ class DynamicContentSeeder extends Seeder
                 'sections_data' => [
                     'schedule_items' => [
                         ['label' => 'Standard leasing success fee', 'detail' => 'Single condo, townhouse, or single-family home. Charged once, on signed lease, to a qualified tenant we placed.', 'value' => 'One month rent equivalent', 'emphasis' => true],
-                        ['label' => 'Setup, onboarding, photography, syndication', 'detail' => 'Account creation, document collection, professional photos, 40+ portal listing.', 'value' => '$0', 'emphasis' => true],
+                        ['label' => 'Setup, onboarding, photography, syndication', 'detail' => 'Account creation, document collection, professional photos, 40+ portal listing.', 'value' => '$149', 'emphasis' => true],
                         ['label' => 'Monthly retainer or management %', 'detail' => 'We are a leasing platform. There is no recurring fee.', 'value' => 'Not charged', 'emphasis' => false],
                         ['label' => 'Tenant Replacement Guarantee', 'detail' => 'If a tenant we placed breaks the lease in the first six months, we re-lease at no additional success fee.', 'value' => 'Included', 'emphasis' => false],
                         ['label' => 'Rent Protection (optional add-on)', 'detail' => 'Guaranteed rental income coverage underwritten through our insurance partner. Owner opts in.', 'value' => 'Quoted by partner', 'emphasis' => false],

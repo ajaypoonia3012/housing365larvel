@@ -426,7 +426,7 @@
                     </div>
                     <div class="col-span-3 text-right">
                         <p class="text-2xl font-bold text-brand-navy">
-                            $0
+                            $149
                         </p>
                     </div>
                 </div>
@@ -562,7 +562,7 @@
                 <div class="border-b border-brand-navy/10 py-5">
                     <p class="text-lg font-bold text-brand-navy">Setup, onboarding, photography, syndication</p>
                     <p class="mt-1 text-sm leading-relaxed text-slate-500">Account creation, document collection, professional photos, 40+ portal listing.</p>
-                    <p class="mt-2 text-2xl font-bold text-brand-navy">$0</p>
+                    <p class="mt-2 text-2xl font-bold text-brand-navy">$149</p>
                 </div>
                 <div class="border-b border-brand-navy/10 py-5">
                     <p class="text-lg font-bold text-brand-navy">Monthly retainer or management %</p>
