@@ -47,7 +47,7 @@
                     <div class="w-20 h-20 rounded-2xl bg-cyan-muted text-cyan flex items-center justify-center text-3xl mb-6 shadow-sm">
                         <i class="fa-solid fa-building-circle-check"></i>
                     </div>
-                    <h4 class="text-xl font-extrabold text-navy-900 mb-2">MoveSmart Managed Assurance</h4>
+                    <h4 class="text-xl font-extrabold text-navy-900 mb-2">Housing 365 Managed Assurance</h4>
                     <p class="text-slate-500 text-xs sm:text-sm max-w-sm">Every contract is backed by rigorous operational standards, licensed trades partnerships, and legal tenancy board compliance.</p>
                 </div>
             </div>

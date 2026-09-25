@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Client Reviews & Resident Testimonials')
-@section('meta_description', 'Read real feedback from property owners and verified tenants across MoveSmart residential communities.')
+@section('meta_description', 'Read real feedback from property owners and verified tenants across Housing 365 residential communities.')
 
 @section('content')
 

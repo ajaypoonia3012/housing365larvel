@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Admin User
         User::firstOrCreate(
-            ['email' => 'admin@movesmartrental.com'],
+            ['email' => 'admin@housing365.com'],
             [
                 'name' => 'Housing365 Administrator',
                 'password' => bcrypt('password'),

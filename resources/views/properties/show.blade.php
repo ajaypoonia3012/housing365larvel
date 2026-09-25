@@ -100,7 +100,7 @@
 
             <!-- Lease Terms & Policy -->
             <div class="bg-white p-8 rounded-2xl border border-slate-200/80 shadow-sm">
-                <h3 class="text-xl font-bold text-navy-900 mb-4 pb-3 border-b border-slate-100">MoveSmart Guarantee</h3>
+                <h3 class="text-xl font-bold text-navy-900 mb-4 pb-3 border-b border-slate-100">Housing 365 Guarantee</h3>
                 <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
                     <li class="flex items-start gap-2.5">
                         <i class="fa-solid fa-circle-check text-cyan mt-1"></i>

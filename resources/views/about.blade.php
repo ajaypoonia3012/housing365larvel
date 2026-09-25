@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'About MoveSmart Rentals')
-@section('meta_description', 'Learn about MoveSmart Rentals mission, executive team, and innovative proptech platform.')
+@section('title', 'About Housing 365')
+@section('meta_description', 'Learn about Housing 365 mission, executive team, and innovative proptech platform.')
 
 @section('content')
 
@@ -45,8 +45,8 @@
             <span class="text-xs font-extrabold uppercase tracking-widest text-cyan block mb-2">Our Vision</span>
             <h2 class="text-3xl font-extrabold text-navy-900 mb-6">Designed For Modern Living, Engineered For Peace of Mind</h2>
             <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
-                <p>MoveSmart Rentals was founded with a singular conviction: renting a home should be as seamless, transparent, and dignified as booking a 5-star hotel.</p>
-                <p>For too long, the rental market was plagued by fragmented paper contracts, misleading classified listings, delayed maintenance, and distrust between owners and occupants. MoveSmart brings institution-grade operational excellence to residential communities across North America.</p>
+                <p>Housing 365 was founded with a singular conviction: renting a home should be as seamless, transparent, and dignified as booking a 5-star hotel.</p>
+                <p>For too long, the rental market was plagued by fragmented paper contracts, misleading classified listings, delayed maintenance, and distrust between owners and occupants. Housing 365 brings institution-grade operational excellence to residential communities across North America.</p>
             </div>
         </div>
 

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Contact MoveSmart Rentals & Advisory')
-@section('meta_description', 'Contact MoveSmart Rentals support, property management advisory, and leasing specialists.')
+@section('title', 'Contact Housing 365 & Advisory')
+@section('meta_description', 'Contact Housing 365 support, property management advisory, and leasing specialists.')
 
 @section('content')
 
@@ -36,9 +36,9 @@
                 </div>
                 <h3 class="text-lg font-bold text-navy-900 mb-1">Email Advisory</h3>
                 <p class="text-xs text-slate-500 mb-4">We reply to all leasing and management inquiries within 2 hours during business hours.</p>
-                <a href="mailto:{{ $settings['contact_email'] ?? 'contact@movesmartrentals.com' }}" class="text-cyan font-extrabold text-base hover:underline flex items-center gap-2">
+                <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.com' }}" class="text-cyan font-extrabold text-base hover:underline flex items-center gap-2">
                     <i class="fa-solid fa-envelope text-xs"></i>
-                    <span>{{ $settings['contact_email'] ?? 'contact@movesmartrentals.com' }}</span>
+                    <span>{{ $settings['contact_email'] ?? 'contact@housing365.com' }}</span>
                 </a>
             </div>
 
