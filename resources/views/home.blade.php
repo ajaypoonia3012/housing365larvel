@@ -325,20 +325,60 @@
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
             
-            <!-- Left Column: Video Preview Simulation -->
+            <!-- Left Column: Video Preview & Interactive Player -->
             <div class="relative lg:col-span-5">
-                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-slate-900 shadow-xl">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80" 
-                         alt="Housing365 Owner Strategy Video" 
-                         class="w-full h-full object-cover opacity-90">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div class="flex size-16 items-center justify-center rounded-full bg-brand-cyan text-white shadow-2xl hover:scale-110 transition cursor-pointer">
-                            <i class="fa-solid fa-play text-xl ml-1"></i>
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-slate-900 shadow-2xl group border border-slate-200/50">
+                    <!-- HTML5 Video Player with Sound -->
+                    <video id="owner-strategy-video" 
+                           class="w-full h-full object-cover rounded-3xl"
+                           poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80"
+                           preload="metadata"
+                           controls
+                           playsinline>
+                        <source src="{{ asset('videos/housing365-owner-yield.mp4') }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+
+                    <!-- Custom Play Overlay (hides when played) -->
+                    <div id="video-poster-overlay" 
+                         onclick="playOwnerVideo()"
+                         class="absolute inset-0 flex flex-col justify-between p-5 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent rounded-3xl cursor-pointer transition-all duration-300">
+                        
+                        <div class="flex justify-between items-center">
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold tracking-wider uppercase border border-white/10 shadow-lg">
+                                <span class="size-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                                Watch Explainer
+                            </span>
+
+                            <button type="button" 
+                                    onclick="event.stopPropagation(); openVideoModal();" 
+                                    class="size-8 rounded-full bg-slate-900/70 hover:bg-brand-cyan text-white flex items-center justify-center text-xs backdrop-blur-md transition shadow"
+                                    title="Open Theater Mode">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
                         </div>
-                    </div>
-                    <div class="absolute bottom-4 left-4 right-4 bg-slate-950/70 backdrop-blur-md px-4 py-2 rounded-xl text-white text-xs flex justify-between items-center">
-                        <span>How Housing365 Optimizes Owner Yield</span>
-                        <span class="text-brand-cyan font-bold">2:45 min</span>
+
+                        <!-- Center Play Button with ripple effect -->
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="relative flex items-center justify-center">
+                                <span class="absolute inline-flex h-20 w-20 rounded-full bg-brand-cyan/40 animate-ping"></span>
+                                <div class="flex size-16 sm:size-20 items-center justify-center rounded-full bg-brand-cyan text-white shadow-2xl transition-transform duration-300 group-hover:scale-110">
+                                    <i class="fa-solid fa-play text-xl sm:text-2xl ml-1 text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Meta Bar -->
+                        <div class="bg-slate-950/80 backdrop-blur-md px-4 py-2.5 rounded-xl text-white text-xs flex justify-between items-center border border-white/10 shadow-lg">
+                            <span class="font-medium flex items-center gap-2">
+                                <i class="fa-solid fa-volume-high text-brand-cyan"></i>
+                                How Housing365 Optimizes Owner Yield
+                            </span>
+                            <span class="text-brand-cyan font-bold tracking-wide flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-play text-[10px]"></i>
+                                Play Video
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -708,4 +748,102 @@
     </div>
 </section>
 
+<!-- ── VIDEO LIGHTBOX MODAL ── -->
+<div id="video-theater-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-6 lg:p-10">
+    <div class="relative w-full max-w-5xl rounded-3xl bg-slate-900 shadow-2xl border border-white/10 overflow-hidden">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-slate-950/60">
+            <div class="flex items-center gap-3">
+                <span class="size-2.5 rounded-full bg-brand-cyan animate-pulse"></span>
+                <h3 class="text-sm font-bold text-white tracking-wide uppercase">Housing 365 — How We Optimize Owner Yield</h3>
+            </div>
+            <button onclick="closeVideoModal()" class="size-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition focus:outline-none">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <!-- Modal Video Player -->
+        <div class="relative aspect-video w-full bg-black">
+            <video id="modal-owner-video" class="w-full h-full" controls playsinline preload="auto">
+                <source src="{{ asset('videos/housing365-owner-yield.mp4') }}" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    function playOwnerVideo() {
+        const video = document.getElementById('owner-strategy-video');
+        const overlay = document.getElementById('video-poster-overlay');
+        if (video) {
+            video.muted = false;
+            video.play().then(() => {
+                if (overlay) overlay.style.display = 'none';
+            }).catch(e => {
+                if (overlay) overlay.style.display = 'none';
+                video.controls = true;
+            });
+        }
+    }
+
+    function openVideoModal() {
+        const modal = document.getElementById('video-theater-modal');
+        const modalVideo = document.getElementById('modal-owner-video');
+        const inlineVideo = document.getElementById('owner-strategy-video');
+        
+        if (inlineVideo) inlineVideo.pause();
+        
+        if (modal && modalVideo) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modalVideo.currentTime = (inlineVideo && inlineVideo.currentTime > 0) ? inlineVideo.currentTime : 0;
+            modalVideo.muted = false;
+            modalVideo.play().catch(e => console.log('Autoplay error:', e));
+        }
+    }
+
+    function closeVideoModal() {
+        const modal = document.getElementById('video-theater-modal');
+        const modalVideo = document.getElementById('modal-owner-video');
+        if (modal) {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+        if (modalVideo) {
+            modalVideo.pause();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const inlineVideo = document.getElementById('owner-strategy-video');
+        const overlay = document.getElementById('video-poster-overlay');
+        
+        if (inlineVideo && overlay) {
+            inlineVideo.addEventListener('ended', function() {
+                overlay.style.display = 'flex';
+            });
+            inlineVideo.addEventListener('play', function() {
+                overlay.style.display = 'none';
+            });
+        }
+
+        // Close modal on Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+
+        // Close on clicking backdrop
+        const modal = document.getElementById('video-theater-modal');
+        if (modal) {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeVideoModal();
+                }
+            });
+        }
+    });
+</script>
+@endpush
 @endsection
