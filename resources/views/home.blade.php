@@ -657,40 +657,31 @@
     </div>
 </section>
 
-<!-- ── SECTION 7: CALL TO ACTION BANNER (DARK NAVY) ── -->
-<section class="relative overflow-hidden bg-brand-navy py-16 text-white sm:py-20 lg:py-24">
-    <!-- Glow Effects -->
-    <div class="pointer-events-none absolute -left-20 top-0 h-[400px] w-[400px] rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, #00AEEF 0%, transparent 70%)" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -right-20 bottom-0 h-[400px] w-[400px] rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, #00AEEF 0%, transparent 70%)" aria-hidden="true"></div>
-    
-    <!-- Subtle Grid -->
-    <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#00AEEF 1px, transparent 1px); background-size: 24px 24px;" aria-hidden="true"></div>
-
-    <div class="relative mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="flex flex-col items-start justify-between gap-8 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm sm:p-12 lg:flex-row lg:items-center">
-            
+<!-- ── SECTION 7: CALL TO ACTION BANNER (LIGHT MODERN) ── -->
+<section class="py-16 sm:py-20 lg:py-24 bg-gradient-to-r from-sky-50 via-white to-cyan-50">
+    <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div class="relative overflow-hidden rounded-3xl border border-brand-cyan/20 bg-white p-8 sm:p-14 lg:p-16 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
             <div class="max-w-2xl">
                 <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
+                    <span class="size-2 rounded-full bg-brand-cyan animate-pulse"></span>
                     {{ $settings['cta_banner_eyebrow'] ?? 'GET STARTED TODAY' }}
                 </div>
 
-                <h2 class="font-display text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-5xl">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy">
                     {{ $settings['cta_banner_title'] ?? "Let's Make Your Rental Property a Success" }}
                 </h2>
 
-                <p class="mt-4 text-base text-white/70 sm:text-lg">
+                <p class="mt-4 text-base sm:text-lg text-slate-600">
                     {{ $settings['cta_banner_desc'] ?? 'Connect with our dedicated leasing and property management team today.' }}
                 </p>
             </div>
 
             <div class="shrink-0">
-                <a href="{{ $settings['cta_banner_button_link'] ?? route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover hover:shadow-brand-cyan/40">
+                <a href="{{ $settings['cta_banner_button_link'] ?? route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover">
                     <span>{{ $settings['cta_banner_button_text'] ?? 'Talk to an Expert' }}</span>
-                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
             </div>
-
         </div>
     </div>
 </section>

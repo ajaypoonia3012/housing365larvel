@@ -72,7 +72,7 @@ For new-build multi-family, build-to-rent, and PMC partners, we run dedicated le
 ### Fee Comparison
 | Fee Type | Housing365 Self-Serve | Housing365 Full | Housing365 Premium | Industry Average |
 |---|---|---|---|---|
-| Setup Fee | $0 | $0 | $0 | $500-1,500 |
+| Setup Fee | $149 | $149 | Custom | $500-1,500 |
 | Leasing Fee | 50% first month | One month | Custom | 50-100% first month |
 | Recurring Operations Fee | None | None | None | 8-12%/mo |
 | Lease Renewal | N/A | Optional | Included | $150-300 |
@@ -277,7 +277,7 @@ A: Contact us at contact@housing365.com or call +1 (800) 595-9755. You can also 
 A: We offer three plans: Self-Serve (one-time success fee of 50% of first month's rent for tenant placement only), Full Service (one month's rent at lease signing for white-glove leasing execution), and Premium / Institutional (custom-priced volume programs with rent guarantee and dedicated account team). All plans have zero upfront cost and are success-fee only.
 
 **Q: Are there any hidden fees?**
-A: No. Our pricing is fully transparent. No setup fees, no recurring operations fees, and no cancellation penalties. The fee listed is the total cost - paid only when a lease is signed.
+A: No. Our pricing is fully transparent. No recurring monthly operations fees, no hidden markups, and no cancellation penalties. Our onboarding and setup fee is clearly itemized, and the placement fee is paid only when a lease is signed.
 
 **Q: Can I cancel my engagement at any time?**
 A: Yes. There are no long-term contracts. You can disengage at any time with written notice. Because we are success-fee only, there are no penalties.

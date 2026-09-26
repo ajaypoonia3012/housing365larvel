@@ -17,13 +17,13 @@ class DynamicContentSeeder extends Seeder
             [
                 'slug' => 'pricing',
                 'title' => 'Pricing & Plans',
-                'hero_badge' => 'Zero Upfront. Success-Fee Leasing.',
-                'hero_title' => 'Pay Nothing Until We Place a <span class="font-display font-medium text-brand-cyan">Tenant</span><span class="text-[#D4A853]">.</span>',
-                'hero_subtitle' => 'Housing365 is a full-service leasing and property management company. There is no setup fee, no monthly retainer, no management percentage. You pay a single one-time success fee — typically equivalent to one month of rent — only when a qualified tenant signs the lease.',
+                'hero_badge' => 'Transparent Pricing. Success-Fee Leasing.',
+                'hero_title' => 'Pay Nothing Until We Place a <span class="font-display font-medium text-brand-cyan">Tenant</span><span class="text-[#00AEEF]">.</span>',
+                'hero_subtitle' => 'Housing365 is a full-service leasing and property management company. There are no recurring monthly retainers or ongoing management percentages. You pay our leasing success fee — typically equivalent to one month of rent — only when a qualified tenant signs the lease.',
                 'hero_cta_text' => 'Talk to an Expert',
                 'hero_cta_link' => '/contact?type=owner',
-                'meta_title' => 'Leasing Platform Pricing Canada | Zero Upfront, Success-Fee Only | Housing365',
-                'meta_description' => 'Transparent leasing platform pricing. Zero upfront cost, no monthly retainer, no setup fee. Pay a one-time success fee only when a qualified tenant signs the lease. Custom pricing for institutional lease-up.',
+                'meta_title' => 'Leasing Platform Pricing Canada | Transparent Success-Fee Leasing | Housing365',
+                'meta_description' => 'Transparent leasing platform pricing. Performance-based success fee with no monthly retainers. Pay our success fee only when a qualified tenant signs the lease. Custom pricing for institutional lease-up.',
                 'sections_data' => [
                     'schedule_items' => [
                         ['label' => 'Standard leasing success fee', 'detail' => 'Single condo, townhouse, or single-family home. Charged once, on signed lease, to a qualified tenant we placed.', 'value' => 'One month rent equivalent', 'emphasis' => true],
@@ -37,11 +37,11 @@ class DynamicContentSeeder extends Seeder
                     ],
                     'how_we_charge' => [
                         [
-                            'tag' => 'Zero upfront',
-                            'highlight' => '$0',
-                            'title' => 'Nothing to engage us.',
+                            'tag' => 'Transparent Setup',
+                            'highlight' => '$149',
+                            'title' => 'All-Inclusive Onboarding.',
                             'imageSrc' => 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80&auto=format&fit=crop',
-                            'body' => 'No setup fee, no onboarding fee, no monthly retainer. Photography, syndication, screening, and lease preparation are all carried by us until a tenant is in place. If we do not place a qualified tenant, we do not earn a dollar.',
+                            'body' => 'Professional HDR photography, syndication across 40+ portals, screening, and documentation setup. No recurring monthly retainers or markups — our primary leasing placement fee is earned only when a qualified tenant is placed.',
                         ],
                         [
                             'tag' => 'One success fee',
@@ -202,8 +202,8 @@ class DynamicContentSeeder extends Seeder
         // ── 2. SEED 9 PRICING FAQS INTO FAQS TABLE ──
         $pricingFaqs = [
             [
-                'question' => 'Are there setup fees, onboarding fees, or any cost to get started?',
-                'answer' => 'No. Engaging Housing365 is free. There is no setup fee, no onboarding fee, no monthly retainer, and no cost for photography, syndication, or screening. The only fee on a standard engagement is a one-time leasing success fee, charged when a qualified tenant signs the lease.',
+                'question' => 'What is included in the onboarding and setup fee?',
+                'answer' => 'Our onboarding fee covers account creation, title verification, digital document preparation, professional photography, and multi-portal syndication across 40+ leading rental channels. Beyond this one-time setup, there are no monthly retainers or recurring management fees — our leasing placement fee is earned only when a qualified tenant signs the lease.',
                 'category' => 'Pricing',
                 'order' => 1,
                 'is_active' => true,

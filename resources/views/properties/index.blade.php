@@ -82,10 +82,10 @@
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Bedrooms</label>
                     <select name="bedrooms" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
-                        <option value="">Any Beds</option>
-                        <option value="1" {{ request('bedrooms') == '1' ? 'selected' : '' }}>1+ Bed</option>
-                        <option value="2" {{ request('bedrooms') == '2' ? 'selected' : '' }}>2+ Beds</option>
-                        <option value="3" {{ request('bedrooms') == '3' ? 'selected' : '' }}>3+ Beds</option>
+                        <option value="">Any Bedrooms</option>
+                        <option value="1" {{ request('bedrooms') == '1' ? 'selected' : '' }}>1+ Bedroom</option>
+                        <option value="2" {{ request('bedrooms') == '2' ? 'selected' : '' }}>2+ Bedrooms</option>
+                        <option value="3" {{ request('bedrooms') == '3' ? 'selected' : '' }}>3+ Bedrooms</option>
                     </select>
                 </div>
 
@@ -173,7 +173,7 @@
                         <!-- Amenities Bar -->
                         <div class="pt-5 border-t border-slate-100">
                             <div class="flex items-center justify-between text-xs text-slate-600 font-medium mb-4">
-                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-brand-cyan"></i> {{ $prop->bedrooms }} Beds</span>
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-brand-cyan"></i> {{ $prop->bedrooms }} {{ $prop->bedrooms == 1 ? 'Bedroom' : 'Bedrooms' }}</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bath text-brand-cyan"></i> {{ $prop->bathrooms }} Baths</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-brand-cyan"></i> {{ $prop->sqft ? $prop->sqft . ' sqft' : 'Spacious' }}</span>
                             </div>
@@ -202,36 +202,32 @@
     </div>
 </section>
 
-<!-- ── SECTION 3: CALL TO ACTION BANNER ── -->
-<section class="py-16 sm:py-20 lg:py-24 bg-white border-t border-slate-200/80">
+<!-- ── SECTION 3: CALL TO ACTION BANNER (LIGHT MODERN) ── -->
+<section class="py-16 sm:py-20 lg:py-24 bg-gradient-to-r from-sky-50 via-white to-cyan-50 border-t border-slate-200/80">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="relative overflow-hidden rounded-3xl bg-brand-navy px-8 py-12 text-white shadow-2xl sm:px-14 sm:py-16 lg:px-20 lg:py-20">
-            <div class="pointer-events-none absolute -right-20 -top-20 size-96 rounded-full bg-brand-cyan/20 blur-3xl"></div>
-            <div class="pointer-events-none absolute -left-20 -bottom-20 size-96 rounded-full bg-brand-cyan/15 blur-3xl"></div>
-
-            <div class="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-                <div class="max-w-2xl">
-                    <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
-                        <span class="size-2 rounded-full bg-brand-cyan animate-pulse"></span>
-                        LOOKING TO LEASE YOUR PROPERTY?
-                    </div>
-                    <h2 class="font-display text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-5xl">
-                        Have a Property to Add to Our Portfolio?
-                    </h2>
-                    <p class="mt-4 text-base text-white/70 sm:text-lg">
-                        List your suite with Housing 365 for fast tenant placement and guaranteed monthly payouts.
-                    </p>
+        <div class="relative overflow-hidden rounded-3xl border border-brand-cyan/20 bg-white p-8 sm:p-14 lg:p-16 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+                    <span class="size-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                    LOOKING TO LEASE YOUR PROPERTY?
                 </div>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy">
+                    Have a Property to Add to Our Portfolio?
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600">
+                    List your suite with Housing 365 for fast tenant placement and guaranteed monthly payouts.
+                </p>
+            </div>
 
-                <div class="shrink-0">
-                    <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-xl shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover hover:shadow-brand-cyan/40">
-                        <span>Talk to an Expert</span>
-                        <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </a>
-                </div>
+            <div class="shrink-0">
+                <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover">
+                    <span>Talk to an Expert</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
             </div>
         </div>
     </div>
+</section>
 @push('scripts')
 <!-- Leaflet JS & CSS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
@@ -307,13 +303,13 @@
             });
 
             const popupContent = `
-                <div style="width:230px; font-family:Inter, sans-serif; padding:4px;">
+                <div style="width:230px; font-family:'DM Sans', sans-serif; padding:4px;">
                     <img src="${p.image || '/city-placeholder-b.svg'}" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-bottom:8px;" />
                     <div style="font-weight:bold; font-size:15px; color:#03234B;">${priceFormatted}<span style="font-size:11px; color:#64748B; font-weight:normal;">/mo</span></div>
                     <div style="font-weight:bold; font-size:12px; color:#0F172A; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
                     <div style="font-size:11px; color:#64748B; margin-top:2px;">${p.city}, ${p.state}</div>
                     <div style="font-size:11px; color:#00AEEF; font-weight:bold; margin-top:6px; display:flex; gap:8px;">
-                        <span>${p.bedrooms || 1} Beds</span> &bull; <span>${p.bathrooms || 1} Baths</span>
+                        <span>${p.bedrooms || 1} ${(p.bedrooms == 1) ? 'Bedroom' : 'Bedrooms'}</span> &bull; <span>${p.bathrooms || 1} Baths</span>
                     </div>
                     <a href="/properties/${p.slug}" style="display:block; text-align:center; background:#00AEEF; color:white; font-size:11px; font-weight:bold; padding:6px 12px; border-radius:8px; margin-top:8px; text-decoration:none;">View Details &rarr;</a>
                 </div>

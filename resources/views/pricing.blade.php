@@ -1,36 +1,26 @@
 @extends('layouts.app')
 
-@section('title', $page->meta_title ?? 'Leasing Platform Pricing Canada | Zero Upfront, Success-Fee Only | Housing365')
-@section('meta_description', $page->meta_description ?? 'Transparent leasing platform pricing. Zero upfront cost, no monthly retainer, no setup fee. Pay a one-time success fee only when a qualified tenant signs the lease. Custom pricing for institutional lease-up.')
+@section('title', $page->meta_title ?? 'Leasing Platform Pricing Canada | Transparent Success-Fee Leasing | Housing365')
+@section('meta_description', $page->meta_description ?? 'Transparent leasing platform pricing. Performance-based success fee with no monthly retainers. Pay our success fee only when a qualified tenant signs the lease. Custom pricing for institutional lease-up.')
 
 @section('content')
 
-<!-- ── SECTION 1: HERO (Dark Photographic Backdrop + Split-Pane $0 / One-Time Spec) ── -->
-<section class="relative isolate overflow-hidden bg-brand-navy">
-    <!-- Photographic backdrop: lease document -->
-    <div aria-hidden="true" class="absolute inset-0 -z-10">
-        <img
-            src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=2400&q=80"
-            alt="Lease agreement signing and documentation"
-            class="h-full w-full object-cover object-center"
-        />
-        <!-- Heavy navy/dark gradient so text stays legible -->
-        <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/95 via-brand-navy/85 to-brand-navy/70"></div>
-        <!-- Ambient cyan & gold glows -->
-        <div class="absolute -left-32 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-brand-cyan/15 blur-3xl pointer-events-none"></div>
-        <div class="absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[#D4A853]/10 blur-3xl pointer-events-none"></div>
-    </div>
+<!-- ── SECTION 1: HERO (LIGHT ELEGANT DESIGN) ── -->
+<section class="relative isolate overflow-hidden bg-gradient-to-b from-[#F7FAFD] via-white to-[#F0F6FC]">
+    <!-- Ambient cyan & gold glows -->
+    <div class="pointer-events-none absolute -left-32 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-brand-cyan/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[#00AEEF]/10 blur-3xl"></div>
 
     <!-- Gold hairline top -->
-    <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4A853]/50 to-transparent"></div>
+    <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/50 to-transparent"></div>
 
-    <!-- Breadcrumb sits inline at the top, light over dark -->
-    <div class="relative mx-auto max-w-7xl px-4 pt-8 text-white/60">
+    <!-- Breadcrumb sits inline at the top -->
+    <div class="relative mx-auto max-w-7xl px-4 pt-8 text-slate-500">
         <nav aria-label="breadcrumb" class="text-xs sm:text-sm">
             <ol class="flex items-center gap-2">
-                <li><a href="{{ url('/') }}" class="hover:text-white transition-colors">Home</a></li>
-                <li class="text-[#D4A853]/60">/</li>
-                <li class="text-white font-medium">Pricing</li>
+                <li><a href="{{ url('/') }}" class="hover:text-brand-cyan transition-colors">Home</a></li>
+                <li class="text-[#00AEEF]">/</li>
+                <li class="text-brand-navy font-bold">Pricing</li>
             </ol>
         </nav>
     </div>
@@ -40,42 +30,42 @@
         <div class="lg:col-span-7">
             <!-- Kicker -->
             <div class="mb-5 flex items-center gap-3">
-                <span aria-hidden="true" class="h-px w-8 bg-[#D4A853]/60"></span>
-                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D4A853]">
-                    Pricing
+                <span aria-hidden="true" class="h-px w-8 bg-[#00AEEF]"></span>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#03234B]">
+                    Pricing Schedule
                 </span>
             </div>
 
             <!-- Eyebrow chip -->
-            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-3.5 py-1">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-cyan/20 bg-brand-cyan/5 px-3.5 py-1">
                 <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan" aria-hidden="true"></span>
                 <span class="text-[11px] font-bold uppercase tracking-widest text-brand-cyan">
-                    {{ $page->hero_badge ?? 'Zero Upfront. Success-Fee Leasing.' }}
+                    {{ $page->hero_badge ?? 'Transparent Pricing. Success-Fee Leasing.' }}
                 </span>
             </div>
 
             <!-- Headline -->
-            <h1 class="font-display text-4xl font-normal leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-                {!! $page->hero_title ?? 'Pay Nothing Until We Place a <span class="font-display font-medium text-brand-cyan">Tenant</span><span aria-hidden="true" class="text-[#D4A853]">.</span>' !!}
+            <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-navy sm:text-5xl lg:text-[3.5rem]">
+                {!! $page->hero_title ?? 'Pay Nothing Until We Place a <span class="text-brand-cyan">Tenant</span><span aria-hidden="true" class="text-[#00AEEF]">.</span>' !!}
             </h1>
 
             <!-- Lede -->
-            <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg md:text-xl">
-                {{ $page->hero_subtitle ?? 'Housing365 is a full-service leasing and property management company. There is no setup fee, no monthly retainer, no management percentage. You pay a single one-time success fee — typically equivalent to one month of rent — only when a qualified tenant signs the lease.' }}
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg md:text-xl">
+                {{ $page->hero_subtitle ?? 'Housing365 is a full-service leasing and property management company. There are no recurring monthly retainers or ongoing management percentages. You pay our leasing success fee — typically equivalent to one month of rent — only when a qualified tenant signs the lease.' }}
             </p>
 
             <!-- CTAs -->
             <div class="mt-8 flex flex-row flex-wrap items-center gap-4">
                 <a
                     href="{{ url('/contact?type=owner') }}"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover hover:shadow-brand-cyan/40"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover"
                 >
                     <span>Talk to an Expert</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
                 <a
                     href="{{ url('/contact?type=owner') }}"
-                    class="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-white/40"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-7 py-4 text-base font-bold text-brand-navy shadow-sm transition-all duration-200 hover:bg-slate-50 hover:border-slate-400"
                 >
                     List My Property
                 </a>
@@ -87,47 +77,43 @@
             <!-- Vertical gold rule on desktop -->
             <span
                 aria-hidden="true"
-                class="hidden lg:absolute lg:left-0 lg:top-1 lg:block lg:h-[calc(100%-0.5rem)] lg:w-px lg:bg-gradient-to-b lg:from-[#D4A853]/70 lg:via-[#D4A853]/30 lg:to-transparent"
+                class="hidden lg:absolute lg:left-0 lg:top-1 lg:block lg:h-[calc(100%-0.5rem)] lg:w-px lg:bg-gradient-to-b lg:from-[#00AEEF]/70 lg:via-[#00AEEF]/30 lg:to-transparent"
             ></span>
 
-            <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#D4A853]">
+            <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#03234B]">
                 At a glance &middot; 2026 schedule
             </p>
 
             <!-- $0 callout -->
-            <div class="relative mt-4 inline-block font-display text-[3.5rem] font-normal leading-[0.95] text-white sm:text-[4.5rem]">
+            <div class="relative mt-4 inline-block font-display text-[3.5rem] font-extrabold leading-[0.95] text-brand-cyan sm:text-[4.5rem]">
                 <span class="relative inline-block">
                     $0
-                    <span
-                        aria-hidden="true"
-                        class="pointer-events-none absolute -inset-2 -z-10 rounded-full bg-brand-cyan/25 blur-2xl animate-pulse"
-                    ></span>
                 </span>
-                <span class="text-[#D4A853]">.</span>
+                <span class="text-[#00AEEF]">.</span>
             </div>
-            <p class="mt-2 text-sm uppercase tracking-[0.18em] text-white/60 font-medium">
-                Due upfront. No setup, no retainer, no onboarding.
+            <p class="mt-2 text-sm uppercase tracking-[0.18em] text-slate-500 font-semibold">
+                Monthly retainer. No ongoing percentage fees.
             </p>
 
-            <div class="mt-6 font-display text-[3.5rem] font-normal leading-[0.95] text-white sm:text-[4.5rem]">
-                One-time<span class="text-[#D4A853]">.</span>
+            <div class="mt-6 font-display text-[3.5rem] font-extrabold leading-[0.95] text-brand-navy sm:text-[4.5rem]">
+                One-time<span class="text-[#00AEEF]">.</span>
             </div>
-            <p class="mt-2 text-sm uppercase tracking-[0.18em] text-white/60 font-medium">
+            <p class="mt-2 text-sm uppercase tracking-[0.18em] text-slate-500 font-semibold">
                 Leasing success fee &mdash; only when a qualified tenant signs.
             </p>
 
             <!-- Inline fact chips -->
-            <div class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
+            <div class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-[0.16em] text-slate-600">
                 <span>$0 retainer</span>
-                <span aria-hidden="true" class="text-[#D4A853]">/</span>
+                <span aria-hidden="true" class="text-[#00AEEF]">/</span>
                 <span>No monthly fee</span>
-                <span aria-hidden="true" class="text-[#D4A853]">/</span>
-                <span>0 hidden</span>
+                <span aria-hidden="true" class="text-[#00AEEF]">/</span>
+                <span>0 hidden costs</span>
             </div>
 
             <a
                 href="#fee-schedule"
-                class="mt-7 inline-flex items-center gap-2 border-b border-brand-cyan/40 pb-1 text-sm font-semibold text-brand-cyan transition-colors hover:border-brand-cyan hover:text-white"
+                class="mt-7 inline-flex items-center gap-2 border-b border-brand-cyan/40 pb-1 text-sm font-semibold text-brand-cyan transition-colors hover:border-brand-cyan hover:text-brand-navy"
             >
                 Read the full fee schedule <i class="fa-solid fa-arrow-down text-xs ml-1"></i>
             </a>
@@ -135,7 +121,7 @@
     </div>
 
     <!-- Gold hairline bottom -->
-    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4A853]/40 to-transparent"></div>
+    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/40 to-transparent"></div>
 </section>
 
 <!-- ── SECTION 2: § 01 · HOW WE CHARGE (3 Editorial Magazine Cards) ── -->
@@ -150,13 +136,13 @@
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
             <div class="flex items-center gap-3">
-                <span aria-hidden="true" class="h-px w-8 bg-[#D4A853]/60"></span>
+                <span aria-hidden="true" class="h-px w-8 bg-[#00AEEF]/60"></span>
                 <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brand-navy/60">
                     &sect; 01 &middot; How we charge
                 </p>
             </div>
             <h2 class="mt-3 max-w-3xl font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
-                One fee. Earned on <span class="font-display font-medium text-brand-cyan">results</span><span class="text-[#D4A853]">.</span>
+                One fee. Earned on <span class="font-display font-medium text-brand-cyan">results</span><span class="text-[#00AEEF]">.</span>
             </h2>
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Three principles shape every engagement letter we sign. Each one is visible long before you commit a dollar.
@@ -164,7 +150,7 @@
         </div>
 
         <div class="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-3">
-            <!-- Card 01: Zero Upfront -->
+            <!-- Card 01: Transparent Onboarding -->
             <article class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-2xl hover:shadow-brand-navy/10">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                     <img
@@ -174,24 +160,24 @@
                     />
                     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent"></div>
                     <div class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white backdrop-blur-md">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#D4A853]" aria-hidden="true"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#00AEEF]" aria-hidden="true"></span>
                         <span>01</span>
                     </div>
                     <div class="absolute inset-x-5 bottom-5">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4A853]">
-                            Zero upfront
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#00AEEF]">
+                            Transparent Setup
                         </p>
                         <p class="mt-1 font-display text-4xl font-normal leading-none text-white sm:text-5xl">
-                            $0<span class="text-[#D4A853]">.</span>
+                            $149<span class="text-[#00AEEF]">.</span>
                         </p>
                     </div>
                 </div>
                 <div class="flex flex-1 flex-col gap-3 p-6 sm:p-7">
                     <h3 class="text-xl font-bold text-brand-navy">
-                        Nothing to engage us.
+                        All-Inclusive Onboarding.
                     </h3>
                     <p class="text-sm sm:text-base leading-relaxed text-slate-600">
-                        No setup fee, no onboarding fee, no monthly retainer. Photography, syndication, screening, and lease preparation are all carried by us until a tenant is in place. If we do not place a qualified tenant, we do not earn a dollar.
+                        Professional HDR photography, syndication across 40+ portals, screening, and documentation setup. No recurring monthly retainers or markups — our primary leasing placement fee is earned only when a qualified tenant is placed.
                     </p>
                 </div>
             </article>
@@ -206,15 +192,15 @@
                     />
                     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent"></div>
                     <div class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white backdrop-blur-md">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#D4A853]" aria-hidden="true"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#00AEEF]" aria-hidden="true"></span>
                         <span>02</span>
                     </div>
                     <div class="absolute inset-x-5 bottom-5">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4A853]">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#00AEEF]">
                             One success fee
                         </p>
                         <p class="mt-1 font-display text-4xl font-normal leading-none text-white sm:text-5xl">
-                            Once<span class="text-[#D4A853]">.</span>
+                            Once<span class="text-[#00AEEF]">.</span>
                         </p>
                     </div>
                 </div>
@@ -238,15 +224,15 @@
                     />
                     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent"></div>
                     <div class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white backdrop-blur-md">
-                        <span class="h-1.5 w-1.5 rounded-full bg-[#D4A853]" aria-hidden="true"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#00AEEF]" aria-hidden="true"></span>
                         <span>03</span>
                     </div>
                     <div class="absolute inset-x-5 bottom-5">
-                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4A853]">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#00AEEF]">
                             No surprises
                         </p>
                         <p class="mt-1 font-display text-4xl font-normal leading-none text-white sm:text-5xl">
-                            Nothing<span class="text-[#D4A853]">.</span>
+                            Nothing<span class="text-[#00AEEF]">.</span>
                         </p>
                     </div>
                 </div>
@@ -274,8 +260,8 @@
                     alt="Bright modern living room in a recently leased rental condo"
                     class="h-full w-full object-cover"
                 />
-                <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4A853]/70 to-transparent"></div>
-                <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4A853]/70 to-transparent"></div>
+                <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/70 to-transparent"></div>
+                <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/70 to-transparent"></div>
             </div>
 
             <!-- Right: Content & List -->
@@ -284,7 +270,7 @@
                     What zero-upfront actually covers
                 </p>
                 <h2 class="mt-3 font-display text-3xl font-normal leading-[1.15] text-brand-navy sm:text-4xl">
-                    We carry the cost of getting your unit <span class="font-display font-medium text-brand-cyan">market-ready</span><span class="text-[#D4A853]">.</span>
+                    We carry the cost of getting your unit <span class="font-display font-medium text-brand-cyan">market-ready</span><span class="text-[#00AEEF]">.</span>
                 </h2>
                 <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                     Before a single dollar changes hands, we have already invested in your listing. Everything below is on our balance sheet until a qualified tenant signs.
@@ -318,12 +304,12 @@
 </section>
 
 <!-- ── SECTION 4: § 02 · THE FEE SCHEDULE (Hero Price Banner + Magazine Table) ── -->
-<section id="fee-schedule" class="relative overflow-hidden bg-gradient-to-br from-cyan-50/40 via-white to-amber-50/20 py-20 lg:py-28">
+<section id="fee-schedule" class="relative overflow-hidden bg-gradient-to-br from-cyan-50/40 via-white to-sky-50/30 py-20 lg:py-28">
     <!-- Soft radial gradient mesh -->
     <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 opacity-60"
-        style="background: radial-gradient(ellipse at 12% 15%, rgba(0,174,239,0.08) 0%, transparent 55%), radial-gradient(ellipse at 88% 85%, rgba(212,168,83,0.08) 0%, transparent 55%);"
+        style="background: radial-gradient(ellipse at 12% 15%, rgba(0,174,239,0.08) 0%, transparent 55%), radial-gradient(ellipse at 88% 85%, rgba(0,174,239,0.06) 0%, transparent 55%);"
     ></div>
 
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -351,13 +337,13 @@
             <!-- Content grid sits above image -->
             <div class="relative grid grid-cols-12 items-center gap-6 px-6 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
                 <div class="col-span-12 lg:col-span-7">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#D4A853]">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00AEEF]">
                         Due upfront to engage Housing365
                     </p>
                     <div class="relative mt-3 inline-block font-display font-normal leading-[0.85] text-white text-[5rem] sm:text-[8rem] lg:text-[11rem] xl:text-[13rem]">
                         <!-- Pulsing glow behind $0 -->
                         <span aria-hidden="true" class="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-brand-cyan/25 blur-3xl animate-pulse"></span>
-                        $0<span class="text-[#D4A853]">.</span>
+                        $0<span class="text-[#00AEEF]">.</span>
                     </div>
                 </div>
                 <div class="col-span-12 lg:col-span-5">
@@ -614,7 +600,7 @@
                     How our pricing compares
                 </p>
                 <h2 class="mt-3 font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
-                    One success fee. <span class="font-display font-medium text-brand-cyan">No monthly drag</span><span class="text-[#D4A853]">.</span>
+                    One success fee. <span class="font-display font-medium text-brand-cyan">No monthly drag</span><span class="text-[#00AEEF]">.</span>
                 </h2>
                 <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
                     Traditional property managers charge a monthly percentage for the life of the tenancy &mdash; that adds up to a multiple of our one-time success fee over a typical two-year hold. We're paid once, on placement, then we step back.
@@ -630,7 +616,7 @@
                     </li>
                     <li class="flex items-start gap-3">
                         <i class="fa-solid fa-circle-check mt-1 text-base text-brand-cyan shrink-0"></i>
-                        <span class="text-sm sm:text-base leading-relaxed text-slate-700 font-medium">No vendor markups, no setup or onboarding charges</span>
+                        <span class="text-sm sm:text-base leading-relaxed text-slate-700 font-medium">No vendor markups or hidden maintenance charges</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <i class="fa-solid fa-circle-check mt-1 text-base text-brand-cyan shrink-0"></i>
@@ -648,8 +634,8 @@
                         class="h-full w-full object-cover"
                     />
                     <!-- Editorial overlay rules -->
-                    <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4A853]/70 to-transparent"></div>
-                    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D4A853]/70 to-transparent"></div>
+                    <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/70 to-transparent"></div>
+                    <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/70 to-transparent"></div>
                     <!-- Caption pill -->
                     <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl bg-white/95 px-4 py-3 shadow-md backdrop-blur">
                         <p class="text-xs sm:text-sm font-semibold text-brand-navy leading-tight">
@@ -686,7 +672,7 @@
                     </p>
                 </div>
                 <h2 class="mt-4 font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
-                    If we don't place a qualified tenant, you don't <span class="font-display font-medium text-brand-cyan">pay a dollar</span><span class="text-[#D4A853]">.</span>
+                    If we don't place a qualified tenant, you don't <span class="font-display font-medium text-brand-cyan">pay a dollar</span><span class="text-[#00AEEF]">.</span>
                 </h2>
                 <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
                     Our model is contractually risk-shifted. Every cost we carry &mdash; photography, syndication, screening, lease prep &mdash; is on our balance sheet until your unit is leased. No clawbacks, no kill-fee, no time-and-materials hidden in a footer.
@@ -707,7 +693,7 @@
                 &sect; 03 &middot; What the success fee includes
             </p>
             <h2 class="mt-3 max-w-4xl font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
-                Every leasing service we offer &mdash; in <span class="font-display font-medium text-brand-cyan">one fee</span><span class="text-[#D4A853]">.</span>
+                Every leasing service we offer &mdash; in <span class="font-display font-medium text-brand-cyan">one fee</span><span class="text-[#00AEEF]">.</span>
             </h2>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Most brokerages itemize photography, syndication, and screening as separate line items. We don't. The success fee covers all nine pillars of our leasing service. Add-ons are clearly labelled and never assumed.
@@ -903,24 +889,22 @@
     </div>
 </section>
 
-<!-- ── SECTION 8: INTERACTIVE CANADIAN RENT CALCULATOR ── -->
-<section id="rent-calculator" class="py-16 lg:py-24 bg-brand-navy relative overflow-hidden">
-    <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 28px 28px;" aria-hidden="true"></div>
-
+<!-- ── SECTION 8: INTERACTIVE CANADIAN RENT CALCULATOR (LIGHT MODERN DESIGN) ── -->
+<section id="rent-calculator" class="py-16 lg:py-24 bg-[#F8FAFD] border-t border-slate-200/80 relative overflow-hidden">
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <!-- Left Info Column -->
             <div>
                 <p class="text-brand-cyan font-bold text-xs sm:text-sm uppercase tracking-wider mb-4">
-                    Free Tool
+                    Free Estimation Tool
                 </p>
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-white mb-6 font-normal tracking-tight">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-brand-navy mb-6 font-extrabold tracking-tight">
                     How Much Could Your Property Earn?
                 </h2>
-                <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+                <p class="text-slate-600 text-base sm:text-lg mb-8 leading-relaxed">
                     Get an instant rent estimate for your property using the latest CMHC Rental Market Report and Statistics Canada figures. No signup required.
                 </p>
-                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-400">
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500 font-medium">
                     <span class="flex items-center gap-2">
                         <i class="fa-solid fa-calculator text-brand-cyan"></i>
                         Based on CMHC Rental Market Report
@@ -933,14 +917,14 @@
             </div>
 
             <!-- Right Calculator Card -->
-            <div class="bg-white/[0.06] backdrop-blur-sm border border-white/[0.1] rounded-2xl p-6 sm:p-8">
+            <div class="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-xl">
                 <div class="space-y-5">
                     <!-- City Dropdown -->
                     <div>
-                        <label for="calc-city" class="block text-sm font-semibold text-slate-300 mb-2">City</label>
+                        <label for="calc-city" class="block text-sm font-bold text-slate-700 mb-2">Select Your City</label>
                         <select
                             id="calc-city"
-                            class="w-full rounded-xl border border-white/10 bg-brand-navy text-white px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan/50 outline-none cursor-pointer"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 text-slate-800 px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-cyan/50 focus:border-brand-cyan outline-none cursor-pointer"
                         >
                             <option value="">Select a city</option>
                             <optgroup label="Ontario - GTA">
@@ -993,35 +977,35 @@
 
                     <!-- Bedrooms Selector -->
                     <div>
-                        <label class="block text-sm font-semibold text-slate-300 mb-2">Bedrooms</label>
-                        <div class="grid grid-cols-4 gap-2">
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Bedrooms</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                             <button
                                 type="button"
                                 data-bed="1"
-                                class="calc-bed-btn py-3 rounded-xl text-sm font-bold transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10"
+                                class="calc-bed-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 text-center"
                             >
-                                1 BR
+                                1 Bedroom
                             </button>
                             <button
                                 type="button"
                                 data-bed="2"
-                                class="calc-bed-btn py-3 rounded-xl text-sm font-bold transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10"
+                                class="calc-bed-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 text-center"
                             >
-                                2 BR
+                                2 Bedrooms
                             </button>
                             <button
                                 type="button"
                                 data-bed="3"
-                                class="calc-bed-btn py-3 rounded-xl text-sm font-bold transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10"
+                                class="calc-bed-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 text-center"
                             >
-                                3 BR
+                                3 Bedrooms
                             </button>
                             <button
                                 type="button"
                                 data-bed="4"
-                                class="calc-bed-btn py-3 rounded-xl text-sm font-bold transition-all bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10"
+                                class="calc-bed-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 text-center"
                             >
-                                4+ BR
+                                4+ Bedrooms
                             </button>
                         </div>
                     </div>
@@ -1031,20 +1015,20 @@
                         type="button"
                         id="calc-submit-btn"
                         disabled
-                        class="w-full py-4 rounded-xl bg-brand-cyan text-white font-bold text-sm hover:bg-brand-cyan-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+                        class="w-full py-4 rounded-xl bg-brand-cyan text-white font-bold text-sm hover:bg-brand-cyan-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md shadow-brand-cyan/20"
                     >
                         Calculate Rent Estimate
                     </button>
 
                     <!-- Result Box -->
-                    <div id="calc-result-box" class="hidden mt-6 pt-6 border-t border-white/10 space-y-4">
+                    <div id="calc-result-box" class="hidden mt-6 pt-6 border-t border-slate-100 space-y-4">
                         <div class="flex justify-between items-center">
-                            <span class="text-brand-cyan font-bold text-base">Estimated Monthly Rent</span>
-                            <span id="calc-result-price" class="font-bold text-3xl text-brand-cyan tabular-nums">
+                            <span class="text-brand-navy font-bold text-base">Estimated Monthly Rent</span>
+                            <span id="calc-result-price" class="font-extrabold text-3xl text-brand-cyan tabular-nums">
                                 $0/mo
                             </span>
                         </div>
-                        <p class="text-xs text-slate-400 leading-relaxed">
+                        <p class="text-xs text-slate-500 leading-relaxed">
                             * Estimates derived from the CMHC Rental Market Report and Statistics Canada housing data. Actual rent depends on property condition, location, and amenities.
                         </p>
                     </div>
@@ -1066,7 +1050,7 @@
             <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-tr from-brand-navy/85 via-brand-navy/40 to-transparent"></div>
             <div class="absolute inset-0 flex items-end p-6 sm:p-10 lg:p-14">
                 <div class="max-w-2xl">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D4A853]">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-[#00AEEF]">
                         Built for Canadian owners
                     </p>
                     <p class="mt-3 font-display text-3xl font-normal leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -1086,7 +1070,7 @@
                 &sect; 06 &middot; Money-back &amp; guarantees
             </p>
             <h2 class="mt-3 max-w-3xl font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
-                We back the price with the <span class="font-display font-medium text-brand-cyan">paperwork</span><span class="text-[#D4A853]">.</span>
+                We back the price with the <span class="font-display font-medium text-brand-cyan">paperwork</span><span class="text-[#00AEEF]">.</span>
             </h2>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Each guarantee is written into the leasing services agreement &mdash; not buried in a footer.
@@ -1101,7 +1085,7 @@
                 <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-brand-navy/55">
                     Note
                 </p>
-                <p class="mt-1 font-display text-6xl font-normal leading-none text-[#D4A853] sm:text-7xl">
+                <p class="mt-1 font-display text-6xl font-normal leading-none text-[#00AEEF] sm:text-7xl">
                     01
                 </p>
             </div>
@@ -1121,7 +1105,7 @@
                 <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-brand-navy/55">
                     Note
                 </p>
-                <p class="mt-1 font-display text-6xl font-normal leading-none text-[#D4A853] sm:text-7xl">
+                <p class="mt-1 font-display text-6xl font-normal leading-none text-[#00AEEF] sm:text-7xl">
                     02
                 </p>
             </div>
@@ -1141,7 +1125,7 @@
                 <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-brand-navy/55">
                     Note
                 </p>
-                <p class="mt-1 font-display text-6xl font-normal leading-none text-[#D4A853] sm:text-7xl">
+                <p class="mt-1 font-display text-6xl font-normal leading-none text-[#00AEEF] sm:text-7xl">
                     03
                 </p>
             </div>
@@ -1167,7 +1151,7 @@
                 &sect; 07 &middot; Owners on our pricing
             </p>
             <h2 class="mt-3 font-display text-3xl font-normal leading-tight text-brand-navy sm:text-4xl">
-                No surprise invoices. <span class="font-display font-medium text-brand-cyan">Ever</span><span class="text-[#D4A853]">.</span>
+                No surprise invoices. <span class="font-display font-medium text-brand-cyan">Ever</span><span class="text-[#00AEEF]">.</span>
             </h2>
             <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                 What owners say about engaging a success-fee leasing platform instead of a percentage-based property manager.
@@ -1178,7 +1162,7 @@
         <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div class="rounded-3xl border border-slate-200/80 bg-[#FBFAF6] p-8 flex flex-col justify-between shadow-sm">
                 <div>
-                    <div class="flex items-center gap-1 text-[#D4A853] mb-4">
+                    <div class="flex items-center gap-1 text-[#00AEEF] mb-4">
                         <i class="fa-solid fa-star text-sm"></i>
                         <i class="fa-solid fa-star text-sm"></i>
                         <i class="fa-solid fa-star text-sm"></i>
@@ -1197,7 +1181,7 @@
 
             <div class="rounded-3xl border border-slate-200/80 bg-[#FBFAF6] p-8 flex flex-col justify-between shadow-sm">
                 <div>
-                    <div class="flex items-center gap-1 text-[#D4A853] mb-4">
+                    <div class="flex items-center gap-1 text-[#00AEEF] mb-4">
                         <i class="fa-solid fa-star text-sm"></i>
                         <i class="fa-solid fa-star text-sm"></i>
                         <i class="fa-solid fa-star text-sm"></i>
@@ -1205,7 +1189,7 @@
                         <i class="fa-solid fa-star text-sm"></i>
                     </div>
                     <blockquote class="text-sm sm:text-base leading-relaxed text-slate-600">
-                        &ldquo;Zero upfront cost gave us true peace of mind. They handled professional photography, MLS syndication, and tenant credit vetting without charging a single dollar until the lease was signed.&rdquo;
+                        &ldquo;Transparent pricing gave us true peace of mind. They handled professional photography, MLS syndication, and tenant credit vetting seamlessly without recurring monthly management fees.&rdquo;
                     </blockquote>
                 </div>
                 <div class="mt-6 pt-5 border-t border-slate-200/70">
@@ -1216,7 +1200,7 @@
 
             <div class="rounded-3xl border border-slate-200/80 bg-[#FBFAF6] p-8 flex flex-col justify-between shadow-sm">
                 <div>
-                    <div class="flex items-center gap-1 text-[#D4A853] mb-4">
+                    <div class="flex items-center gap-1 text-[#00AEEF] mb-4">
                         <i class="fa-solid fa-star text-sm"></i>
                         <i class="fa-solid fa-star text-sm"></i>
                         <i class="fa-solid fa-star text-sm"></i>
@@ -1236,50 +1220,94 @@
     </div>
 </section>
 
-<!-- ── SECTION 12: PRICING & FEES FAQ ACCORDION ── -->
-<section class="relative bg-[#FBFAF6] py-20 sm:py-24">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.05]" style="background-image: radial-gradient(#03234B 1px, transparent 1px); background-size: 28px 28px;"></div>
+<!-- ── SECTION 12: PRICING & FEES FAQ ACCORDION (FULL WIDTH 2-COLUMN) ── -->
+<section class="relative bg-[#F8FAFD] py-16 sm:py-20 lg:py-24 border-t border-slate-200/80">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#03234B 1px, transparent 1px); background-size: 28px 28px;"></div>
     
-    <div class="relative mx-auto max-w-3xl px-4 sm:px-6">
-        <div class="mb-12 text-center">
-            <p class="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-brand-cyan">
-                Frequently Asked
-            </p>
-            <h2 class="font-display text-3xl font-normal leading-tight tracking-tight text-brand-navy sm:text-4xl md:text-[2.75rem]">
-                Pricing &amp; Fees - Frequently Asked
-            </h2>
-            <span aria-hidden="true" class="mx-auto mt-5 block h-px w-20 bg-gradient-to-r from-transparent via-[#D4A853] to-transparent"></span>
+    <div class="relative mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-slate-200">
+            <div>
+                <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-cyan">
+                    <span class="h-2 w-2 rounded-full bg-brand-cyan"></span>
+                    PRICING TRANSPARENCY &middot; FAQ
+                </p>
+                <h2 class="font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl md:text-[2.6rem]">
+                    Pricing &amp; Fees Frequently Asked Questions
+                </h2>
+                <p class="mt-3 text-base text-slate-600 max-w-3xl">
+                    Straightforward answers regarding our success-fee model, transparent onboarding, tenant replacement guarantee, and institutional lease-ups.
+                </p>
+            </div>
+            <div class="shrink-0">
+                <a href="{{ url('/contact?type=owner') }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-brand-navy shadow-sm transition-all hover:bg-slate-50 hover:border-slate-400">
+                    <span>Ask Our Finance Team</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-brand-cyan"></i>
+                </a>
+            </div>
         </div>
 
-                <div class="border-t border-slate-200/70">
-            @if(isset($faqs) && count($faqs) > 0)
-                @foreach($faqs as $index => $faq)
-                    @php
-                        $numStr = str_pad($index + 1, 2, '0', STR_PAD_LEFT);
-                        $isFirst = $index === 0;
-                    @endphp
-                    <div class="faq-item border-b border-slate-200/70">
-                        <button type="button" class="faq-toggle flex w-full cursor-pointer items-start justify-between gap-6 px-2 py-6 text-left transition-colors duration-200 hover:bg-slate-50/60 sm:px-3">
-                            <div class="flex items-start gap-4">
-                                <span class="faq-num mt-1 text-sm font-bold tracking-wide {{ $isFirst ? 'text-brand-cyan' : 'text-[#D4A853]' }}">{{ $numStr }}</span>
-                                <h3 class="faq-title text-base sm:text-lg font-bold leading-snug tracking-tight {{ $isFirst ? 'text-brand-cyan' : 'text-brand-navy' }} md:text-xl">
-                                    {{ $faq->question }}
-                                </h3>
-                            </div>
-                            <span class="faq-icon mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border {{ $isFirst ? 'border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan' : 'border-[#D4A853]/30 bg-white text-[#D4A853]' }} transition-transform duration-300">
-                                <i class="fa-solid {{ $isFirst ? 'fa-minus' : 'fa-plus' }} text-xs"></i>
-                            </span>
-                        </button>
-                        <div class="faq-body {{ $isFirst ? '' : 'hidden' }} pb-6 pl-2 pr-12 text-sm sm:text-base leading-relaxed text-slate-600 sm:pl-3">
-                            <div class="pl-10 sm:pl-11">
+        @if(isset($faqs) && count($faqs) > 0)
+            @php
+                $half = ceil(count($faqs) / 2);
+                $leftFaqs = $faqs->slice(0, $half);
+                $rightFaqs = $faqs->slice($half);
+            @endphp
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start w-full">
+                <!-- Left Column Stack -->
+                <div class="space-y-6">
+                    @foreach($leftFaqs as $index => $faq)
+                        @php
+                            $numStr = str_pad($loop->iteration, 2, '0', STR_PAD_LEFT);
+                        @endphp
+                        <div class="faq-item rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:border-brand-cyan/40">
+                            <button type="button" class="faq-toggle flex w-full cursor-pointer items-start justify-between gap-4 text-left">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="faq-num mt-0.5 inline-flex items-center justify-center rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold tracking-wide text-brand-cyan border border-sky-100">
+                                        {{ $numStr }}
+                                    </span>
+                                    <h3 class="faq-title text-base sm:text-lg font-bold leading-snug tracking-tight text-brand-navy">
+                                        {{ $faq->question }}
+                                    </h3>
+                                </div>
+                                <span class="faq-icon mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition-transform duration-300">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </span>
+                            </button>
+                            <div class="faq-body hidden pt-4 mt-4 border-t border-slate-100 text-sm sm:text-base leading-relaxed text-slate-600">
                                 {!! nl2br(e($faq->answer)) !!}
                             </div>
                         </div>
-                    </div>
-                @endforeach
-            @endif
-        </div>
-        </div>
+                    @endforeach
+                </div>
+
+                <!-- Right Column Stack -->
+                <div class="space-y-6">
+                    @foreach($rightFaqs as $index => $faq)
+                        @php
+                            $numStr = str_pad($half + $loop->iteration, 2, '0', STR_PAD_LEFT);
+                        @endphp
+                        <div class="faq-item rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:border-brand-cyan/40">
+                            <button type="button" class="faq-toggle flex w-full cursor-pointer items-start justify-between gap-4 text-left">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="faq-num mt-0.5 inline-flex items-center justify-center rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold tracking-wide text-brand-cyan border border-sky-100">
+                                        {{ $numStr }}
+                                    </span>
+                                    <h3 class="faq-title text-base sm:text-lg font-bold leading-snug tracking-tight text-brand-navy">
+                                        {{ $faq->question }}
+                                    </h3>
+                                </div>
+                                <span class="faq-icon mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition-transform duration-300">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </span>
+                            </button>
+                            <div class="faq-body hidden pt-4 mt-4 border-t border-slate-100 text-sm sm:text-base leading-relaxed text-slate-600">
+                                {!! nl2br(e($faq->answer)) !!}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 </section>
 
@@ -1358,11 +1386,11 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', function () {
             selectedBed = this.getAttribute('data-bed');
             bedButtons.forEach(b => {
-                b.classList.remove('bg-brand-cyan', 'text-white');
-                b.classList.add('bg-white/5', 'text-slate-300', 'border-white/10');
+                b.classList.remove('bg-brand-cyan', 'text-white', 'border-brand-cyan');
+                b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
             });
-            this.classList.remove('bg-white/5', 'text-slate-300', 'border-white/10');
-            this.classList.add('bg-brand-cyan', 'text-white');
+            this.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+            this.classList.add('bg-brand-cyan', 'text-white', 'border-brand-cyan');
             resultBox.classList.add('hidden');
             checkReady();
         });
@@ -1385,60 +1413,25 @@ document.addEventListener('DOMContentLoaded', function () {
         const toggle = item.querySelector('.faq-toggle');
         const body = item.querySelector('.faq-body');
         const icon = item.querySelector('.faq-icon i');
-        const num = item.querySelector('.faq-num');
-        const title = item.querySelector('.faq-title');
 
         if (toggle && body) {
             toggle.addEventListener('click', function () {
-                const isCurrentlyOpen = !body.classList.contains('hidden');
+                const isOpen = !body.classList.contains('hidden');
 
-                // Close all items
-                faqItems.forEach(otherItem => {
-                    const otherBody = otherItem.querySelector('.faq-body');
-                    const otherIcon = otherItem.querySelector('.faq-icon i');
-                    const otherNum = otherItem.querySelector('.faq-num');
-                    const otherTitle = otherItem.querySelector('.faq-title');
-                    const otherIconWrap = otherItem.querySelector('.faq-icon');
-
-                    if (otherBody) otherBody.classList.add('hidden');
-                    if (otherIcon) {
-                        otherIcon.classList.remove('fa-minus');
-                        otherIcon.classList.add('fa-plus');
+                if (isOpen) {
+                    body.classList.add('hidden');
+                    if (icon) {
+                        icon.classList.remove('fa-minus');
+                        icon.classList.add('fa-plus');
                     }
-                    if (otherNum) {
-                        otherNum.classList.remove('text-brand-cyan');
-                        otherNum.classList.add('text-[#D4A853]');
-                    }
-                    if (otherTitle) {
-                        otherTitle.classList.remove('text-brand-cyan');
-                        otherTitle.classList.add('text-brand-navy');
-                    }
-                    if (otherIconWrap) {
-                        otherIconWrap.classList.remove('border-brand-cyan/30', 'bg-brand-cyan/10', 'text-brand-cyan');
-                        otherIconWrap.classList.add('border-[#D4A853]/30', 'bg-white', 'text-[#D4A853]');
-                    }
-                });
-
-                // If it was closed, open it
-                if (!isCurrentlyOpen) {
+                    item.classList.remove('border-brand-cyan/40', 'shadow-md');
+                } else {
                     body.classList.remove('hidden');
                     if (icon) {
                         icon.classList.remove('fa-plus');
                         icon.classList.add('fa-minus');
                     }
-                    if (num) {
-                        num.classList.remove('text-[#D4A853]');
-                        num.classList.add('text-brand-cyan');
-                    }
-                    if (title) {
-                        title.classList.remove('text-brand-navy');
-                        title.classList.add('text-brand-cyan');
-                    }
-                    const iconWrap = item.querySelector('.faq-icon');
-                    if (iconWrap) {
-                        iconWrap.classList.remove('border-[#D4A853]/30', 'bg-white', 'text-[#D4A853]');
-                        iconWrap.classList.add('border-brand-cyan/30', 'bg-brand-cyan/10', 'text-brand-cyan');
-                    }
+                    item.classList.add('border-brand-cyan/40', 'shadow-md');
                 }
             });
         }

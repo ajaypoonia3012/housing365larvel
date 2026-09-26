@@ -94,18 +94,18 @@
             <!-- Right Sidebar -->
             <aside class="lg:col-span-4 space-y-8">
                 
-                <!-- Advisory CTA Card -->
-                <div class="rounded-3xl bg-brand-navy text-white p-8 relative overflow-hidden shadow-xl">
-                    <div class="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.3)_0%,transparent_70%)] blur-xl"></div>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/20 px-3 py-1 text-xs font-semibold text-brand-cyan uppercase tracking-wider mb-4">
+                <!-- Advisory CTA Card (Light Modern) -->
+                <div class="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-brand-cyan/30 p-8 relative overflow-hidden shadow-sm">
+                    <div class="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.15)_0%,transparent_70%)] blur-xl"></div>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-cyan/15 border border-brand-cyan/25 px-3 py-1 text-xs font-bold text-brand-cyan uppercase tracking-wider mb-4">
                         <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
                         Complimentary Advisory
                     </span>
-                    <h3 class="font-display text-2xl font-normal text-white mb-3">Maximize Your Rental Cash Flow</h3>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+                    <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">Maximize Your Rental Cash Flow</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
                         Get verified market comps, tenant screening analysis, and yield optimization strategies tailored to your property.
                     </p>
-                    <a href="{{ route('contact') }}" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan py-3 px-5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/25 hover:bg-brand-cyan-hover transition">
+                    <a href="{{ route('contact') }}" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan py-3.5 px-5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/25 hover:bg-brand-cyan-hover transition">
                         <span>Talk to an Expert</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
@@ -155,19 +155,19 @@
 
         </div>
 
-        <!-- Standard Bottom CTA Banner -->
-        <div class="relative overflow-hidden rounded-3xl bg-brand-navy text-white py-14 sm:py-16 px-6 sm:px-12 text-center mt-20 shadow-2xl">
-            <div class="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.3)_0%,transparent_70%)] blur-2xl"></div>
-            <div class="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.2)_0%,transparent_70%)] blur-2xl"></div>
+        <!-- Light Modern Bottom CTA Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-slate-200/90 py-14 sm:py-16 px-6 sm:px-12 text-center mt-20 shadow-sm">
+            <div class="pointer-events-none absolute -bottom-20 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.15)_0%,transparent_70%)] blur-2xl"></div>
+            <div class="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(0,174,239,0.1)_0%,transparent_70%)] blur-2xl"></div>
             
             <div class="relative z-10 max-w-2xl mx-auto">
-                <span class="inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-cyan mb-4">
+                <span class="inline-flex items-center gap-2 rounded-full border border-brand-cyan/25 bg-brand-cyan/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-cyan mb-4">
                     Housing 365 Residential Management
                 </span>
-                <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-white mb-4">
+                <h3 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-navy mb-4">
                     Turn Your Rental Property Into a <span class="text-brand-cyan">Hands-Off Asset</span>
                 </h3>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                     Discover why hundreds of property owners across Ontario, Alberta, British Columbia, Florida, and Texas trust Housing 365 for tenant screening, leasing, and asset care.
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-4">
@@ -175,7 +175,7 @@
                         <span>Talk to an Expert</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
-                    <a href="{{ route('pricing') }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 backdrop-blur-sm px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 transition">
+                    <a href="{{ route('pricing') }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white shadow-sm px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-brand-navy hover:bg-slate-50 transition">
                         <span>View Transparent Pricing</span>
                     </a>
                 </div>

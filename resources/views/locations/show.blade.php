@@ -24,37 +24,32 @@
     </div>
 </div>
 
-<!-- ── HERO SHOWCASE ── -->
-<section class="relative bg-brand-navy text-white overflow-hidden py-16 sm:py-24">
-    <div class="absolute inset-0 z-0">
-        <img src="{{ $bgImg }}" 
-             alt="{{ $cityName }} skyline" 
-             onerror="this.src='/city-placeholder-c.svg'"
-             class="w-full h-full object-cover opacity-25 filter brightness-75 scale-105 transition-transform duration-1000">
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/90 to-brand-navy/60"></div>
-    </div>
+<!-- ── HERO SHOWCASE (LIGHT ELEGANT DESIGN) ── -->
+<section class="relative bg-gradient-to-b from-[#F7FAFD] via-white to-[#F0F6FC] overflow-hidden py-16 sm:py-24">
+    <!-- Ambient Glow Effects -->
+    <div class="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full opacity-40 blur-3xl" style="background: radial-gradient(circle, rgba(0,174,239,0.18) 0%, transparent 70%)" aria-hidden="true"></div>
 
     <div class="relative z-10 mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 rounded-full border border-brand-cyan/40 bg-brand-cyan/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-cyan mb-4">
+            <div class="inline-flex items-center gap-2 rounded-full border border-brand-cyan/20 bg-brand-cyan/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-cyan mb-4">
                 <span class="size-2 rounded-full bg-brand-cyan animate-pulse"></span>
                 {{ $cityName }} LEASING METRO
             </div>
 
-            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white leading-[1.1]">
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-navy leading-[1.1]">
                 Full-Service Leasing in <br>
-                <span class="font-medium text-brand-cyan">{{ $cityName }}</span>
+                <span class="text-brand-cyan font-extrabold">{{ $cityName }}</span>
             </h1>
 
-            <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            <p class="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
                 {{ $city->description ?? "Premier tenant placement, property marketing, and lease management across {$cityName}." }}
             </p>
 
             <div class="mt-8 flex flex-wrap gap-4 items-center">
-                <a href="{{ route('properties.index', ['city' => $cityName]) }}" class="px-7 py-3.5 rounded-full bg-brand-cyan hover:bg-brand-cyan-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-brand-cyan/30 transition-all duration-200 hover:-translate-y-0.5">
+                <a href="{{ route('properties.index', ['city' => $cityName]) }}" class="px-8 py-4 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5">
                     Browse {{ $cityName }} Rentals
                 </a>
-                <a href="{{ route('contact') }}" class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold uppercase tracking-wider border border-white/20 transition-all duration-200">
+                <a href="{{ route('contact') }}" class="px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-brand-navy text-xs sm:text-sm font-bold uppercase tracking-wider border border-slate-300 shadow-sm transition-all duration-200">
                     Get Free Rental Estimate
                 </a>
             </div>
@@ -155,17 +150,17 @@
     </div>
 </section>
 
-<!-- ── CTA BANNER ── -->
-<section class="py-16 sm:py-20 bg-brand-navy text-white text-center">
-    <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
+<!-- ── CTA BANNER (LIGHT MODERN) ── -->
+<section class="py-16 sm:py-20 lg:py-24 bg-gradient-to-r from-sky-50 via-white to-cyan-50 border-t border-slate-200">
+    <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
         <div class="max-w-2xl mx-auto">
-            <h2 class="font-display text-3xl sm:text-4xl text-white font-normal mb-4">
+            <h2 class="font-display text-3xl sm:text-4xl text-brand-navy font-extrabold mb-4">
                 Looking to rent or lease in <span class="text-brand-cyan">{{ $cityName }}</span>?
             </h2>
-            <p class="text-slate-300 text-sm sm:text-base mb-8">
+            <p class="text-slate-600 text-base sm:text-lg mb-8">
                 Connect with our local on-the-ground leasing specialists today for expert market advice and immediate property showings.
             </p>
-            <a href="{{ route('contact') }}" class="inline-block px-8 py-4 rounded-full bg-brand-cyan hover:bg-brand-cyan-hover text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-cyan/30 transition">
+            <a href="{{ route('contact') }}" class="inline-block px-8 py-4 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-cyan/25 transition">
                 Talk to a {{ $cityName }} Specialist
             </a>
         </div>

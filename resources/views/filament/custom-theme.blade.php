@@ -14,7 +14,7 @@
         --brand-navy-dark: #021630;
         --brand-cyan: #00AEEF;
         --brand-cyan-hover: #0096C7;
-        --brand-gold: #D4A853;
+        --brand-accent: #00AEEF;
         --font-sans: 'Inter', sans-serif;
         --font-heading: 'Plus Jakarta Sans', sans-serif;
     }

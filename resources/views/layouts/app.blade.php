@@ -45,10 +45,10 @@
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <meta name="theme-color" content="#03234B">
 
-    <!-- Fonts: Inter, Plus Jakarta Sans, DM Serif Display -->
+    <!-- Font: DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 
     <!-- Font Awesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -75,25 +75,49 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
-                        display: ['DM Serif Display', 'serif'],
+                        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        heading: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    fontSize: {
+                        xs: ['0.8125rem', { lineHeight: '1.25rem' }],
+                        sm: ['0.9375rem', { lineHeight: '1.4rem' }],
+                        base: ['1rem', { lineHeight: '1.65rem' }],
+                        lg: ['1.125rem', { lineHeight: '1.75rem' }],
+                        xl: ['1.25rem', { lineHeight: '1.75rem' }],
+                        '2xl': ['1.5rem', { lineHeight: '2rem' }],
+                        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
+                        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
+                        '5xl': ['3rem', { lineHeight: '1.15' }],
+                        '6xl': ['3.75rem', { lineHeight: '1.1' }],
                     }
                 }
             }
         }
     </script>
     <style>
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
             background-color: #FFFFFF;
             color: #1E293B;
         }
-        .font-display {
-            font-family: 'DM Serif Display', serif;
+        h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
+            letter-spacing: -0.02em;
         }
-        .font-heading {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+        p {
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+        a, button, input, select, textarea {
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
         }
     </style>
     @stack('styles')

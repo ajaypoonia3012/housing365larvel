@@ -206,7 +206,7 @@
                         </div>
 
                         <div class="rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-md">
-                            <i class="fa-solid fa-award mx-auto mb-1 text-lg text-amber-400 block"></i>
+                            <i class="fa-solid fa-award mx-auto mb-1 text-lg text-brand-cyan block"></i>
                             <p class="font-display text-xl sm:text-2xl font-bold text-white">
                                 98%
                             </p>
