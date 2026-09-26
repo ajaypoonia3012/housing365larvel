@@ -90,22 +90,27 @@ class FrontendController extends Controller
 
     public function storeInquiry(Request $request)
     {
+        // 1. Honeypot check: If the hidden honeypot field is filled, silently discard (bot detected)
+        if ($request->filled('website_url_hp')) {
+            return back()->with('success', 'Thank you! Your message has been received. Our team will contact you shortly.');
+        }
+
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
+            'name' => 'required|string|max:150',
+            'email' => 'required|email:rfc,filter|max:255',
             'phone' => 'nullable|string|max:50',
             'service_type' => 'nullable|string|max:100',
             'subject' => 'nullable|string|max:255',
-            'message' => 'required|string',
+            'message' => 'required|string|max:5000',
         ]);
 
         Inquiry::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'service_type' => $validated['service_type'] ?? 'General',
-            'subject' => $validated['subject'] ?? 'Website Inquiry',
-            'message' => $validated['message'],
+            'name' => strip_tags(trim($validated['name'])),
+            'email' => filter_var(trim($validated['email']), FILTER_SANITIZE_EMAIL),
+            'phone' => !empty($validated['phone']) ? strip_tags(trim($validated['phone'])) : null,
+            'service_type' => strip_tags($validated['service_type'] ?? 'General'),
+            'subject' => strip_tags($validated['subject'] ?? 'Website Inquiry'),
+            'message' => strip_tags(trim($validated['message'])),
             'status' => 'new',
         ]);
 

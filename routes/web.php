@@ -15,7 +15,7 @@ Route::get('/locations/{city}', [FrontendController::class, 'locationDetail'])->
 Route::get('/pricing', [FrontendController::class, 'pricing'])->name('pricing');
 Route::get('/reviews', [FrontendController::class, 'reviews'])->name('reviews');
 Route::get('/contact', [FrontendController::class, 'contact'])->name('contact');
-Route::post('/inquiry', [FrontendController::class, 'storeInquiry'])->name('inquiry.store');
+Route::post('/inquiry', [FrontendController::class, 'storeInquiry'])->name('inquiry.store')->middleware('throttle:5,1');
 
 // Role-Based Silo Hubs
 Route::get('/owners', [FrontendController::class, 'owners'])->name('owners');

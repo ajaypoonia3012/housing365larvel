@@ -155,6 +155,10 @@
 
                     <form action="{{ route('inquiry.store') }}" method="POST" class="space-y-4">
                         @csrf
+                        <div class="hidden" style="display:none !important;" aria-hidden="true">
+                            <label for="website_url_hp">Security Check - Leave Empty</label>
+                            <input type="text" name="website_url_hp" id="website_url_hp" tabindex="-1" autocomplete="off">
+                        </div>
                         <input type="hidden" name="service_type" value="Property Tour / Application">
                         <input type="hidden" name="subject" value="Inquiry for {{ $property->title }} (ID: {{ $property->id }})">
 

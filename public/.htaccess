@@ -5,6 +5,17 @@
 
     RewriteEngine On
 
+    # Block access to hidden files and directories (except .well-known for SSL certs)
+    RewriteCond %{REQUEST_URI} "!(^|/)\.well-known([^./]+)?/" [NC]
+    RewriteCond %{SCRIPT_FILENAME} -d [OR]
+    RewriteCond %{SCRIPT_FILENAME} -f
+    RewriteRule "(^|/)\." - [F]
+
+    # Block direct access to sensitive file types
+    <FilesMatch "(^\.|\.(env|log|sql|sqlite|bak|config|ini|sh|dist|lock|yml|yaml|md))$">
+        Require all denied
+    </FilesMatch>
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -22,4 +33,11 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Block access to git and sensitive directories
+<IfModule mod_authz_core.c>
+    <Files ~ "^\.">
+        Require all denied
+    </Files>
 </IfModule>

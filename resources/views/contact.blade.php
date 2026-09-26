@@ -151,6 +151,10 @@
 
                     <form action="{{ route('inquiry.store') }}" method="POST" class="space-y-6">
                         @csrf
+                        <div class="hidden" style="display:none !important;" aria-hidden="true">
+                            <label for="website_url_hp">Security Check - Leave Empty</label>
+                            <input type="text" name="website_url_hp" id="website_url_hp" tabindex="-1" autocomplete="off">
+                        </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
