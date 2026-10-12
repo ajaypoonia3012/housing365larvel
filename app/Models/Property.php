@@ -14,5 +14,7 @@ class Property extends Model
         'featured' => 'boolean',
         'price' => 'decimal:2',
         'bathrooms' => 'float',
+        'latitude' => 'float',
+        'longitude' => 'float',
     ];
 }

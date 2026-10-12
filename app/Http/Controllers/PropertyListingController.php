@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Property;
 use App\Models\CityLocation;
+use Illuminate\Support\Facades\Schema;
 
 class PropertyListingController extends Controller
 {
@@ -34,7 +35,19 @@ class PropertyListingController extends Controller
             $query->where('status', 'Available');
         }
 
-        $allProperties = (clone $query)->get(['id', 'title', 'slug', 'price', 'bedrooms', 'bathrooms', 'sqft', 'address', 'city', 'state', 'latitude', 'longitude', 'image', 'property_type']);
+        $selectColumns = [
+            'id', 'title', 'slug', 'price', 'bedrooms', 'bathrooms',
+            'sqft', 'address', 'city', 'state', 'image', 'property_type'
+        ];
+
+        if (Schema::hasColumn('properties', 'latitude')) {
+            $selectColumns[] = 'latitude';
+        }
+        if (Schema::hasColumn('properties', 'longitude')) {
+            $selectColumns[] = 'longitude';
+        }
+
+        $allProperties = (clone $query)->get($selectColumns);
         $properties = $query->latest()->paginate(9)->withQueryString();
         $cities = CityLocation::orderBy('name')->pluck('name');
         $types = ['Apartment', 'Condo', 'House', 'Loft', 'Penthouse', 'Townhouse'];

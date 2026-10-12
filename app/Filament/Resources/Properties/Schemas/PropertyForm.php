@@ -29,6 +29,12 @@ class PropertyForm
                     ->default('CA'),
                 TextInput::make('postal_code')
                     ->default(null),
+                TextInput::make('latitude')
+                    ->numeric()
+                    ->default(null),
+                TextInput::make('longitude')
+                    ->numeric()
+                    ->default(null),
                 TextInput::make('price')
                     ->required()
                     ->numeric()

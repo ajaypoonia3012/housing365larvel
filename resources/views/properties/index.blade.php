@@ -178,7 +178,7 @@
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-brand-cyan"></i> {{ $prop->sqft ? $prop->sqft . ' sqft' : 'Spacious' }}</span>
                             </div>
                             <a href="{{ route('properties.show', $prop->slug) }}" class="w-full block text-center py-3 rounded-xl bg-slate-50 hover:bg-brand-cyan hover:text-white text-brand-navy font-bold text-xs uppercase tracking-wider transition duration-200">
-                                View Details & Apply
+                                <span>View Suite Details</span>
                             </a>
                         </div>
                     </div>
@@ -228,6 +228,7 @@
         </div>
     </div>
 </section>
+
 @push('scripts')
 <!-- Leaflet JS & CSS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
@@ -256,6 +257,34 @@
         }
     }
 
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url, fallback) {
+        if (!url || typeof url !== 'string') return fallback;
+        const trimmed = url.trim();
+        if (trimmed.startsWith('https://') || trimmed.startsWith('http://') || trimmed.startsWith('/')) {
+            return encodeURI(trimmed);
+        }
+        return fallback;
+    }
+
+    function isValidCoordinate(lat, lng) {
+        if (lat === null || lng === null || lat === undefined || lng === undefined) return false;
+        if (typeof lat === 'string' && lat.trim() === '') return false;
+        if (typeof lng === 'string' && lng.trim() === '') return false;
+        const numLat = parseFloat(lat);
+        const numLng = parseFloat(lng);
+        return !isNaN(numLat) && !isNaN(numLng) && numLat >= -90 && numLat <= 90 && numLng >= -180 && numLng <= 180;
+    }
+
     function initMap() {
         if (mapInstance) {
             setTimeout(() => mapInstance.invalidateSize(), 150);
@@ -274,54 +303,62 @@
 
         const bounds = [];
 
-        geoProperties.forEach(p => {
-            let lat = parseFloat(p.latitude);
-            let lng = parseFloat(p.longitude);
+        if (Array.isArray(geoProperties)) {
+            geoProperties.forEach(p => {
+                if (!p) return;
 
-            if (!lat || !lng || isNaN(lat) || isNaN(lng)) {
-                if (p.city && p.city.toLowerCase().includes('vancouver')) {
-                    lat = 49.2827; lng = -123.1207;
-                } else if (p.city && p.city.toLowerCase().includes('new york')) {
-                    lat = 40.7128; lng = -74.0060;
-                } else if (p.city && p.city.toLowerCase().includes('miami')) {
-                    lat = 25.7617; lng = -80.1918;
-                } else {
-                    lat = 43.6532 + (Math.random() - 0.5) * 0.08;
-                    lng = -79.3832 + (Math.random() - 0.5) * 0.08;
+                // Only plot verified coordinates; omit properties without valid coordinates
+                if (!isValidCoordinate(p.latitude, p.longitude)) {
+                    return;
                 }
-            }
 
-            bounds.push([lat, lng]);
+                const lat = parseFloat(p.latitude);
+                const lng = parseFloat(p.longitude);
 
-            const priceFormatted = '$' + Number(p.price || 0).toLocaleString();
+                bounds.push([lat, lng]);
 
-            const icon = L.divIcon({
-                className: 'custom-map-marker',
-                html: `<div style="background:#03234B; color:white; font-weight:bold; font-size:11px; padding:4px 8px; border-radius:9999px; border:2px solid #00AEEF; box-shadow:0 4px 12px rgba(0,0,0,0.3); white-space:nowrap; cursor:pointer;">${priceFormatted}</div>`,
-                iconSize: [60, 24],
-                iconAnchor: [30, 12]
-            });
+                const priceNum = Number(p.price) || 0;
+                const priceFormatted = '$' + priceNum.toLocaleString();
 
-            const popupContent = `
-                <div style="width:230px; font-family:'DM Sans', sans-serif; padding:4px;">
-                    <img src="${p.image || '/city-placeholder-b.svg'}" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-bottom:8px;" />
-                    <div style="font-weight:bold; font-size:15px; color:#03234B;">${priceFormatted}<span style="font-size:11px; color:#64748B; font-weight:normal;">/mo</span></div>
-                    <div style="font-weight:bold; font-size:12px; color:#0F172A; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
-                    <div style="font-size:11px; color:#64748B; margin-top:2px;">${p.city}, ${p.state}</div>
-                    <div style="font-size:11px; color:#00AEEF; font-weight:bold; margin-top:6px; display:flex; gap:8px;">
-                        <span>${p.bedrooms || 1} ${(p.bedrooms == 1) ? 'Bedroom' : 'Bedrooms'}</span> &bull; <span>${p.bathrooms || 1} Baths</span>
+                const safeTitle = escapeHtml(p.title || 'Property');
+                const safeCity = escapeHtml(p.city || '');
+                const safeState = escapeHtml(p.state || '');
+                const safeLocation = [safeCity, safeState].filter(Boolean).join(', ');
+                const safeSlug = encodeURIComponent(p.slug || '');
+                const safeImage = sanitizeUrl(p.image, '/city-placeholder-b.svg');
+                const bedrooms = parseInt(p.bedrooms, 10) || 1;
+                const bathrooms = parseFloat(p.bathrooms) || 1;
+
+                const icon = L.divIcon({
+                    className: 'custom-map-marker',
+                    html: `<div style="background:#03234B; color:white; font-weight:bold; font-size:11px; padding:4px 8px; border-radius:9999px; border:2px solid #00AEEF; box-shadow:0 4px 12px rgba(0,0,0,0.3); white-space:nowrap; cursor:pointer;">${priceFormatted}</div>`,
+                    iconSize: [60, 24],
+                    iconAnchor: [30, 12]
+                });
+
+                const popupContent = `
+                    <div style="width:230px; font-family:'DM Sans', sans-serif; padding:4px;">
+                        <img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-bottom:8px;" onerror="this.src='/city-placeholder-b.svg';" />
+                        <div style="font-weight:bold; font-size:15px; color:#03234B;">${priceFormatted}<span style="font-size:11px; color:#64748B; font-weight:normal;">/mo</span></div>
+                        <div style="font-weight:bold; font-size:12px; color:#0F172A; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${safeTitle}">${safeTitle}</div>
+                        <div style="font-size:11px; color:#64748B; margin-top:2px;">${safeLocation}</div>
+                        <div style="font-size:11px; color:#00AEEF; font-weight:bold; margin-top:6px; display:flex; gap:8px;">
+                            <span>${bedrooms} ${bedrooms === 1 ? 'Bedroom' : 'Bedrooms'}</span> &bull; <span>${bathrooms} Baths</span>
+                        </div>
+                        <a href="/properties/${safeSlug}" style="display:block; text-align:center; background:#00AEEF; color:white; font-size:11px; font-weight:bold; padding:6px 12px; border-radius:8px; margin-top:8px; text-decoration:none;">View Details &rarr;</a>
                     </div>
-                    <a href="/properties/${p.slug}" style="display:block; text-align:center; background:#00AEEF; color:white; font-size:11px; font-weight:bold; padding:6px 12px; border-radius:8px; margin-top:8px; text-decoration:none;">View Details &rarr;</a>
-                </div>
-            `;
+                `;
 
-            L.marker([lat, lng], { icon: icon })
-                .addTo(mapInstance)
-                .bindPopup(popupContent);
-        });
+                L.marker([lat, lng], { icon: icon })
+                    .addTo(mapInstance)
+                    .bindPopup(popupContent);
+            });
+        }
 
         if (bounds.length > 0) {
             mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 14 });
+        } else {
+            mapInstance.setView([defaultLat, defaultLng], 11);
         }
     }
 </script>
