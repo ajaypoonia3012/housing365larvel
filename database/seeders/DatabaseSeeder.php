@@ -307,7 +307,7 @@ class DatabaseSeeder extends Seeder
                 'avg_rent' => '$2,450',
                 'available_units_count' => 140,
                 'description' => 'Canada financial hub with premier downtown and midtown residential communities.',
-                'image' => 'https://images.unsplash.com/photo-1507992781348-310259076fa0?w=600&auto=format&fit=crop&q=80',
+                'image' => 'https://images.unsplash.com/photo-1517090504586-fde19ea6066f?w=800&auto=format&fit=crop&q=80',
                 'is_featured' => true
             ],
             [
