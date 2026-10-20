@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $post->title . ' | Housing 365 Guides')
-@section('meta_description', Str::limit(strip_tags($post->excerpt ?? $post->content), 150))
+@section('meta_description', $post->meta_description ?? Str::limit(strip_tags($post->excerpt ?? $post->body ?? $post->content), 150))
 
 @section('content')
 
@@ -64,9 +64,25 @@
                         </div>
                     @endif
 
-                    <div class="text-base sm:text-[17px] text-slate-700 leading-relaxed space-y-5">
-                        {!! nl2br(e($post->content)) !!}
+                    <div class="text-base sm:text-[17px] text-slate-700 leading-relaxed space-y-5 prose prose-slate max-w-none">
+                        @php
+                            $articleBody = $post->body ?? $post->content ?? '';
+                        @endphp
+                        @if(Str::contains($articleBody, ['<p>', '<h2>', '<h3>', '<ul>', '<ol>', '<div>']))
+                            {!! $articleBody !!}
+                        @else
+                            {!! Str::markdown($articleBody) !!}
+                        @endif
                     </div>
+
+                    @if(!empty($post->tags))
+                        <div class="pt-6 border-t border-slate-100 flex flex-wrap gap-2 items-center">
+                            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Tags:</span>
+                            @foreach((array)$post->tags as $tag)
+                                <span class="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-brand-cyan/10 hover:text-brand-cyan transition">#{{ $tag }}</span>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
                 <!-- Post Footer Action Bar -->

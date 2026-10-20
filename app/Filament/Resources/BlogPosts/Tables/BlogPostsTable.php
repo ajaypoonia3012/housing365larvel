@@ -17,26 +17,32 @@ class BlogPostsTable
         return $table
             ->columns([
                 TextColumn::make('title')
-                    ->searchable(),
-                TextColumn::make('slug')
-                    ->searchable(),
+                    ->searchable()
+                    ->limit(40)
+                    ->tooltip(fn ($record) => $record->title),
                 TextColumn::make('category')
+                    ->badge()
                     ->searchable(),
                 ImageColumn::make('image'),
                 TextColumn::make('author_name')
-                    ->searchable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('read_time')
-                    ->searchable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 IconColumn::make('is_published')
+                    ->label('Published')
                     ->boolean(),
+                TextColumn::make('linkedin_status')
+                    ->label('LinkedIn')
+                    ->badge()
+                    ->color(fn (?string $state): string => match ($state) {
+                        'posted' => 'success',
+                        'failed' => 'danger',
+                        default => 'gray',
+                    }),
                 TextColumn::make('published_at')
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),

@@ -375,5 +375,8 @@ class DatabaseSeeder extends Seeder
         foreach ($cities as $c) {
             CityLocation::create($c);
         }
+
+        // 6. Blog Topics for Automated Claude Generation
+        $this->call(BlogTopicsSeeder::class);
     }
 }
