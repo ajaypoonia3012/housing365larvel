@@ -92,27 +92,61 @@ class FrontendController extends Controller
     {
         // 1. Honeypot check: If the hidden honeypot field is filled, silently discard (bot detected)
         if ($request->filled('website_url_hp')) {
+            if ($request->expectsJson()) {
+                return response()->json(['success' => true, 'message' => 'Message received.']);
+            }
             return back()->with('success', 'Thank you! Your message has been received. Our team will contact you shortly.');
         }
 
         $validated = $request->validate([
             'name' => 'required|string|max:150',
-            'email' => 'required|email:rfc,filter|max:255',
+            'email' => 'nullable|email:rfc,filter|max:255',
             'phone' => 'nullable|string|max:50',
             'service_type' => 'nullable|string|max:100',
+            'lead_type' => 'nullable|string|in:owner,tenant,investor,general',
+            'source' => 'nullable|string|max:100',
             'subject' => 'nullable|string|max:255',
-            'message' => 'required|string|max:5000',
+            'budget' => 'nullable|string|max:100',
+            'city' => 'nullable|string|max:100',
+            'message' => 'nullable|string|max:5000',
         ]);
 
-        Inquiry::create([
+        // Auto-detect lead type if not explicitly supplied
+        $leadType = $validated['lead_type'] ?? null;
+        if (!$leadType) {
+            $context = strtolower(($validated['service_type'] ?? '') . ' ' . ($validated['subject'] ?? '') . ' ' . ($validated['message'] ?? ''));
+            if (str_contains($context, 'owner') || str_contains($context, 'landlord') || str_contains($context, 'management') || str_contains($context, 'valuation')) {
+                $leadType = 'owner';
+            } elseif (str_contains($context, 'tenant') || str_contains($context, 'rent') || str_contains($context, 'showing') || str_contains($context, 'lease') || str_contains($context, 'applicant')) {
+                $leadType = 'tenant';
+            } else {
+                $leadType = 'general';
+            }
+        }
+
+        $inquiry = Inquiry::create([
             'name' => strip_tags(trim($validated['name'])),
-            'email' => filter_var(trim($validated['email']), FILTER_SANITIZE_EMAIL),
+            'email' => !empty($validated['email']) ? filter_var(trim($validated['email']), FILTER_SANITIZE_EMAIL) : 'whatsapp@lead.housing365.ca',
             'phone' => !empty($validated['phone']) ? strip_tags(trim($validated['phone'])) : null,
-            'service_type' => strip_tags($validated['service_type'] ?? 'General'),
+            'lead_type' => $leadType,
+            'service_type' => strip_tags($validated['service_type'] ?? ($leadType === 'owner' ? 'Owner Leasing & Management' : 'General Inquiry')),
             'subject' => strip_tags($validated['subject'] ?? 'Website Inquiry'),
-            'message' => strip_tags(trim($validated['message'])),
+            'message' => !empty($validated['message']) ? strip_tags(trim($validated['message'])) : 'Inquiry initiated via Housing365 WhatsApp Concierge',
             'status' => 'new',
+            'stage' => 'new',
+            'priority' => ($leadType === 'owner') ? 'high' : 'normal',
+            'source' => strip_tags($validated['source'] ?? 'Website Contact'),
+            'budget' => !empty($validated['budget']) ? strip_tags(trim($validated['budget'])) : null,
+            'city' => !empty($validated['city']) ? strip_tags(trim($validated['city'])) : null,
         ]);
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Thank you! Your inquiry has been received.',
+                'inquiry_id' => $inquiry->id,
+            ]);
+        }
 
         return back()->with('success', 'Thank you! Your message has been received. Our team will contact you shortly.');
     }

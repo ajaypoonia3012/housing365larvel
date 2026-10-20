@@ -470,6 +470,10 @@
             d.classList.toggle('hidden');
         });
     </script>
+    
+    {{-- WhatsApp Interactive Chatbot Widget --}}
+    @include('partials.whatsapp-chatbot')
+
     @stack('scripts')
 </body>
 </html>

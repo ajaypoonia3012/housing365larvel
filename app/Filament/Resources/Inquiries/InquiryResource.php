@@ -18,7 +18,24 @@ class InquiryResource extends Resource
 {
     protected static ?string $model = Inquiry::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::ChatBubbleLeftRight;
+
+    protected static ?string $navigationLabel = 'Inquiries & Leads';
+
+    protected static ?string $modelLabel = 'Lead / Inquiry';
+
+    protected static ?string $pluralModelLabel = 'Inquiries & Leads';
+
+    public static function getNavigationBadge(): ?string
+    {
+        $count = static::getModel()::where('stage', 'new')->orWhere('status', 'new')->count();
+        return $count > 0 ? (string) $count : null;
+    }
+
+    public static function getNavigationBadgeColor(): ?string
+    {
+        return 'info';
+    }
 
     public static function form(Schema $schema): Schema
     {
