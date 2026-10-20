@@ -12,6 +12,8 @@ class InquiriesChartWidget extends ChartWidget
 
     protected static ?int $sort = 4;
 
+    protected static bool $isLazy = false;
+
     protected int | string | array $columnSpan = 'full';
 
     protected function getData(): array

@@ -31,6 +31,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Housing 365')
+            ->brandLogo(new \Illuminate\Support\HtmlString('<div style="display: inline-flex; align-items: center; gap: 0.65rem; font-family: \'Plus Jakarta Sans\', sans-serif; font-weight: 800; font-size: 1.2rem; color: #03234B; letter-spacing: -0.025em;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #00AEEF 0%, #0088CC 100%); color: #FFFFFF; font-size: 14px; box-shadow: 0 2px 8px rgba(0, 174, 239, 0.35); flex-shrink: 0;"><i class=\"fa-solid fa-house\"></i></span><span>Housing<span style=\"color: #00AEEF;\">365</span></span></div>'))
+            ->brandLogoHeight('2rem')
             ->colors([
                 'primary' => Color::Cyan,
             ])
