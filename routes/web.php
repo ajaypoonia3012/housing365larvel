@@ -36,3 +36,12 @@ Route::get('/properties/{slug}', [PropertyListingController::class, 'show'])->na
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
+// Isolated CREA DDF® Property Discovery (Pre-Approval Gated)
+use App\Http\Controllers\DdfDiscoveryController;
+
+Route::prefix('property-discovery')->name('ddf.')->group(function () {
+    Route::get('/', [DdfDiscoveryController::class, 'index'])->name('index');
+    Route::get('/{listingKey}', [DdfDiscoveryController::class, 'show'])->name('show');
+    Route::post('/{listingKey}/inquire', [DdfDiscoveryController::class, 'inquire'])->name('inquire')->middleware('throttle:5,1');
+});
+
