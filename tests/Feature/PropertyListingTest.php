@@ -351,4 +351,86 @@ class PropertyListingTest extends TestCase
             'title' => 'Persisted Record',
         ]);
     }
+
+    public function test_published_property_is_accessible_through_actual_stored_slug(): void
+    {
+        $property = Property::create([
+            'title' => 'Downtown Modern Condo',
+            'slug' => 'downtown-modern-condo',
+            'city' => 'Toronto',
+            'price' => 2600.00,
+            'status' => 'Available',
+            'details' => [
+                'show_on_website' => true,
+            ],
+        ]);
+
+        $response = $this->get(route('properties.show', $property->slug));
+        $response->assertStatus(200);
+        $response->assertSee('Downtown Modern Condo');
+    }
+
+    public function test_property_id_1_slug_2_bedroom_condo_toronto_resolves_when_published(): void
+    {
+        $property = Property::create([
+            'id' => 1,
+            'title' => '2 Bedroom Apartment',
+            'slug' => '2-bedroom-condo-toronto',
+            'city' => 'Toronto',
+            'price' => 2450.00,
+            'status' => 'Available',
+            'details' => [
+                'show_on_website' => true,
+            ],
+        ]);
+
+        $response = $this->get('/properties/2-bedroom-condo-toronto');
+        $response->assertStatus(200);
+        $response->assertSee('2 Bedroom Apartment');
+    }
+
+    public function test_unpublished_property_remains_inaccessible_to_public_visitors(): void
+    {
+        $property = Property::create([
+            'title' => 'Private Internal Listing',
+            'slug' => 'private-internal-listing',
+            'city' => 'Toronto',
+            'price' => 3100.00,
+            'status' => 'Available',
+            'details' => [
+                'show_on_website' => false,
+            ],
+        ]);
+
+        $showResponse = $this->get(route('properties.show', $property->slug));
+        $showResponse->assertStatus(404);
+
+        $indexResponse = $this->get(route('properties.index'));
+        $indexResponse->assertStatus(200);
+        $indexResponse->assertDontSee('Private Internal Listing');
+    }
+
+    public function test_genuinely_nonexistent_slug_returns_404(): void
+    {
+        $response = $this->get('/properties/this-slug-definitely-does-not-exist-xyz-999');
+        $response->assertStatus(404);
+    }
+
+    public function test_public_listings_page_links_to_correct_detail_url(): void
+    {
+        $property = Property::create([
+            'title' => 'Waterfront Penthouse',
+            'slug' => 'waterfront-penthouse-queen',
+            'city' => 'Toronto',
+            'price' => 4500.00,
+            'status' => 'Available',
+            'details' => [
+                'show_on_website' => true,
+            ],
+        ]);
+
+        $response = $this->get(route('properties.index'));
+        $response->assertStatus(200);
+        $response->assertSee(route('properties.show', 'waterfront-penthouse-queen'));
+    }
 }

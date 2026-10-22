@@ -1,9 +1,63 @@
 @extends('layouts.app')
 
-@section('title', $property->title . ' | Housing 365')
-@section('meta_description', Str::limit(strip_tags($property->description), 150))
+@section('title', (!empty($property->details['ad_title']) ? $property->details['ad_title'] : $property->title) . ' | Housing 365')
+@section('meta_description', !empty($property->details['meta_description']) ? $property->details['meta_description'] : Str::limit(strip_tags($property->description), 150))
 
 @section('content')
+
+@php
+    $publicImages = $property->all_public_images;
+    $totalImages = count($publicImages);
+    $details = (array) ($property->details ?? []);
+@endphp
+
+@php
+    $schemaData = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Apartment',
+        'name' => $property->title,
+        'description' => Str::limit(strip_tags($property->description), 250),
+        'url' => route('properties.show', $property->slug),
+        'image' => $publicImages,
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $property->address,
+            'addressLocality' => $property->city,
+            'addressRegion' => $property->state,
+            'postalCode' => $property->postal_code,
+            'addressCountry' => $property->country ?? 'CA',
+        ],
+        'numberOfRooms' => (int) $property->bedrooms,
+        'numberOfBathroomsTotal' => (float) $property->bathrooms,
+        'offers' => [
+            '@type' => 'Offer',
+            'price' => number_format($property->price, 2, '.', ''),
+            'priceCurrency' => $details['currency'] ?? 'CAD',
+            'availability' => $property->status === 'Available' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        ],
+    ];
+
+    if ($property->latitude && $property->longitude) {
+        $schemaData['geo'] = [
+            '@type' => 'GeoCoordinates',
+            'latitude' => (float) $property->latitude,
+            'longitude' => (float) $property->longitude,
+        ];
+    }
+
+    if ($property->sqft) {
+        $schemaData['floorSize'] = [
+            '@type' => 'QuantitativeValue',
+            'value' => (int) $property->sqft,
+            'unitCode' => 'FTK',
+        ];
+    }
+@endphp
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+</script>
 
 <!-- ── BREADCRUMB ── -->
 <div class="bg-white border-b border-slate-100 py-3.5 text-xs text-slate-500">
@@ -27,9 +81,14 @@
                     <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-navy text-white">
                         {{ $property->property_type }}
                     </span>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider {{ $property->status === 'Available' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                         {{ $property->status }}
                     </span>
+                    @if(!empty($details['furnished']))
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">
+                            {{ $details['furnished'] }}
+                        </span>
+                    @endif
                     <span class="text-xs text-slate-400 font-semibold">&bull; Suite ID: H365-{{ $property->id + 1000 }}</span>
                 </div>
                 <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-normal text-brand-navy tracking-tight">{{ $property->title }}</h1>
@@ -57,23 +116,114 @@
             </div>
         </div>
 
-        <!-- Main Property Hero Showcase -->
-        <div class="rounded-3xl overflow-hidden shadow-2xl h-[400px] sm:h-[500px] lg:h-[560px] bg-slate-900 relative mb-12 border border-slate-200/80">
-            <img src="{{ $property->image ?? '/city-placeholder-c.svg' }}" 
-                 alt="{{ $property->title }}" 
-                 onerror="this.src='/city-placeholder-c.svg'"
-                 class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-            
-            <div class="absolute bottom-6 left-6 right-6 flex flex-wrap justify-between items-end gap-4">
-                <span class="px-4 py-2 rounded-xl bg-slate-950/70 backdrop-blur-md text-white text-xs font-bold border border-white/10 flex items-center gap-2">
-                    <i class="fa-solid fa-camera text-brand-cyan"></i>
-                    High-Definition Architectural Tour
-                </span>
-                <button type="button" onclick="openTourModal()" class="px-5 py-2.5 rounded-xl bg-brand-cyan/90 hover:bg-brand-cyan backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider border border-white/20 flex items-center gap-2 shadow-lg transition">
-                    <i class="fa-regular fa-calendar-check"></i> Book Showing Slot
+        <!-- Approved Incentives Alert Banner (If present) -->
+        @if(!empty($details['incentives']))
+            <div class="mb-8 p-5 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border-l-4 border-amber-500 rounded-2xl flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="size-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                        <i class="fa-solid fa-gift text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-800 block">Move-in Special Incentive</span>
+                        <span class="text-sm font-bold text-slate-800">{{ $details['incentives'] }}</span>
+                    </div>
+                </div>
+                <button type="button" onclick="openTourModal()" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold uppercase tracking-wider shadow transition">
+                    Claim Incentive
                 </button>
             </div>
+        @endif
+
+        <!-- ── 15-IMAGE INTERACTIVE GALLERY & HERO SHOWCASE ── -->
+        <div id="housing365-gallery-section" class="mb-12">
+            <!-- Main Hero Display Card -->
+            <div class="rounded-3xl overflow-hidden shadow-2xl h-[380px] sm:h-[480px] lg:h-[580px] bg-slate-950 relative border border-slate-200/80 group">
+                <img id="mainGalleryImage" 
+                     src="{{ $publicImages[0] }}" 
+                     alt="{{ $property->title }}" 
+                     onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
+                     class="w-full h-full object-cover transition-opacity duration-300 cursor-pointer"
+                     onclick="openLightbox(currentGalleryIndex)">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/20 pointer-events-none"></div>
+
+                <!-- Top Left: Suite & Photo Count Badge -->
+                <div class="absolute top-5 left-5 flex flex-wrap items-center gap-2">
+                    <span class="px-4 py-2 rounded-xl bg-slate-950/75 backdrop-blur-md text-white text-xs font-bold border border-white/10 flex items-center gap-2 shadow-lg">
+                        <i class="fa-solid fa-camera text-brand-cyan"></i>
+                        <span>High-Definition Architectural Tour</span>
+                    </span>
+                    <span id="galleryCounterBadge" class="px-3 py-2 rounded-xl bg-slate-950/75 backdrop-blur-md text-white text-xs font-bold border border-white/10 shadow-lg">
+                        Photo <span id="currentImageNum">1</span> of {{ $totalImages }}
+                    </span>
+                </div>
+
+                <!-- Top Right: Interactive Media Links -->
+                <div class="absolute top-5 right-5 flex items-center gap-2">
+                    @if(!empty($details['virtual_tour_url']))
+                        <a href="{{ $details['virtual_tour_url'] }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-cyan/90 hover:bg-brand-cyan backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider border border-white/20 flex items-center gap-2 shadow-lg transition">
+                            <i class="fa-solid fa-cube"></i>
+                            <span class="hidden sm:inline">3D Virtual Tour</span>
+                        </a>
+                    @endif
+                    @if(!empty($details['youtube_url']))
+                        <a href="{{ $details['youtube_url'] }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider border border-white/20 flex items-center gap-2 shadow-lg transition">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span class="hidden sm:inline">Video Tour</span>
+                        </a>
+                    @endif
+                    <button type="button" onclick="openLightbox(currentGalleryIndex)" class="px-3.5 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-900 text-white text-xs font-bold backdrop-blur-md border border-white/20 shadow-lg transition" title="Full Screen View">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+                </div>
+
+                <!-- Left / Right Navigation Arrows -->
+                @if($totalImages > 1)
+                    <button type="button" 
+                            onclick="prevGalleryImage()" 
+                            class="absolute left-4 top-1/2 -translate-y-1/2 size-12 rounded-2xl bg-slate-950/60 hover:bg-slate-950/90 backdrop-blur-md text-white flex items-center justify-center border border-white/20 shadow-xl transition-all hover:scale-105 active:scale-95" 
+                            aria-label="Previous Image">
+                        <i class="fa-solid fa-chevron-left text-base"></i>
+                    </button>
+                    <button type="button" 
+                            onclick="nextGalleryImage()" 
+                            class="absolute right-4 top-1/2 -translate-y-1/2 size-12 rounded-2xl bg-slate-950/60 hover:bg-slate-950/90 backdrop-blur-md text-white flex items-center justify-center border border-white/20 shadow-xl transition-all hover:scale-105 active:scale-95" 
+                            aria-label="Next Image">
+                        <i class="fa-solid fa-chevron-right text-base"></i>
+                    </button>
+                @endif
+
+                <!-- Bottom Floating Action Bar -->
+                <div class="absolute bottom-6 left-6 right-6 flex flex-wrap justify-between items-end gap-4">
+                    <button type="button" onclick="openLightbox(0)" class="px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-brand-navy text-xs font-bold backdrop-blur-md shadow-lg border border-slate-200/50 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-grid-2 text-brand-cyan"></i>
+                        <span>View All {{ $totalImages }} Photos</span>
+                    </button>
+                    <button type="button" onclick="openTourModal()" class="px-5 py-2.5 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white text-xs font-bold uppercase tracking-wider border border-white/20 flex items-center gap-2 shadow-lg transition hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check"></i> Book Showing Slot
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thumbnail Strip (Up to 15 Images) -->
+            @if($totalImages > 1)
+                <div class="mt-4 flex items-center gap-3 overflow-x-auto pb-2 scrollbar-thin">
+                    @foreach($publicImages as $idx => $imgUrl)
+                        <button type="button" 
+                                onclick="setGalleryImage({{ $idx }})" 
+                                id="thumb-btn-{{ $idx }}"
+                                class="thumb-selector shrink-0 size-20 sm:size-24 rounded-2xl overflow-hidden border-2 transition-all duration-200 relative {{ $idx === 0 ? 'border-brand-cyan ring-4 ring-brand-cyan/20 scale-105' : 'border-slate-200 hover:border-slate-400 opacity-75 hover:opacity-100' }}">
+                            <img src="{{ $imgUrl }}" 
+                                 alt="Thumbnail {{ $idx + 1 }}" 
+                                 onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
+                                 class="w-full h-full object-cover">
+                            <span class="absolute bottom-1 right-1 bg-slate-950/70 text-[9px] text-white px-1.5 py-0.5 rounded font-bold">
+                                {{ $idx + 1 }}
+                            </span>
+                        </button>
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
@@ -94,24 +244,152 @@
                         <span class="font-display text-xl sm:text-2xl font-normal text-brand-navy">{{ $property->sqft ? $property->sqft . ' Sq Ft' : 'Spacious' }}</span>
                     </div>
                     <div class="p-4 bg-[#F8FAFD] rounded-2xl border border-slate-100">
-                        <span class="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-key text-brand-cyan mr-1"></i> Move-In</span>
-                        <span class="font-display text-xl sm:text-2xl font-normal text-brand-navy">Immediate</span>
+                        <span class="block text-slate-400 text-xs font-bold uppercase tracking-wider mb-1"><i class="fa-solid fa-calendar-check text-brand-cyan mr-1"></i> Move-In</span>
+                        <span class="font-display text-xl sm:text-2xl font-normal text-brand-navy">{{ !empty($details['available_date']) ? date('M j, Y', strtotime($details['available_date'])) : 'Immediate' }}</span>
                     </div>
                 </div>
 
                 <!-- Description Card -->
                 <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
                     <h3 class="font-display text-2xl font-normal text-brand-navy mb-4 pb-4 border-b border-slate-100">About This Residence</h3>
+                    @if(!empty($details['listing_overview']))
+                        <p class="text-base text-slate-800 font-medium leading-relaxed mb-4 italic bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            "{{ $details['listing_overview'] }}"
+                        </p>
+                    @endif
                     <div class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
-                        <p>{{ $property->description }}</p>
+                        <p>{!! nl2br(e($property->description)) !!}</p>
                     </div>
                 </div>
 
-                <!-- Amenities -->
+                <!-- Comprehensive Residence Specifications -->
+                <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-8">
+                    <h3 class="font-display text-2xl font-normal text-brand-navy pb-4 border-b border-slate-100 flex items-center justify-between">
+                        <span>Property Details & Features</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-cyan">Verified Specifications</span>
+                    </h3>
+
+                    <!-- Specs Categories Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        
+                        <!-- 1. Kitchen & Appliances -->
+                        <div class="p-5 rounded-2xl bg-[#F8FAFD] border border-slate-100 space-y-3">
+                            <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-kitchen-set text-brand-cyan"></i> Kitchen & Appliances
+                            </h4>
+                            <ul class="space-y-2 text-slate-600 text-xs sm:text-sm">
+                                <li class="flex justify-between"><span>Appliance Finishes:</span> <strong class="text-slate-800">{{ $details['appliance_finishes'] ?? 'Stainless Steel' }}</strong></li>
+                                @if(!empty($details['countertops_kitchen']))
+                                    <li class="flex justify-between"><span>Countertops:</span> <strong class="text-slate-800">{{ $details['countertops_kitchen'] }}</strong></li>
+                                @endif
+                                @if(!empty($details['backsplash_kitchen']))
+                                    <li class="flex justify-between"><span>Backsplash:</span> <strong class="text-slate-800">{{ $details['backsplash_kitchen'] }}</strong></li>
+                                @endif
+                                <li class="flex justify-between"><span>Dishwasher:</span> <strong class="text-slate-800">{{ !empty($details['dishwasher_included']) ? 'Included' : 'Available' }}</strong></li>
+                                @if(!empty($details['refrigerator_mfr']))
+                                    <li class="flex justify-between"><span>Refrigerator:</span> <strong class="text-slate-800">{{ $details['refrigerator_mfr'] }}</strong></li>
+                                @endif
+                                @if(!empty($details['range_mfr']))
+                                    <li class="flex justify-between"><span>Range / Stove:</span> <strong class="text-slate-800">{{ $details['range_mfr'] }}</strong></li>
+                                @endif
+                                @if(!empty($details['wine_cooler_mfr']))
+                                    <li class="flex justify-between"><span>Wine Cooler:</span> <strong class="text-slate-800">{{ $details['wine_cooler_mfr'] }}</strong></li>
+                                @endif
+                            </ul>
+                        </div>
+
+                        <!-- 2. Laundry & Climate -->
+                        <div class="p-5 rounded-2xl bg-[#F8FAFD] border border-slate-100 space-y-3">
+                            <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-temperature-half text-brand-cyan"></i> Climate & Laundry
+                            </h4>
+                            <ul class="space-y-2 text-slate-600 text-xs sm:text-sm">
+                                <li class="flex justify-between"><span>Laundry:</span> <strong class="text-slate-800">{{ $details['laundry_type'] ?? 'In-Suite Laundry' }}</strong></li>
+                                <li class="flex justify-between"><span>Climate System:</span> <strong class="text-slate-800">{{ $details['heating_ac_unit'] ?? 'Central HVAC' }}</strong></li>
+                                <li class="flex justify-between"><span>Smart Thermostat:</span> <strong class="text-slate-800">{{ !empty($details['individual_thermostat']) ? 'Yes, Individual Control' : 'Standard' }}</strong></li>
+                                @if(!empty($details['heated_floors']))
+                                    <li class="flex justify-between"><span>Heated Floors:</span> <strong class="text-slate-800">Yes, Radiant Heating</strong></li>
+                                @endif
+                                @if(!empty($details['washer_mfr']))
+                                    <li class="flex justify-between"><span>Washer & Dryer:</span> <strong class="text-slate-800">{{ $details['washer_mfr'] }}</strong></li>
+                                @endif
+                            </ul>
+                        </div>
+
+                        <!-- 3. Parking & Storage -->
+                        <div class="p-5 rounded-2xl bg-[#F8FAFD] border border-slate-100 space-y-3">
+                            <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-car text-brand-cyan"></i> Parking & Storage
+                            </h4>
+                            <ul class="space-y-2 text-slate-600 text-xs sm:text-sm">
+                                <li class="flex justify-between"><span>Parking Spaces:</span> <strong class="text-slate-800">{{ $details['parking_spaces'] ?? '1 Included' }}</strong></li>
+                                @if(!empty($details['parking_details']))
+                                    <li class="flex justify-between"><span>Parking Type:</span> <strong class="text-slate-800">{{ $details['parking_details'] }}</strong></li>
+                                @endif
+                                <li class="flex justify-between"><span>Lockers:</span> <strong class="text-slate-800">{{ $details['lockers_count'] ?? '1 Included' }}</strong></li>
+                                @if(!empty($details['locker_details']))
+                                    <li class="flex justify-between"><span>Locker Details:</span> <strong class="text-slate-800">{{ $details['locker_details'] }}</strong></li>
+                                @endif
+                                @if(!empty($details['guest_parking']))
+                                    <li class="flex justify-between"><span>Guest Parking:</span> <strong class="text-slate-800">Available on Site</strong></li>
+                                @endif
+                            </ul>
+                        </div>
+
+                        <!-- 4. Outdoor & Interior Specs -->
+                        <div class="p-5 rounded-2xl bg-[#F8FAFD] border border-slate-100 space-y-3">
+                            <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-compass-drafting text-brand-cyan"></i> Outdoor & Architecture
+                            </h4>
+                            <ul class="space-y-2 text-slate-600 text-xs sm:text-sm">
+                                <li class="flex justify-between"><span>Balcony / Outdoor:</span> <strong class="text-slate-800">{{ $details['balcony_type'] ?? 'Private Balcony' }}</strong></li>
+                                @if(!empty($details['view']))
+                                    <li class="flex justify-between"><span>View:</span> <strong class="text-slate-800">{{ $details['view'] }}</strong></li>
+                                @endif
+                                @if(!empty($details['ceiling_height']))
+                                    <li class="flex justify-between"><span>Ceiling Height:</span> <strong class="text-slate-800">{{ $details['ceiling_height'] }}</strong></li>
+                                @endif
+                                @if(!empty($details['unit_facing']))
+                                    <li class="flex justify-between"><span>Orientation:</span> <strong class="text-slate-800">{{ $details['unit_facing'] }} Facing</strong></li>
+                                @endif
+                                @if(!empty($details['shower_type']))
+                                    <li class="flex justify-between"><span>Bath Configuration:</span> <strong class="text-slate-800">{{ $details['shower_type'] }}</strong></li>
+                                @endif
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Utilities Inclusions Checklist -->
+                    <div class="pt-6 border-t border-slate-100">
+                        <h4 class="font-bold text-brand-navy text-xs uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-brand-cyan"></i> Utility Inclusions & Responsibilities
+                        </h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="p-3 rounded-xl border {{ !empty($details['heat_included']) ? 'border-emerald-200 bg-emerald-50/50 text-emerald-800' : 'border-slate-200 bg-slate-50 text-slate-600' }} flex items-center gap-2 text-xs font-semibold">
+                                <i class="fa-solid {{ !empty($details['heat_included']) ? 'fa-check text-emerald-600' : 'fa-xmark text-slate-400' }}"></i>
+                                <span>Heat / Gas</span>
+                            </div>
+                            <div class="p-3 rounded-xl border {{ !empty($details['water_included']) ? 'border-emerald-200 bg-emerald-50/50 text-emerald-800' : 'border-slate-200 bg-slate-50 text-slate-600' }} flex items-center gap-2 text-xs font-semibold">
+                                <i class="fa-solid {{ !empty($details['water_included']) ? 'fa-check text-emerald-600' : 'fa-xmark text-slate-400' }}"></i>
+                                <span>Water & Sewage</span>
+                            </div>
+                            <div class="p-3 rounded-xl border {{ !empty($details['ac_included']) ? 'border-emerald-200 bg-emerald-50/50 text-emerald-800' : 'border-slate-200 bg-slate-50 text-slate-600' }} flex items-center gap-2 text-xs font-semibold">
+                                <i class="fa-solid {{ !empty($details['ac_included']) ? 'fa-check text-emerald-600' : 'fa-xmark text-slate-400' }}"></i>
+                                <span>Air Conditioning</span>
+                            </div>
+                            <div class="p-3 rounded-xl border {{ !empty($details['electricity_included']) ? 'border-emerald-200 bg-emerald-50/50 text-emerald-800' : 'border-slate-200 bg-slate-50 text-slate-600' }} flex items-center gap-2 text-xs font-semibold">
+                                <i class="fa-solid {{ !empty($details['electricity_included']) ? 'fa-check text-emerald-600' : 'fa-xmark text-slate-400' }}"></i>
+                                <span>Electricity / Hydro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Amenities Tags -->
                 @if($property->amenities && is_array($property->amenities))
                 <div class="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm">
-                    <h3 class="font-display text-2xl font-normal text-brand-navy mb-6 pb-4 border-b border-slate-100">Features & Building Amenities</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <h3 class="font-display text-2xl font-normal text-brand-navy mb-6 pb-4 border-b border-slate-100">Building Amenities & Lifestyle</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                         @foreach($property->amenities as $amenity)
                             <div class="flex items-center text-sm text-slate-700 gap-3">
                                 <div class="size-6 rounded-full bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xs shrink-0">
@@ -197,7 +475,61 @@
     </div>
 </section>
 
-<!-- ── SCHEDULE TOUR MODAL ── -->
+<!-- ── 15-IMAGE LIGHTBOX MODAL ── -->
+<div id="galleryLightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/95 backdrop-blur-md p-4 transition-all duration-300" role="dialog" aria-modal="true">
+    <!-- Close Button -->
+    <button type="button" onclick="closeLightbox()" class="absolute top-6 right-6 size-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition z-50" aria-label="Close Lightbox">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <!-- Image Counter -->
+    <div class="absolute top-6 left-6 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md text-white text-xs font-bold border border-white/10 z-50">
+        <span id="lightboxCounter">1</span> / {{ $totalImages }} Photos
+    </div>
+
+    <!-- Main Lightbox Display -->
+    <div class="relative max-w-6xl w-full h-[80vh] flex items-center justify-center">
+        <img id="lightboxImage" 
+             src="{{ $publicImages[0] }}" 
+             alt="{{ $property->title }}" 
+             onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
+             class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl transition-opacity duration-200 select-none">
+
+        <!-- Navigation Arrows -->
+        @if($totalImages > 1)
+            <button type="button" 
+                    onclick="prevLightboxImage()" 
+                    class="absolute left-2 sm:-left-14 top-1/2 -translate-y-1/2 size-12 sm:size-14 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-lg sm:text-xl transition active:scale-95" 
+                    aria-label="Previous Photo">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" 
+                    onclick="nextLightboxImage()" 
+                    class="absolute right-2 sm:-right-14 top-1/2 -translate-y-1/2 size-12 sm:size-14 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-lg sm:text-xl transition active:scale-95" 
+                    aria-label="Next Photo">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        @endif
+    </div>
+
+    <!-- Bottom Thumbnail Strip inside Lightbox -->
+    @if($totalImages > 1)
+        <div class="absolute bottom-6 left-0 right-0 px-6 flex justify-center">
+            <div class="flex items-center gap-2 overflow-x-auto max-w-3xl py-2 px-4 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10 scrollbar-none">
+                @foreach($publicImages as $idx => $imgUrl)
+                    <button type="button" 
+                            onclick="setLightboxImage({{ $idx }})" 
+                            id="lb-thumb-{{ $idx }}"
+                            class="lb-thumb shrink-0 size-12 sm:size-14 rounded-xl overflow-hidden border-2 transition-all {{ $idx === 0 ? 'border-brand-cyan scale-105' : 'border-transparent opacity-50 hover:opacity-100' }}">
+                        <img src="{{ $imgUrl }}" alt="Thumb {{ $idx + 1 }}" onerror="this.onerror=null; this.src='/city-placeholder-c.svg';" class="w-full h-full object-cover">
+                    </button>
+                @endforeach
+            </div>
+        </div>
+    @endif
+</div>
+
+<!-- ── SCHEDULE TOUR MODAL (PRESERVED) ── -->
 <div id="tourModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity duration-300" role="dialog" aria-modal="true">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto border border-slate-100">
         <!-- Close Button -->
@@ -248,128 +580,224 @@
                     <span id="selectedTimeLabel" class="text-xs font-bold text-brand-cyan"></span>
                 </div>
                 <div id="slotsGrid" class="grid grid-cols-3 gap-2.5">
-                    <button type="button" onclick="selectSlot('10:00 AM', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition">10:00 AM</button>
-                    <button type="button" onclick="selectSlot('11:30 AM', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition">11:30 AM</button>
-                    <button type="button" onclick="selectSlot('1:00 PM', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition">1:00 PM</button>
-                    <button type="button" onclick="selectSlot('2:30 PM', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition">2:30 PM</button>
-                    <button type="button" onclick="selectSlot('4:00 PM', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition">4:00 PM</button>
-                    <button type="button" onclick="selectSlot('5:30 PM', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition">5:30 PM</button>
+                    @php
+                        $slots = ['10:00 AM', '11:30 AM', '1:00 PM', '2:30 PM', '4:00 PM', '5:30 PM'];
+                    @endphp
+                    @foreach($slots as $idx => $slot)
+                        <button type="button" onclick="selectSlot('{{ $slot }}', this)" class="slot-btn p-2.5 rounded-xl border border-slate-200 hover:border-brand-cyan text-center text-xs font-bold text-slate-700 hover:text-brand-navy transition {{ $idx === 0 ? 'border-2 border-brand-cyan bg-brand-cyan/10 text-brand-navy' : '' }}">
+                            {{ $slot }}
+                        </button>
+                    @endforeach
                 </div>
             </div>
 
-            <!-- Contact Information Form -->
+            <!-- Contact Input Section -->
             <form id="tourBookingForm" onsubmit="handleTourSubmit(event)" class="space-y-4">
-                <input type="hidden" id="tourTypeInput" name="tour_type" value="In-Person Tour">
-                <input type="hidden" id="selectedDateInput" name="showing_date" value="">
-                <input type="hidden" id="selectedTimeInput" name="showing_time" value="10:00 AM">
-                <input type="hidden" name="property_id" value="{{ $property->id }}">
-                <input type="hidden" name="property_title" value="{{ $property->title }}">
+                <input type="hidden" id="tourTypeInput" value="In-Person Tour">
+                <input type="hidden" id="selectedDateInput" value="">
+                <input type="hidden" id="selectedTimeInput" value="10:00 AM">
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">First Name *</label>
-                        <input type="text" id="tourFirstName" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan outline-none" placeholder="Alex">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">First Name *</label>
+                        <input type="text" id="tourFirstName" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="Jane">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Last Name *</label>
-                        <input type="text" id="tourLastName" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan outline-none" placeholder="Smith">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Last Name *</label>
+                        <input type="text" id="tourLastName" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="Doe">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email *</label>
-                        <input type="email" id="tourEmail" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan outline-none" placeholder="alex@example.com">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Email Address *</label>
+                        <input type="email" id="tourEmail" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="jane@example.com">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Phone Number *</label>
-                        <input type="tel" id="tourPhone" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan outline-none" placeholder="+1 (555) 000-0000">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Phone Number *</label>
+                        <input type="tel" id="tourPhone" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="+1 (555) 000-0000">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Target Move-In Date</label>
-                    <input type="date" id="tourMoveIn" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan outline-none">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Target Move-in Date</label>
+                    <input type="text" id="tourMoveIn" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="e.g. Next Month / Immediate">
                 </div>
 
-                <div id="tourSubmitError" class="hidden p-3 rounded-xl bg-red-50 text-red-700 text-xs font-semibold"></div>
+                <div id="tourSubmitError" class="hidden p-3 rounded-xl bg-red-50 text-red-600 text-xs font-bold"></div>
 
-                <button type="submit" id="tourSubmitBtn" class="w-full py-3.5 px-4 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-cyan/25 flex items-center justify-center gap-2 transition hover:-translate-y-0.5">
+                <button type="submit" id="tourSubmitBtn" class="w-full py-3.5 px-4 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2">
                     <span id="tourSubmitText">Confirm & Schedule Tour</span>
-                    <i id="tourSpinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+                    <i id="tourSpinner" class="fa-solid fa-circle-notch fa-spin hidden"></i>
                 </button>
             </form>
         </div>
 
         <!-- Success Confirmation State -->
-        <div id="tourSuccessContainer" class="hidden text-center py-8">
-            <div class="size-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4 animate-bounce">
-                <i class="fa-solid fa-circle-check"></i>
+        <div id="tourSuccessContainer" class="hidden text-center py-6">
+            <div class="size-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-check"></i>
             </div>
-            <h3 class="font-display text-2xl font-bold text-brand-navy mb-2">Tour Request Confirmed!</h3>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto mb-6">
-                Your tour for <strong class="text-brand-navy">{{ $property->title }}</strong> has been scheduled. A showing specialist has received your request and will send calendar confirmation shortly.
-            </p>
-            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 max-w-xs mx-auto text-left text-xs space-y-1.5 mb-6">
-                <div><span class="text-slate-400 font-semibold">Date:</span> <strong id="confirmDate" class="text-slate-800"></strong></div>
-                <div><span class="text-slate-400 font-semibold">Time:</span> <strong id="confirmTime" class="text-slate-800"></strong></div>
-                <div><span class="text-slate-400 font-semibold">Type:</span> <strong id="confirmType" class="text-slate-800"></strong></div>
+            <h3 class="font-display text-2xl font-bold text-brand-navy mb-2">Showing Requested!</h3>
+            <p class="text-xs text-slate-600 max-w-sm mx-auto mb-6">We have received your showing appointment request. A leasing representative will confirm your slot shortly via email and SMS.</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 max-w-xs mx-auto text-left text-xs space-y-1.5 mb-6">
+                <div><span class="text-slate-400">Date:</span> <strong id="confirmDate" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400">Time:</span> <strong id="confirmTime" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400">Type:</span> <strong id="confirmType" class="text-slate-800"></strong></div>
             </div>
-            <button type="button" onclick="closeTourModal()" class="px-6 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-navy-hover text-white text-xs font-bold uppercase tracking-wider transition">
-                Done
-            </button>
+            <button type="button" onclick="closeTourModal()" class="px-6 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold uppercase tracking-wider">Done</button>
         </div>
     </div>
 </div>
 
+<!-- ── INTERACTIVE GALLERY & LIGHTBOX JAVASCRIPT ── -->
 <script>
-let currentTourType = 'In-Person Tour';
+const galleryImages = @json($publicImages);
+const totalGalleryImages = galleryImages.length;
+let currentGalleryIndex = 0;
+let currentLightboxIndex = 0;
+
+function setGalleryImage(index) {
+    if (index < 0 || index >= totalGalleryImages) return;
+    currentGalleryIndex = index;
+    const mainImg = document.getElementById('mainGalleryImage');
+    if (mainImg) {
+        mainImg.style.opacity = '0.3';
+        setTimeout(() => {
+            mainImg.src = galleryImages[index];
+            mainImg.style.opacity = '1';
+        }, 150);
+    }
+    const badge = document.getElementById('currentImageNum');
+    if (badge) badge.innerText = index + 1;
+
+    document.querySelectorAll('.thumb-selector').forEach((btn, idx) => {
+        if (idx === index) {
+            btn.className = 'thumb-selector shrink-0 size-20 sm:size-24 rounded-2xl overflow-hidden border-2 border-brand-cyan ring-4 ring-brand-cyan/20 scale-105 transition-all duration-200 relative';
+        } else {
+            btn.className = 'thumb-selector shrink-0 size-20 sm:size-24 rounded-2xl overflow-hidden border-2 border-slate-200 hover:border-slate-400 opacity-75 hover:opacity-100 transition-all duration-200 relative';
+        }
+    });
+}
+
+function nextGalleryImage() {
+    let next = (currentGalleryIndex + 1) % totalGalleryImages;
+    setGalleryImage(next);
+}
+
+function prevGalleryImage() {
+    let prev = (currentGalleryIndex - 1 + totalGalleryImages) % totalGalleryImages;
+    setGalleryImage(prev);
+}
+
+// Lightbox Functions
+function openLightbox(index) {
+    currentLightboxIndex = index;
+    const modal = document.getElementById('galleryLightboxModal');
+    if (!modal) return;
+    updateLightbox();
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    const modal = document.getElementById('galleryLightboxModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+}
+
+function updateLightbox() {
+    const lbImg = document.getElementById('lightboxImage');
+    const counter = document.getElementById('lightboxCounter');
+    if (lbImg) {
+        lbImg.style.opacity = '0.3';
+        setTimeout(() => {
+            lbImg.src = galleryImages[currentLightboxIndex];
+            lbImg.style.opacity = '1';
+        }, 120);
+    }
+    if (counter) counter.innerText = currentLightboxIndex + 1;
+
+    document.querySelectorAll('.lb-thumb').forEach((btn, idx) => {
+        if (idx === currentLightboxIndex) {
+            btn.className = 'lb-thumb shrink-0 size-12 sm:size-14 rounded-xl overflow-hidden border-2 border-brand-cyan scale-105 transition-all';
+        } else {
+            btn.className = 'lb-thumb shrink-0 size-12 sm:size-14 rounded-xl overflow-hidden border-2 border-transparent opacity-50 hover:opacity-100 transition-all';
+        }
+    });
+}
+
+function nextLightboxImage() {
+    currentLightboxIndex = (currentLightboxIndex + 1) % totalGalleryImages;
+    updateLightbox();
+}
+
+function prevLightboxImage() {
+    currentLightboxIndex = (currentLightboxIndex - 1 + totalGalleryImages) % totalGalleryImages;
+    updateLightbox();
+}
+
+function setLightboxImage(idx) {
+    currentLightboxIndex = idx;
+    updateLightbox();
+}
+
+// Keyboard shortcuts for gallery
+document.addEventListener('keydown', (e) => {
+    const lbModal = document.getElementById('galleryLightboxModal');
+    if (lbModal && !lbModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') nextLightboxImage();
+        if (e.key === 'ArrowLeft') prevLightboxImage();
+    }
+});
+
+// Tour booking logic (preserved)
 let currentSelectedDate = '';
 let currentSelectedTime = '10:00 AM';
+let currentTourType = 'In-Person Tour';
 
 function generateTourDates() {
     const container = document.getElementById('datesContainer');
-    if (!container) return;
-    container.innerHTML = '';
+    if (!container || container.children.length > 0) return;
 
-    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-
-    let dateObj = new Date();
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const today = new Date();
     let count = 0;
 
-    while (count < 7) {
-        dateObj.setDate(dateObj.getDate() + 1);
-        const dayIdx = dateObj.getDay();
-        if (dayIdx !== 0 && dayIdx !== 6) { // skip weekends
-            const yyyy = dateObj.getFullYear();
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const dd = String(dateObj.getDate()).padStart(2, '0');
-            const dateStr = `${yyyy}-${mm}-${dd}`;
-            const dayName = days[dayIdx];
-            const monthName = months[dateObj.getMonth()];
-            const dayNum = dateObj.getDate();
+    for (let i = 1; count < 7; i++) {
+        const dateObj = new Date();
+        dateObj.setDate(today.getDate() + i);
 
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `date-btn shrink-0 flex flex-col items-center justify-center p-3 rounded-2xl border min-w-[70px] text-center transition ${count === 0 ? 'border-brand-cyan bg-brand-cyan text-white shadow-md' : 'border-slate-200 hover:border-brand-cyan bg-slate-50 text-slate-700'}`;
-            btn.innerHTML = `
-                <span class="text-[10px] font-bold uppercase tracking-wider ${count === 0 ? 'text-white/80' : 'text-slate-400'}">${dayName}</span>
-                <span class="font-display text-lg font-bold my-0.5">${dayNum}</span>
-                <span class="text-[9px] uppercase font-bold ${count === 0 ? 'text-white/90' : 'text-slate-500'}">${monthName}</span>
-            `;
+        // Skip Sundays if desired, or allow all
+        const dayName = days[dateObj.getDay()];
+        const monthName = months[dateObj.getMonth()];
+        const dayNum = dateObj.getDate();
+        const dateStr = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
 
-            btn.onclick = () => selectDate(dateStr, `${dayName}, ${monthName} ${dayNum}`, btn);
-            container.appendChild(btn);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `date-btn shrink-0 flex flex-col items-center justify-center p-3 rounded-2xl border min-w-[70px] text-center transition ${count === 0 ? 'border-brand-cyan bg-brand-cyan text-white shadow-md' : 'border-slate-200 hover:border-brand-cyan bg-slate-50 text-slate-700'}`;
+        btn.innerHTML = `
+            <span class="text-[10px] font-bold uppercase tracking-wider ${count === 0 ? 'text-white/80' : 'text-slate-400'}">${dayName}</span>
+            <span class="font-display text-lg font-bold my-0.5">${dayNum}</span>
+            <span class="text-[9px] uppercase font-bold ${count === 0 ? 'text-white/90' : 'text-slate-500'}">${monthName}</span>
+        `;
 
-            if (count === 0) {
-                currentSelectedDate = dateStr;
-                document.getElementById('selectedDateInput').value = dateStr;
-                document.getElementById('selectedDateLabel').innerText = `${dayName}, ${monthName} ${dayNum}`;
-            }
+        btn.onclick = () => selectDate(dateStr, `${dayName}, ${monthName} ${dayNum}`, btn);
+        container.appendChild(btn);
 
-            count++;
+        if (count === 0) {
+            currentSelectedDate = dateStr;
+            document.getElementById('selectedDateInput').value = dateStr;
+            document.getElementById('selectedDateLabel').innerText = `${dayName}, ${monthName} ${dayNum}`;
         }
+
+        count++;
     }
 }
 

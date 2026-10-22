@@ -104,9 +104,10 @@
             @forelse($properties as $property)
             <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
                 <div class="h-60 bg-slate-900 relative overflow-hidden">
-                    <img src="{{ $property->image ?? '/city-placeholder-c.svg' }}" 
+                    <img src="{{ $property->primary_image_url }}" 
                          alt="{{ $property->title }}" 
-                         onerror="this.src='/city-placeholder-c.svg'"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute top-4 left-4">
                         <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-navy text-white">

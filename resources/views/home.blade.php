@@ -550,8 +550,10 @@
                 <div class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/50">
                     <!-- Image & Badges -->
                     <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
-                        <img src="{{ $p->image }}" 
+                        <img src="{{ $p->primary_image_url }}" 
                              alt="{{ $p->title }}" 
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
                              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         
                         <!-- Location Badge -->

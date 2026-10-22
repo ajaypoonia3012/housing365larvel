@@ -65,6 +65,11 @@ class PropertiesTable
             ])
             ->recordActions([
                 EditAction::make(),
+                \Filament\Actions\Action::make('view_on_website')
+                    ->label('View')
+                    ->icon('heroicon-o-arrow-top-right-on-square')
+                    ->url(fn ($record) => route('properties.show', $record->slug))
+                    ->openUrlInNewTab(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

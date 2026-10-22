@@ -248,4 +248,159 @@
     .fi-link:hover {
         color: #0096C7 !important;
     }
+
+    /* ── HOUSING365 VERTICAL PROPERTY NAVIGATION TABS ── */
+    .fi-sc-tabs.fi-vertical {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 0.875rem !important;
+        background-color: #FFFFFF !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.02) !important;
+        overflow: visible !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical {
+        width: 18rem !important;
+        min-width: 18rem !important;
+        max-width: 18rem !important;
+        flex-shrink: 0 !important;
+        background-color: #F8FAFC !important;
+        border-right: 1px solid #E2E8F0 !important;
+        border-bottom: none !important;
+        border-top: none !important;
+        border-left: none !important;
+        border-radius: 0.875rem 0 0 0.875rem !important;
+        padding: 0.875rem 0.625rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.25rem !important;
+        box-shadow: none !important;
+        overflow-x: hidden !important;
+        position: sticky !important;
+        top: 5rem !important;
+        align-self: flex-start !important;
+        max-height: calc(100vh - 6.5rem) !important;
+        overflow-y: auto !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical::-webkit-scrollbar-thumb {
+        background-color: #CBD5E1;
+        border-radius: 4px;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        text-align: left !important;
+        padding: 0.65rem 0.85rem !important;
+        border-radius: 0.5rem !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+        background: transparent !important;
+        border: none !important;
+        border-left: 3.5px solid transparent !important;
+        transition: all 0.18s ease-in-out !important;
+        box-sizing: border-box !important;
+        cursor: pointer !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item:hover {
+        background-color: #EDF2F7 !important;
+        color: #0F172A !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item > .fi-icon {
+        color: #64748B !important;
+        width: 1.25rem !important;
+        height: 1.25rem !important;
+        margin-right: 0.65rem !important;
+        flex-shrink: 0 !important;
+        transition: color 0.18s ease-in-out !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item:hover > .fi-icon {
+        color: #00AEEF !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item .fi-tabs-item-label {
+        color: inherit !important;
+        font-weight: inherit !important;
+        white-space: normal !important;
+        text-align: left !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Active section indicator */
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item.fi-active,
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item[aria-selected="true"] {
+        background: rgba(0, 174, 239, 0.09) !important;
+        color: #0088CC !important;
+        font-weight: 700 !important;
+        border-left: 3.5px solid #00AEEF !important;
+        border-radius: 0.25rem 0.5rem 0.5rem 0.25rem !important;
+        box-shadow: 0 1px 2px rgba(0, 174, 239, 0.05) !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item.fi-active > .fi-icon,
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item[aria-selected="true"] > .fi-icon {
+        color: #00AEEF !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item.fi-active .fi-tabs-item-label,
+    .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item[aria-selected="true"] .fi-tabs-item-label {
+        color: #0088CC !important;
+        font-weight: 700 !important;
+    }
+
+    /* Content panel to the right */
+    .fi-sc-tabs.fi-vertical > .fi-sc-tabs-tab {
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+        margin-inline-start: 0 !important;
+    }
+
+    .fi-sc-tabs.fi-vertical > .fi-sc-tabs-tab.fi-active {
+        padding: 1.5rem 1.75rem !important;
+    }
+
+    /* Responsive: Tablet & Mobile (< 1024px) */
+    @media (max-width: 1023px) {
+        .fi-sc-tabs.fi-vertical {
+            flex-direction: column !important;
+            border-radius: 0.75rem !important;
+        }
+
+        .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            position: static !important;
+            border-right: none !important;
+            border-bottom: 1px solid #E2E8F0 !important;
+            border-radius: 0.75rem 0.75rem 0 0 !important;
+            padding: 0.625rem !important;
+            max-height: none !important;
+            overflow-y: visible !important;
+            overflow-x: hidden !important;
+            gap: 0.15rem !important;
+        }
+
+        .fi-sc-tabs.fi-vertical > nav.fi-tabs.fi-vertical .fi-tabs-item {
+            padding: 0.45rem 0.65rem !important;
+            font-size: 0.8rem !important;
+        }
+
+        .fi-sc-tabs.fi-vertical > .fi-sc-tabs-tab.fi-active {
+            padding: 1.25rem 1rem !important;
+        }
+    }
 </style>

@@ -137,11 +137,12 @@
                 <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group">
                     <!-- Image Header -->
                     <div class="relative h-64 bg-slate-100 overflow-hidden">
-                        <img src="{{ $prop->image ?? '/city-placeholder-b.svg' }}" 
+                        <img src="{{ $prop->primary_image_url }}" 
                              alt="{{ $prop->title }}" 
-                             onerror="this.src='/city-placeholder-b.svg'"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute top-4 left-4 flex gap-2">
+                        <div class="absolute top-4 left-4 flex flex-wrap gap-2">
                             <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-navy/90 text-white backdrop-blur-md">
                                 {{ $prop->property_type }}
                             </span>
@@ -150,7 +151,20 @@
                                     Featured
                                 </span>
                             @endif
+                            @if(!empty($prop->details['incentives']))
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500 text-white shadow-md flex items-center gap-1">
+                                    <i class="fa-solid fa-gift text-[10px]"></i> {{ \Illuminate\Support\Str::limit($prop->details['incentives'], 24) }}
+                                </span>
+                            @endif
                         </div>
+                        @php
+                            $photoCount = count($prop->all_public_images ?? []);
+                        @endphp
+                        @if($photoCount > 1)
+                            <span class="absolute bottom-4 left-4 bg-slate-950/75 backdrop-blur-md px-2.5 py-1 rounded-lg text-white text-[11px] font-semibold flex items-center gap-1.5 border border-white/10 shadow-sm">
+                                <i class="fa-regular fa-images text-brand-cyan"></i> {{ $photoCount }} Photos
+                            </span>
+                        @endif
                         <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl shadow-lg border border-white/60">
                             <span class="text-base sm:text-lg font-bold text-brand-navy">${{ number_format($prop->price, 0) }}</span>
                             <span class="text-xs text-slate-500 font-medium">/{{ $prop->price_frequency }}</span>
@@ -325,7 +339,7 @@
                 const safeState = escapeHtml(p.state || '');
                 const safeLocation = [safeCity, safeState].filter(Boolean).join(', ');
                 const safeSlug = encodeURIComponent(p.slug || '');
-                const safeImage = sanitizeUrl(p.image, '/city-placeholder-b.svg');
+                const safeImage = sanitizeUrl(p.primary_image_url || p.image, '/city-placeholder-c.svg');
                 const bedrooms = parseInt(p.bedrooms, 10) || 1;
                 const bathrooms = parseFloat(p.bathrooms) || 1;
 
@@ -338,7 +352,7 @@
 
                 const popupContent = `
                     <div style="width:230px; font-family:'DM Sans', sans-serif; padding:4px;">
-                        <img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-bottom:8px;" onerror="this.src='/city-placeholder-b.svg';" />
+                        <img src="${safeImage}" alt="${safeTitle}" style="width:100%; height:110px; object-fit:cover; border-radius:10px; margin-bottom:8px;" onerror="this.onerror=null; this.src='/city-placeholder-c.svg';" />
                         <div style="font-weight:bold; font-size:15px; color:#03234B;">${priceFormatted}<span style="font-size:11px; color:#64748B; font-weight:normal;">/mo</span></div>
                         <div style="font-weight:bold; font-size:12px; color:#0F172A; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${safeTitle}">${safeTitle}</div>
                         <div style="font-size:11px; color:#64748B; margin-top:2px;">${safeLocation}</div>

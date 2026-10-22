@@ -13,6 +13,16 @@ class PropertyListingController extends Controller
     {
         $query = Property::query();
 
+        // Enforce website visibility (exclude unpublished records)
+        if (Schema::hasColumn('properties', 'details')) {
+            $query->where(function ($q) {
+                $q->whereNull('details->show_on_website')
+                  ->orWhere('details->show_on_website', true)
+                  ->orWhere('details->show_on_website', '1')
+                  ->orWhere('details->show_on_website', 1);
+            });
+        }
+
         if ($request->filled('city')) {
             $query->where('city', $request->city);
         }
@@ -37,9 +47,19 @@ class PropertyListingController extends Controller
 
         $selectColumns = [
             'id', 'title', 'slug', 'price', 'bedrooms', 'bathrooms',
-            'sqft', 'address', 'city', 'state', 'image', 'property_type'
+            'sqft', 'address', 'city', 'state', 'image', 'property_type',
+            'featured', 'status', 'description'
         ];
 
+        if (Schema::hasColumn('properties', 'gallery')) {
+            $selectColumns[] = 'gallery';
+        }
+        if (Schema::hasColumn('properties', 'amenities')) {
+            $selectColumns[] = 'amenities';
+        }
+        if (Schema::hasColumn('properties', 'details')) {
+            $selectColumns[] = 'details';
+        }
         if (Schema::hasColumn('properties', 'latitude')) {
             $selectColumns[] = 'latitude';
         }
@@ -57,11 +77,32 @@ class PropertyListingController extends Controller
 
     public function show(string $slug)
     {
-        $property = Property::where('slug', $slug)->firstOrFail();
-        $similarProperties = Property::where('city', $property->city)
-            ->where('id', '!=', $property->id)
-            ->take(3)
-            ->get();
+        $query = Property::where('slug', $slug);
+
+        if (Schema::hasColumn('properties', 'details')) {
+            $query->where(function ($q) {
+                $q->whereNull('details->show_on_website')
+                  ->orWhere('details->show_on_website', true)
+                  ->orWhere('details->show_on_website', '1')
+                  ->orWhere('details->show_on_website', 1);
+            });
+        }
+
+        $property = $query->firstOrFail();
+
+        $similarQuery = Property::where('city', $property->city)
+            ->where('id', '!=', $property->id);
+
+        if (Schema::hasColumn('properties', 'details')) {
+            $similarQuery->where(function ($q) {
+                $q->whereNull('details->show_on_website')
+                  ->orWhere('details->show_on_website', true)
+                  ->orWhere('details->show_on_website', '1')
+                  ->orWhere('details->show_on_website', 1);
+            });
+        }
+
+        $similarProperties = $similarQuery->take(3)->get();
 
         return view('properties.show', compact('property', 'similarProperties'));
     }
