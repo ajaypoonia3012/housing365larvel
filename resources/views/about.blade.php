@@ -319,6 +319,17 @@
                 </div>
             @endforeach
         </div>
+
+        <!-- Careers Callout -->
+        <div class="mt-12 text-center">
+            <p class="text-sm text-slate-500">
+                Interested in joining our team? 
+                <a href="{{ route('careers.index') }}" class="font-bold text-brand-cyan hover:text-brand-cyan-hover transition inline-flex items-center gap-1.5">
+                    <span>Explore Careers &amp; Open Roles</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </p>
+        </div>
     </div>
 </section>
 @endif

@@ -36,6 +36,14 @@ Route::get('/properties/{slug}', [PropertyListingController::class, 'show'])->na
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
+// Careers & Recruitment
+use App\Http\Controllers\CareersController;
+
+Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
+Route::get('/careers/{slug}', [CareersController::class, 'show'])->name('careers.show');
+Route::post('/careers/{slug}/apply', [CareersController::class, 'apply'])->name('careers.apply')->middleware('throttle:5,1');
+Route::get('/admin/recruitment/applications/{application}/resume', [CareersController::class, 'downloadResume'])->name('admin.recruitment.applications.resume');
+
 // Isolated CREA DDF® Property Discovery (Pre-Approval Gated)
 use App\Http\Controllers\DdfDiscoveryController;
 
@@ -44,4 +52,5 @@ Route::prefix('property-discovery')->name('ddf.')->group(function () {
     Route::get('/{listingKey}', [DdfDiscoveryController::class, 'show'])->name('show');
     Route::post('/{listingKey}/inquire', [DdfDiscoveryController::class, 'inquire'])->name('inquire')->middleware('throttle:5,1');
 });
+
 

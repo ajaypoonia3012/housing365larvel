@@ -431,6 +431,7 @@
                         <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan">Company</h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
                             <li><a href="{{ route('about') }}" class="hover:text-white transition">About Us</a></li>
+                            <li><a href="{{ route('careers.index') }}" class="hover:text-white transition">Careers</a></li>
                             <li><a href="{{ route('blog.index') }}" class="hover:text-white transition">Blog & News</a></li>
                             <li><a href="{{ route('reviews') }}" class="hover:text-white transition">Reviews</a></li>
                             <li><a href="{{ route('contact') }}" class="hover:text-white transition">Contact</a></li>
