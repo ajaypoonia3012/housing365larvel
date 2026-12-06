@@ -20,9 +20,9 @@
             </div>
 
             <!-- Headline -->
-            <h1 class="font-display text-4xl font-normal leading-[1.12] tracking-tight text-brand-navy sm:text-5xl md:text-6xl">
-                Explore Available 
-                <span class="font-display font-medium text-brand-cyan">Rental Properties.</span>
+            <h1 class="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-brand-navy sm:text-5xl md:text-6xl">
+                Explore Available
+                <span class="font-display font-extrabold text-brand-cyan">Rental Properties.</span>
             </h1>
 
             <!-- Subheadline -->
@@ -109,18 +109,50 @@
 
         <!-- Listings Header & View Switcher -->
         <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-semibold text-slate-500">
-            <span>Showing <strong class="text-brand-navy">{{ $properties->total() }}</strong> verified available suites</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span>Showing <strong class="text-brand-navy" id="visible-suite-count">{{ $properties->total() }}</strong> verified available suites</span>
+                @if(request()->filled('city') || request()->filled('property_type') || request()->filled('bedrooms') || request()->filled('max_price'))
+                    <span class="text-slate-300">|</span>
+                    @if(request()->filled('city'))
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
+                            <i class="fa-solid fa-location-dot text-[10px]"></i> {{ request('city') }}
+                        </span>
+                    @endif
+                    @if(request()->filled('property_type'))
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
+                            {{ request('property_type') }}
+                        </span>
+                    @endif
+                    @if(request()->filled('bedrooms'))
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
+                            {{ request('bedrooms') }}+ Beds
+                        </span>
+                    @endif
+                    @if(request()->filled('max_price'))
+                        <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
+                            Up to ${{ number_format((float) request('max_price'), 0) }}
+                        </span>
+                    @endif
+                @endif
+            </div>
 
-            <!-- Grid vs Map Switcher -->
-            <div class="flex items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                <button type="button" id="btn-view-grid" onclick="switchView('grid')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-cyan text-white shadow-sm transition">
-                    <i class="fa-solid fa-grip text-xs"></i>
-                    <span>Grid</span>
+            <!-- Saved Filter + Grid vs Map Switcher -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-filter-saved" onclick="toggleSavedFilter()" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-rose-300 hover:text-rose-600 shadow-sm transition">
+                    <i class="fa-regular fa-heart text-rose-500"></i>
+                    <span>Saved (<span data-saved-count>0</span>)</span>
                 </button>
-                <button type="button" id="btn-view-map" onclick="switchView('map')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-navy transition">
-                    <i class="fa-solid fa-map-location-dot text-xs"></i>
-                    <span>Map View</span>
-                </button>
+
+                <div class="flex items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" id="btn-view-grid" onclick="switchView('grid')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-cyan text-white shadow-sm transition">
+                        <i class="fa-solid fa-grip text-xs"></i>
+                        <span>Grid</span>
+                    </button>
+                    <button type="button" id="btn-view-map" onclick="switchView('map')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 hover:text-brand-navy transition">
+                        <i class="fa-solid fa-map-location-dot text-xs"></i>
+                        <span>Map View</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -134,18 +166,24 @@
         <!-- Properties Grid -->
         <div id="properties-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($properties as $prop)
-                <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group">
+                @php
+                    $photoCount = count($prop->all_public_images ?? []);
+                    $cardAmenities = array_slice((array) ($prop->amenities ?? []), 0, 2);
+                @endphp
+                <div data-property-card-id="{{ $prop->id }}" class="property-listing-card bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm transition-all duration-300 hover:border-brand-cyan/30 hover:shadow-xl hover:-translate-y-1 flex flex-col group">
                     <!-- Image Header -->
                     <div class="relative h-64 bg-slate-100 overflow-hidden">
-                        <img src="{{ $prop->primary_image_url }}" 
-                             alt="{{ $prop->title }}" 
-                             loading="lazy"
-                             decoding="async"
-                             width="400"
-                             height="256"
-                             onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                        <a href="{{ route('properties.show', $prop->slug) }}" class="block w-full h-full">
+                            <img src="{{ $prop->primary_image_url }}"
+                                 alt="{{ $prop->title }}"
+                                 loading="lazy"
+                                 decoding="async"
+                                 width="400"
+                                 height="256"
+                                 onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </a>
+                        <div class="absolute top-4 left-4 right-14 flex flex-wrap gap-2 pointer-events-none">
                             <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-navy/90 text-white backdrop-blur-md">
                                 {{ $prop->property_type }}
                             </span>
@@ -159,43 +197,70 @@
                                     <i class="fa-solid fa-gift text-[10px]"></i> {{ \Illuminate\Support\Str::limit($prop->details['incentives'], 24) }}
                                 </span>
                             @endif
+                            @if(!empty($prop->details['virtual_tour_url']))
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 text-white backdrop-blur-md flex items-center gap-1">
+                                    <i class="fa-solid fa-cube text-brand-cyan"></i> 3D Tour
+                                </span>
+                            @endif
                         </div>
-                        @php
-                            $photoCount = count($prop->all_public_images ?? []);
-                        @endphp
+
+                        <!-- Working Save / Heart Button -->
+                        <button type="button"
+                                onclick="window.Housing365Favorites && window.Housing365Favorites.toggle({{ $prop->id }})"
+                                data-favorite-id="{{ $prop->id }}"
+                                aria-label="Save {{ $prop->title }}"
+                                aria-pressed="false"
+                                class="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md transition hover:bg-black/65 shadow-sm">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+
                         @if($photoCount > 1)
-                            <span class="absolute bottom-4 left-4 bg-slate-950/75 backdrop-blur-md px-2.5 py-1 rounded-lg text-white text-[11px] font-semibold flex items-center gap-1.5 border border-white/10 shadow-sm">
+                            <span class="absolute bottom-4 left-4 bg-slate-950/75 backdrop-blur-md px-2.5 py-1 rounded-lg text-white text-[11px] font-semibold flex items-center gap-1.5 border border-white/10 shadow-sm pointer-events-none">
                                 <i class="fa-regular fa-images text-brand-cyan"></i> {{ $photoCount }} Photos
                             </span>
                         @endif
-                        <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl shadow-lg border border-white/60">
-                            <span class="text-base sm:text-lg font-bold text-brand-navy">${{ number_format($prop->price, 0) }}</span>
+                        <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-xl shadow-lg border border-white/60 pointer-events-none">
+                            <span class="text-base sm:text-lg font-extrabold text-brand-navy">${{ number_format($prop->price, 0) }}</span>
                             <span class="text-xs text-slate-500 font-medium">/{{ $prop->price_frequency }}</span>
                         </div>
                     </div>
 
                     <!-- Body -->
-                    <div class="p-7 flex-grow flex flex-col justify-between">
+                    <div class="p-6 sm:p-7 flex-grow flex flex-col justify-between">
                         <div>
-                            <div class="text-xs font-bold text-brand-cyan mb-2 flex items-center gap-1.5">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span>{{ $prop->city }}, {{ $prop->state }}</span>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="text-xs font-bold text-brand-cyan flex items-center gap-1.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>{{ $prop->city }}, {{ $prop->state }}</span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-circle-check text-emerald-500"></i> Verified
+                                </span>
                             </div>
-                            <h3 class="font-heading font-bold text-lg text-brand-navy line-clamp-1 group-hover:text-brand-cyan transition-colors mb-2">
+                            <h3 class="font-heading font-extrabold text-lg text-brand-navy line-clamp-1 group-hover:text-brand-cyan transition-colors mb-2">
                                 <a href="{{ route('properties.show', $prop->slug) }}">{{ $prop->title }}</a>
                             </h3>
                             <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 mb-4 leading-relaxed">{{ $prop->description }}</p>
+
+                            @if(!empty($cardAmenities))
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    @foreach($cardAmenities as $am)
+                                        <span class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">{{ $am }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
                         </div>
 
-                        <!-- Amenities Bar -->
-                        <div class="pt-5 border-t border-slate-100">
-                            <div class="flex items-center justify-between text-xs text-slate-600 font-medium mb-4">
+                        <!-- Amenities Bar & CTA -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="flex items-center justify-between text-xs text-slate-600 font-semibold mb-4">
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-brand-cyan"></i> {{ $prop->bedrooms }} {{ $prop->bedrooms == 1 ? 'Bedroom' : 'Bedrooms' }}</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bath text-brand-cyan"></i> {{ $prop->bathrooms }} Baths</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-brand-cyan"></i> {{ $prop->sqft ? $prop->sqft . ' sqft' : 'Spacious' }}</span>
                             </div>
-                            <a href="{{ route('properties.show', $prop->slug) }}" class="w-full block text-center py-3 rounded-xl bg-slate-50 hover:bg-brand-cyan hover:text-white text-brand-navy font-bold text-xs uppercase tracking-wider transition duration-200">
+                            <a href="{{ route('properties.show', $prop->slug) }}" class="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-slate-50 group-hover:bg-brand-cyan group-hover:text-white text-brand-navy font-bold text-xs uppercase tracking-wider transition duration-200">
                                 <span>View Suite Details</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
                         </div>
                     </div>
@@ -219,25 +284,26 @@
     </div>
 </section>
 
-<!-- ── SECTION 3: CALL TO ACTION BANNER (LIGHT MODERN) ── -->
-<section class="py-16 sm:py-20 lg:py-24 bg-gradient-to-r from-sky-50 via-white to-cyan-50 border-t border-slate-200/80">
+<!-- ── SECTION 3: CALL TO ACTION BANNER (DARK NAVY CONTRAST) ── -->
+<section class="py-16 sm:py-20 lg:py-24 bg-[#F8FAFD] border-t border-slate-200/80">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="relative overflow-hidden rounded-3xl border border-brand-cyan/20 bg-white p-8 sm:p-14 lg:p-16 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="max-w-2xl">
-                <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
-                    <span class="size-2 rounded-full bg-brand-cyan animate-pulse"></span>
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#03234B] via-[#062C5C] to-[#0D3261] p-8 sm:p-14 lg:p-16 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 text-white">
+            <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#00AEEF]/20 blur-3xl" aria-hidden="true"></div>
+            <div class="relative max-w-2xl">
+                <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
+                    <span class="size-2 rounded-full bg-[#00AEEF] animate-pulse"></span>
                     LOOKING TO LEASE YOUR PROPERTY?
                 </div>
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy">
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">
                     Have a Property to Add to Our Portfolio?
                 </h2>
-                <p class="mt-4 text-base sm:text-lg text-slate-600">
-                    List your suite with Housing 365 for fast tenant placement and guaranteed monthly payouts.
+                <p class="mt-4 text-base sm:text-lg text-slate-300">
+                    List your suite with Housing365 for fast 12–14 day tenant placement, $0 monthly retainers, and up to $50,000 rent protection.
                 </p>
             </div>
 
-            <div class="shrink-0">
-                <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover">
+            <div class="relative shrink-0">
+                <a href="{{ url('/contact?type=owner') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-8 py-4 text-base font-bold text-white shadow-lg shadow-brand-cyan/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover">
                     <span>Talk to an Expert</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
@@ -378,6 +444,45 @@
             mapInstance.setView([defaultLat, defaultLng], 11);
         }
     }
+
+    let showingSavedOnly = false;
+    function applySavedFilter() {
+        const savedIds = window.Housing365Favorites ? window.Housing365Favorites.getSaved() : [];
+        const cards = document.querySelectorAll('.property-listing-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const id = String(card.getAttribute('data-property-card-id'));
+            const show = !showingSavedOnly || savedIds.indexOf(id) !== -1;
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount++;
+        });
+
+        const countEl = document.getElementById('visible-suite-count');
+        if (countEl && cards.length > 0) {
+            countEl.textContent = showingSavedOnly ? visibleCount : '{{ $properties->total() }}';
+        }
+    }
+
+    function toggleSavedFilter() {
+        showingSavedOnly = !showingSavedOnly;
+        const btn = document.getElementById('btn-filter-saved');
+        if (btn) {
+            btn.setAttribute('aria-pressed', showingSavedOnly ? 'true' : 'false');
+            btn.className = showingSavedOnly
+                ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-rose-500 bg-rose-500 text-xs font-bold text-white shadow-sm transition'
+                : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-rose-300 hover:text-rose-600 shadow-sm transition';
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.className = showingSavedOnly ? 'fa-solid fa-heart text-white' : 'fa-regular fa-heart text-rose-500';
+            }
+        }
+        applySavedFilter();
+    }
+
+    document.addEventListener('housing365:favorites-updated', function() {
+        if (showingSavedOnly) applySavedFilter();
+    });
 </script>
 @endpush
 
