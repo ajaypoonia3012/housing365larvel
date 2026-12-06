@@ -174,7 +174,17 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-{{ min(count($service['howItWorks']), 5) }} gap-6 relative">
+        @php
+            $colsCount = min(count($service['howItWorks']), 5);
+            $lgGridClass = match($colsCount) {
+                1 => 'lg:grid-cols-1',
+                2 => 'lg:grid-cols-2',
+                3 => 'lg:grid-cols-3',
+                4 => 'lg:grid-cols-4',
+                default => 'lg:grid-cols-5',
+            };
+        @endphp
+        <div class="grid grid-cols-1 md:grid-cols-2 {{ $lgGridClass }} gap-6 relative">
             @foreach($service['howItWorks'] as $step)
                 <div class="relative flex flex-col justify-between rounded-2xl border border-slate-100 bg-[#F8FAFD] p-6">
                     <div>

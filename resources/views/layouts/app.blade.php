@@ -45,81 +45,31 @@
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <meta name="theme-color" content="#03234B">
 
+    <!-- Canonical & SEO Meta -->
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta property="og:title" content="@yield('title', 'Housing365 | Stress-Free Property Ownership, Higher Returns across Canada and the US')">
+    <meta property="og:description" content="@yield('meta_description', 'Full-service leasing and property management company delivering end-to-end leasing execution for landlords, property managers, and institutional rental operators across Canada and the United States.')">
+    <meta property="og:image" content="@yield('og_image', asset('og-share.png'))">
+    <meta property="og:site_name" content="Housing365">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Housing365 | Stress-Free Property Ownership, Higher Returns across Canada and the US')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Full-service leasing and property management company delivering end-to-end leasing execution for landlords, property managers, and institutional rental operators across Canada and the United States.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('og-share.png'))">
+
     <!-- Font: DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome 6 Icons (Non-blocking with print media switch + fallback) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
-    <!-- Tailwind CSS (CDN with Housing365 design system tokens) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#03234B',
-                            'navy-light': '#0D3261',
-                            'navy-dark': '#021630',
-                            'navy-muted': '#1E3A5F',
-                            cyan: '#00AEEF',
-                            'cyan-hover': '#0096C7',
-                            'cyan-dark': '#0284C7',
-                            'cyan-light': '#38BDF8',
-                            'cyan-muted': '#E0F2FE',
-                            emerald: '#00AEEF',
-                            'emerald-hover': '#0096C7',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        heading: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        display: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    fontSize: {
-                        xs: ['0.8125rem', { lineHeight: '1.25rem' }],
-                        sm: ['0.9375rem', { lineHeight: '1.4rem' }],
-                        base: ['1rem', { lineHeight: '1.65rem' }],
-                        lg: ['1.125rem', { lineHeight: '1.75rem' }],
-                        xl: ['1.25rem', { lineHeight: '1.75rem' }],
-                        '2xl': ['1.5rem', { lineHeight: '2rem' }],
-                        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
-                        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
-                        '5xl': ['3rem', { lineHeight: '1.15' }],
-                        '6xl': ['3.75rem', { lineHeight: '1.1' }],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html {
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        body {
-            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-            font-size: 16px;
-            line-height: 1.6;
-            background-color: #FFFFFF;
-            color: #1E293B;
-        }
-        h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
-            font-family: 'DM Sans', system-ui, -apple-system, sans-serif !important;
-            letter-spacing: -0.02em;
-        }
-        p {
-            font-size: 1rem;
-            line-height: 1.65;
-        }
-        a, button, input, select, textarea {
-            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-        }
-    </style>
+    <!-- Compiled Production Vite CSS & JS -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 <body class="flex flex-col min-h-screen antialiased text-slate-800">
@@ -256,8 +206,8 @@
 
             <!-- Mobile Hamburger Button -->
             <div class="xl:hidden flex items-center space-x-2">
-                <button id="mobile-toggle-btn" class="p-2 text-slate-700 hover:text-brand-cyan focus:outline-none">
-                    <i class="fa-solid fa-bars text-xl"></i>
+                <button id="mobile-toggle-btn" class="p-2 text-slate-700 hover:text-brand-cyan focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg transition" aria-label="Toggle mobile navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+                    <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -341,9 +291,9 @@
                             <i class="fa-solid fa-phone text-xs text-brand-cyan"></i>
                             <span>{{ $settings['contact_phone_alt'] ?? '+1 (647) 470-4513' }}</span>
                         </a>
-                        <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.com' }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
+                        <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
                             <i class="fa-solid fa-envelope text-xs text-brand-cyan"></i>
-                            <span>{{ $settings['contact_email'] ?? 'contact@housing365.com' }}</span>
+                            <span>{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
                         </a>
                         <address class="flex items-start gap-2 text-sm not-italic text-slate-400">
                             <i class="fa-solid fa-location-dot text-xs text-brand-cyan mt-1"></i>
@@ -466,10 +416,16 @@
 
     <!-- Mobile Drawer JS -->
     <script>
-        document.getElementById('mobile-toggle-btn').addEventListener('click', function() {
-            var d = document.getElementById('mobile-drawer');
-            d.classList.toggle('hidden');
-        });
+        (function() {
+            var btn = document.getElementById('mobile-toggle-btn');
+            var drawer = document.getElementById('mobile-drawer');
+            if (btn && drawer) {
+                btn.addEventListener('click', function() {
+                    var isHidden = drawer.classList.toggle('hidden');
+                    btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+                });
+            }
+        })();
     </script>
     
     {{-- WhatsApp Interactive Chatbot Widget --}}

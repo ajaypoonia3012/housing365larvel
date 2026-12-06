@@ -93,9 +93,9 @@
                     </div>
                     <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Email Advisory</h3>
                     <p class="text-xs text-slate-500 mb-4">We reply to all leasing and management inquiries within 2 hours during active business hours.</p>
-                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.com' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2">
+                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2">
                         <i class="fa-solid fa-envelope text-xs"></i>
-                        <span>{{ $settings['contact_email'] ?? 'contact@housing365.com' }}</span>
+                        <span>{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
                     </a>
                 </div>
 

@@ -106,27 +106,27 @@
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Your Name</label>
+                    <label for="wa-input-name" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Your Name</label>
                     <input id="wa-input-name" type="text" placeholder="e.g. Michael Smith" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-brand-cyan">
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Phone / WhatsApp Number (Optional)</label>
+                    <label for="wa-input-phone" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Phone / WhatsApp Number (Optional)</label>
                     <input id="wa-input-phone" type="tel" placeholder="+1 (647) 000-0000" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-brand-cyan">
                 </div>
 
                 <div>
-                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Message or Unit Details</label>
+                    <label for="wa-input-message" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Message or Unit Details</label>
                     <textarea id="wa-input-message" rows="2" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-brand-cyan"></textarea>
                 </div>
 
                 <button id="wa-submit-btn" type="button" onclick="submitWaLead()" class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-[#25D366]/30 transition">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
                     <span>Start Chat on WhatsApp</span>
                 </button>
                 
                 <p class="text-[9px] text-center text-slate-400">
-                    <i class="fa-solid fa-lock text-[8px] mr-0.5"></i> Opens directly in WhatsApp. Your privacy is protected.
+                    <i class="fa-solid fa-lock text-[8px] mr-0.5" aria-hidden="true"></i> Opens directly in WhatsApp. Your privacy is protected.
                 </p>
             </div>
 
@@ -134,9 +134,9 @@
 
         <!-- Chat Input Footer -->
         <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
-            <input id="wa-quick-msg" type="text" placeholder="Type a message..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-cyan focus:bg-white" onkeydown="if(event.key === 'Enter') handleQuickSend();">
-            <button type="button" onclick="handleQuickSend()" class="w-9 h-9 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center transition shadow-xs" title="Send via WhatsApp">
-                <i class="fa-solid fa-paper-plane text-xs"></i>
+            <input id="wa-quick-msg" type="text" placeholder="Type a message..." aria-label="Type message for WhatsApp concierge" class="flex-1 px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-cyan focus:bg-white" onkeydown="if(event.key === 'Enter') handleQuickSend();">
+            <button type="button" onclick="handleQuickSend()" class="w-9 h-9 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center transition shadow-xs" title="Send via WhatsApp" aria-label="Send message via WhatsApp">
+                <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
             </button>
         </div>
 

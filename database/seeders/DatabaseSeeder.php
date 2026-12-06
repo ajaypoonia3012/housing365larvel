@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         $settings = [
             ['key' => 'site_name', 'value' => 'Housing365', 'group' => 'brand', 'label' => 'Brand Name'],
             ['key' => 'site_tagline', 'value' => 'Full-Service Leasing & Property Management Across Canada and the United States', 'group' => 'brand', 'label' => 'Brand Tagline'],
-            ['key' => 'contact_email', 'value' => 'contact@housing365.com', 'group' => 'contact', 'label' => 'Contact Email'],
+            ['key' => 'contact_email', 'value' => 'contact@housing365.ca', 'group' => 'contact', 'label' => 'Contact Email'],
             ['key' => 'contact_phone', 'value' => '+1 (647) 335-6449', 'group' => 'contact', 'label' => 'Primary Phone'],
             ['key' => 'contact_phone_alt', 'value' => '+1 (647) 470-4513', 'group' => 'contact', 'label' => 'Secondary Phone'],
             ['key' => 'office_address', 'value' => '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada', 'group' => 'contact', 'label' => 'Head Office Address'],

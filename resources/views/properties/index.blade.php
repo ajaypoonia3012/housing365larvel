@@ -58,8 +58,8 @@
             <form action="{{ route('properties.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
                 <!-- City -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">City</label>
-                    <select name="city" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
+                    <label for="filter-city" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">City</label>
+                    <select id="filter-city" name="city" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                         <option value="">All Cities</option>
                         @foreach($cities as $c)
                             <option value="{{ $c }}" {{ request('city') == $c ? 'selected' : '' }}>{{ $c }}</option>
@@ -69,8 +69,8 @@
 
                 <!-- Property Type -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Property Type</label>
-                    <select name="property_type" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
+                    <label for="filter-property-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Property Type</label>
+                    <select id="filter-property-type" name="property_type" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                         <option value="">All Types</option>
                         @foreach($types as $t)
                             <option value="{{ $t }}" {{ request('property_type') == $t ? 'selected' : '' }}>{{ $t }}</option>
@@ -80,8 +80,8 @@
 
                 <!-- Bedrooms -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Bedrooms</label>
-                    <select name="bedrooms" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
+                    <label for="filter-bedrooms" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Bedrooms</label>
+                    <select id="filter-bedrooms" name="bedrooms" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                         <option value="">Any Bedrooms</option>
                         <option value="1" {{ request('bedrooms') == '1' ? 'selected' : '' }}>1+ Bedroom</option>
                         <option value="2" {{ request('bedrooms') == '2' ? 'selected' : '' }}>2+ Bedrooms</option>
@@ -91,8 +91,8 @@
 
                 <!-- Max Price -->
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Max Rent</label>
-                    <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max Monthly Rent" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
+                    <label for="filter-max-price" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Max Rent</label>
+                    <input id="filter-max-price" type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max Monthly Rent" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                 </div>
 
                 <!-- Action Buttons -->
@@ -140,6 +140,9 @@
                         <img src="{{ $prop->primary_image_url }}" 
                              alt="{{ $prop->title }}" 
                              loading="lazy"
+                             decoding="async"
+                             width="400"
+                             height="256"
                              onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute top-4 left-4 flex flex-wrap gap-2">

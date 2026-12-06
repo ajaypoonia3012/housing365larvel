@@ -154,8 +154,12 @@
             <article class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-2xl hover:shadow-brand-navy/10">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                     <img
-                        src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600&q=80&auto=format&fit=crop"
+                        src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=75&auto=format&fit=crop"
                         alt="Owner handing over keys to a new tenant on move-in day"
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="450"
                         class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                     />
                     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent"></div>
@@ -186,8 +190,12 @@
             <article class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-2xl hover:shadow-brand-navy/10">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                     <img
-                        src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80"
+                        src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=75"
                         alt="Owner and tenant signing a residential lease at a table"
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="450"
                         class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                     />
                     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent"></div>
@@ -218,8 +226,12 @@
             <article class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand-cyan/40 hover:shadow-2xl hover:shadow-brand-navy/10">
                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
                     <img
-                        src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80&auto=format&fit=crop"
+                        src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=75&auto=format&fit=crop"
                         alt="Bright modern living room in a recently leased condo"
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="450"
                         class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                     />
                     <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent"></div>
@@ -256,8 +268,12 @@
             <!-- Left: Modern Living Room Image -->
             <div class="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg ring-1 ring-brand-navy/10">
                 <img
-                    src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=80&auto=format&fit=crop"
+                    src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=75&auto=format&fit=crop"
                     alt="Bright modern living room in a recently leased rental condo"
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="450"
                     class="h-full w-full object-cover"
                 />
                 <div aria-hidden="true" class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00AEEF]/70 to-transparent"></div>
@@ -324,8 +340,12 @@
             <!-- Background image -->
             <div class="absolute inset-0">
                 <img
-                    src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=2400&q=80&auto=format&fit=crop"
+                    src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600&q=75&auto=format&fit=crop"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="600"
                     class="h-full w-full object-cover"
                 />
                 <!-- Heavy navy gradient so text/numbers stay legible -->
@@ -629,8 +649,12 @@
             <div class="lg:col-span-6">
                 <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl shadow-lg ring-1 ring-brand-navy/10">
                     <img
-                        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=80"
+                        src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75"
                         alt="Modern multi-unit residential building exterior"
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="750"
                         class="h-full w-full object-cover"
                     />
                     <!-- Editorial overlay rules -->
@@ -656,8 +680,12 @@
             <div class="order-2 lg:order-1 lg:col-span-5">
                 <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-lg ring-1 ring-brand-navy/10">
                     <img
-                        src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=80"
+                        src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=75"
                         alt="Owner and tenant signing a residential lease at a table"
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="450"
                         class="h-full w-full object-cover"
                     />
                 </div>
@@ -1043,8 +1071,12 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="relative aspect-[16/9] w-full overflow-hidden rounded-3xl shadow-xl ring-1 ring-brand-navy/10 sm:aspect-[2/1] lg:aspect-[21/8]">
             <img
-                src="https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=2400&q=80"
+                src="https://images.unsplash.com/photo-1517090504586-fde19ea6066f?auto=format&fit=crop&w=1600&q=75"
                 alt="Toronto skyline at dusk — the Canadian rental market Housing365 leases for owners"
+                loading="lazy"
+                decoding="async"
+                width="1600"
+                height="800"
                 class="h-full w-full object-cover"
             />
             <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-tr from-brand-navy/85 via-brand-navy/40 to-transparent"></div>

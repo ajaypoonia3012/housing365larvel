@@ -77,8 +77,15 @@
             <!-- Right Column: Visual with Architecture Image + Floating Property Performance Card -->
             <div class="relative lg:col-span-6 xl:col-span-6">
                 <div class="relative h-[440px] sm:h-[520px] lg:h-[580px] w-full overflow-hidden rounded-3xl shadow-2xl ring-1 ring-slate-200/80">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&auto=format&fit=crop&q=80" 
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=75" 
+                         srcset="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=480&auto=format&fit=crop&q=75 480w,
+                                 https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format&fit=crop&q=75 800w,
+                                 https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=75 1200w"
+                         sizes="(max-width: 1024px) 100vw, 50vw"
                          alt="Housing365 Corporate Headquarters & Properties" 
+                         width="800"
+                         height="580"
+                         fetchpriority="high"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
 

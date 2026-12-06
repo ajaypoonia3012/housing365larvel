@@ -61,11 +61,11 @@
                         <span class="font-medium">{{ $settings['contact_phone_alt'] ?? '+1 (647) 470-4513' }}</span>
                     </a>
 
-                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.com' }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
+                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
                         <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
                             <i class="fa-solid fa-envelope text-xs"></i>
                         </div>
-                        <span class="font-medium">{{ $settings['contact_email'] ?? 'contact@housing365.com' }}</span>
+                        <span class="font-medium">{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
                     </a>
 
                     <div class="inline-flex items-center gap-2">
@@ -80,8 +80,17 @@
             <!-- Right Column: Visual with Architecture Image + Floating Property Performance Card -->
             <div class="relative lg:col-span-6 xl:col-span-6">
                 <div class="relative h-[540px] sm:h-[600px] lg:h-[640px] w-full overflow-hidden rounded-3xl shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200/80">
-                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&auto=format&fit=crop&q=80" 
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=75" 
+                         srcset="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=480&auto=format&fit=crop&q=75 480w,
+                                 https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&auto=format&fit=crop&q=75 800w,
+                                 https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=75 1200w,
+                                 https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&auto=format&fit=crop&q=75 1600w"
+                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
                          alt="Luxury residential property building managed by Housing365" 
+                         width="800"
+                         height="640"
+                         fetchpriority="high"
+                         decoding="sync"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
 
@@ -490,6 +499,10 @@
                 <div class="relative aspect-[16/11] w-full overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10 sm:aspect-[16/10]">
                     <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80" 
                          alt="Happy couple looking for their dream rental home together" 
+                         loading="lazy"
+                         decoding="async"
+                         width="600"
+                         height="400"
                          class="w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
 
@@ -553,6 +566,9 @@
                         <img src="{{ $p->primary_image_url }}" 
                              alt="{{ $p->title }}" 
                              loading="lazy"
+                             decoding="async"
+                             width="400"
+                             height="300"
                              onerror="this.onerror=null; this.src='/city-placeholder-c.svg';"
                              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                         
@@ -642,6 +658,9 @@
                     <img src="{{ $c->image }}" 
                          alt="{{ $c->name }} rental properties" 
                          loading="lazy"
+                         decoding="async"
+                         width="300"
+                         height="400"
                          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517090504586-fde19ea6066f?w=800&auto=format&fit=crop&q=80';"
                          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent transition-opacity group-hover:opacity-90"></div>

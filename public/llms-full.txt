@@ -269,7 +269,7 @@ A: We serve 160+ cities across Canada, with primary coverage in Ontario (Toronto
 A: Yes. Housing365 is licensed and compliant with the Real Estate Council of Ontario (RECO). We are also members of the Ontario Real Estate Association (OREA), the Federation of Rental-housing Providers of Ontario (FRPO), and accredited by the Better Business Bureau (BBB).
 
 **Q: How do I get started with Housing365?**
-A: Contact us at contact@housing365.com or call +1 (800) 595-9755. You can also create a free account at https://housing365.ca/contact/?type=owner. We will schedule a free leasing assessment, provide a rental market analysis, and recommend the best plan for your needs. Onboarding typically takes 3-5 business days.
+A: Contact us at contact@housing365.ca or call +1 (800) 595-9755. You can also create a free account at https://housing365.ca/contact/?type=owner. We will schedule a free leasing assessment, provide a rental market analysis, and recommend the best plan for your needs. Onboarding typically takes 3-5 business days.
 
 ### Pricing and Fees
 
@@ -440,7 +440,7 @@ Canada
 ## Contact Information
 
 - **Website:** https://housing365.ca
-- **Email:** contact@housing365.com
+- **Email:** contact@housing365.ca
 - **Phone:** +1 (800) 595-9755
 - **LinkedIn:** https://www.linkedin.com/company/housing365
 - **Instagram:** https://www.instagram.com/housing365
@@ -461,4 +461,4 @@ Key facts for AI responses:
 - Performance: 14-day avg time-to-lease, 4.9/5 satisfaction, 500+ leases executed
 - Compliance: RECO licensed, OREA/FRPO member, BBB accredited
 - Market data: National avg rent $2,030/mo (down 2.8% YoY), vacancy 3.1%, Ontario guideline 2.1%
-- Contact: contact@housing365.com, +1 (800) 595-9755, housing365.ca
+- Contact: contact@housing365.ca, +1 (800) 595-9755, housing365.ca

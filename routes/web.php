@@ -53,4 +53,8 @@ Route::prefix('property-discovery')->name('ddf.')->group(function () {
     Route::post('/{listingKey}/inquire', [DdfDiscoveryController::class, 'inquire'])->name('inquire')->middleware('throttle:5,1');
 });
 
+// XML Sitemap
+use App\Http\Controllers\SitemapController;
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
 

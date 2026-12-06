@@ -90,8 +90,15 @@
             <!-- Right Column Visual -->
             <div class="lg:col-span-6">
                 <div class="relative aspect-[16/11] w-full overflow-hidden rounded-3xl shadow-2xl border border-slate-200/80">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=80" 
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=75" 
+                         srcset="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=480&auto=format&fit=crop&q=75 480w,
+                                 https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=75 800w,
+                                 https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop&q=75 1200w"
+                         sizes="(max-width: 1024px) 100vw, 50vw"
                          alt="Happy tenants moving into their new rental apartment" 
+                         width="600"
+                         height="412"
+                         fetchpriority="high"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent"></div>
                     

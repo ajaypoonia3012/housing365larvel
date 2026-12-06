@@ -10,30 +10,50 @@
             <div id="bg-slide-0" class="video-bg-slide absolute inset-0 opacity-100 transition-opacity duration-700 ease-out">
                 <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=80"
                      alt="Housing365 Modern Architecture"
+                     loading="lazy"
+                     decoding="async"
+                     width="1200"
+                     height="900"
                      class="w-full h-full object-cover transition-transform duration-[6000ms] ease-out kenburns-0" />
             </div>
 
             <div id="bg-slide-1" class="video-bg-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 ease-out">
                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80"
                      alt="Multi-unit building portfolio"
+                     loading="lazy"
+                     decoding="async"
+                     width="1200"
+                     height="900"
                      class="w-full h-full object-cover transition-transform duration-[7000ms] ease-out kenburns-1" />
             </div>
 
             <div id="bg-slide-2" class="video-bg-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 ease-out">
                 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80"
                      alt="Luxury rental interior"
+                     loading="lazy"
+                     decoding="async"
+                     width="1200"
+                     height="900"
                      class="w-full h-full object-cover transition-transform duration-[9000ms] ease-out kenburns-2" />
             </div>
 
             <div id="bg-slide-3" class="video-bg-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 ease-out">
                 <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&auto=format&fit=crop&q=80"
                      alt="Modern residential building"
+                     loading="lazy"
+                     decoding="async"
+                     width="1200"
+                     height="900"
                      class="w-full h-full object-cover transition-transform duration-[5000ms] ease-out kenburns-3" />
             </div>
 
             <div id="bg-slide-4" class="video-bg-slide absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-700 ease-out">
                 <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=80"
                      alt="Housing365 Contact Consultation"
+                     loading="lazy"
+                     decoding="async"
+                     width="1200"
+                     height="900"
                      class="w-full h-full object-cover transition-transform duration-[4000ms] ease-out kenburns-4" />
             </div>
 
