@@ -153,6 +153,11 @@
                         <span>Map View</span>
                     </button>
                 </div>
+
+                <a href="{{ route('properties.map', request()->query()) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-brand-cyan/30 bg-sky-50 text-xs font-bold text-brand-cyan hover:bg-brand-cyan hover:text-white shadow-sm transition">
+                    <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                    <span>Full Map Explorer</span>
+                </a>
             </div>
         </div>
 

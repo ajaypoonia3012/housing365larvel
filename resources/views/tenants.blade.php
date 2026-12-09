@@ -107,9 +107,14 @@
                             <span class="text-sm font-bold text-brand-navy block">Ready to tour your next home?</span>
                             <span class="text-xs text-slate-500">Book instant in-person showings or 4K virtual tours.</span>
                         </div>
-                        <a href="{{ route('properties.index') }}" class="px-5 py-2.5 bg-brand-cyan hover:bg-brand-cyan-hover text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow">
-                            Browse Units
-                        </a>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <a href="{{ route('properties.map') }}" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-brand-navy text-xs font-bold uppercase tracking-wider rounded-xl transition">
+                                <i class="fa-solid fa-map-location-dot text-brand-cyan mr-1"></i> Map
+                            </a>
+                            <a href="{{ route('properties.index') }}" class="px-5 py-2.5 bg-brand-cyan hover:bg-brand-cyan-hover text-white text-xs font-bold uppercase tracking-wider rounded-xl transition shadow">
+                                Browse Units
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>

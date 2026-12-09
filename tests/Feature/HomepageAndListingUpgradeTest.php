@@ -61,5 +61,69 @@ class HomepageAndListingUpgradeTest extends TestCase
         $response->assertSee('In-Suite Laundry');
         $response->assertSee('Toronto');
         $response->assertSee('Condo');
+        $response->assertSee(route('properties.map'), false);
+    }
+
+    public function test_interactive_rental_map_page_loads_filters_and_hides_unpublished(): void
+    {
+        Property::create([
+            'title' => 'Downtown Map Loft',
+            'slug' => 'downtown-map-loft',
+            'city' => 'Toronto',
+            'state' => 'Ontario',
+            'price' => 2700.00,
+            'bedrooms' => 1,
+            'bathrooms' => 1.0,
+            'property_type' => 'Loft',
+            'status' => 'Available',
+            'latitude' => 43.6487,
+            'longitude' => -79.3817,
+            'details' => ['show_on_website' => true],
+        ]);
+
+        Property::create([
+            'title' => 'Hidden Private Suite',
+            'slug' => 'hidden-private-suite',
+            'city' => 'Toronto',
+            'price' => 2100.00,
+            'status' => 'Available',
+            'details' => ['show_on_website' => false],
+        ]);
+
+        Property::create([
+            'title' => 'Montreal Studio Unit',
+            'slug' => 'montreal-studio-unit',
+            'city' => 'Montreal',
+            'price' => 1900.00,
+            'status' => 'Available',
+            'details' => ['show_on_website' => true],
+        ]);
+
+        // 1. Unfiltered /map shows published properties, excludes unpublished
+        $mapResponse = $this->get(route('properties.map'));
+        $mapResponse->assertStatus(200);
+        $mapResponse->assertSee('Explore rentals on map');
+        $mapResponse->assertSee('Draw search area');
+        $mapResponse->assertSee('Search this area');
+        $mapResponse->assertSee('More filters');
+        $mapResponse->assertSee('Downtown Map Loft');
+        $mapResponse->assertSee('Montreal Studio Unit');
+        $mapResponse->assertDontSee('Hidden Private Suite');
+        $mapResponse->assertSee('interactive-rental-map', false);
+
+        // 2. Filtered /map?city=Toronto narrows cleanly
+        $filtered = $this->get(route('properties.map', ['city' => 'Toronto']));
+        $filtered->assertStatus(200);
+        $filtered->assertSee('Downtown Map Loft');
+        $filtered->assertDontSee('Montreal Studio Unit');
+
+        // 3. Header & Footer link to /map, and /sitemap.xml includes /map
+        $home = $this->get('/');
+        $home->assertStatus(200);
+        $home->assertSee(route('properties.map'), false);
+
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertStatus(200);
+        $sitemap->assertSee(htmlspecialchars(route('properties.map'), ENT_XML1, 'UTF-8'), false);
     }
 }

@@ -28,8 +28,9 @@ Route::get('/us', [FrontendController::class, 'usIndex'])->name('us.index');
 Route::get('/us/{state}', [FrontendController::class, 'usState'])->name('us.state');
 Route::get('/us/{state}/{city}', [FrontendController::class, 'usCity'])->name('us.city');
 
-// Properties
+// Properties & Rental Map Explorer
 Route::get('/properties', [PropertyListingController::class, 'index'])->name('properties.index');
+Route::get('/map', [PropertyListingController::class, 'map'])->name('properties.map');
 Route::get('/properties/{slug}', [PropertyListingController::class, 'show'])->name('properties.show');
 
 // Blog & Guides

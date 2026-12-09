@@ -144,6 +144,10 @@
                                 <span class="font-bold text-sm text-brand-navy block">Browse Properties</span>
                                 <span class="text-xs text-slate-500 block font-normal">Current verified rental listings</span>
                             </a>
+                            <a href="{{ route('properties.map') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
+                                <span class="font-bold text-sm text-brand-navy block">Interactive Rental Map</span>
+                                <span class="text-xs text-slate-500 block font-normal">Explore suites across Canada &amp; US on map</span>
+                            </a>
                             <a href="{{ url('/services/tenant-insurance') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Tenant Insurance</span>
                                 <span class="text-xs text-slate-500 block font-normal">Mandatory and contents coverage</span>
@@ -251,6 +255,7 @@
             <a href="{{ route('portal-and-technology') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Portal &amp; Technology</a>
             <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Services (14 Sub-Services)</a>
             <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Properties &amp; Rentals</a>
+            <a href="{{ route('properties.map') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Interactive Rental Map</a>
             <a href="{{ route('locations') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Locations</a>
             <a href="{{ url('/us') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">U.S. Expansion Markets</a>
             <a href="{{ route('pricing') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Pricing</a>
@@ -402,6 +407,7 @@
                         <ul class="space-y-2.5 text-sm text-slate-400">
                             <li><a href="{{ route('tenants') }}" class="hover:text-white transition">Tenant Hub</a></li>
                             <li><a href="{{ route('properties.index') }}" class="hover:text-white transition">Browse Rentals</a></li>
+                            <li><a href="{{ route('properties.map') }}" class="hover:text-white transition">Interactive Rental Map</a></li>
                             <li><a href="{{ url('/services/tenant-insurance') }}" class="hover:text-white transition">Tenant Insurance</a></li>
                             <li><a href="{{ url('/services/tenant-guarantor') }}" class="hover:text-white transition">Tenant Guarantor</a></li>
                         </ul>

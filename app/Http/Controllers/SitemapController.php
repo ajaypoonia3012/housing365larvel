@@ -19,6 +19,7 @@ class SitemapController extends Controller
         $staticPages = [
             ['loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
             ['loc' => route('properties.index'), 'priority' => '0.9', 'changefreq' => 'daily'],
+            ['loc' => route('properties.map'), 'priority' => '0.9', 'changefreq' => 'daily'],
             ['loc' => route('services'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => route('pricing'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => route('locations'), 'priority' => '0.8', 'changefreq' => 'weekly'],

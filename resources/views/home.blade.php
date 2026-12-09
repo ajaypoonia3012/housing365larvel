@@ -683,6 +683,11 @@
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
 
+                    <a href="{{ route('properties.map') }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-cyan/30 bg-sky-50 px-6 py-3.5 text-sm font-bold text-brand-cyan shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan hover:text-white">
+                        <i class="fa-solid fa-map-location-dot text-xs"></i>
+                        <span>Rental Map</span>
+                    </a>
+
                     <a href="{{ route('tenants') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-50">
                         Tenant Hub
                     </a>
@@ -786,10 +791,16 @@
                 </h2>
             </div>
 
-            <a href="{{ route('properties.index') }}" class="group inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-navy shadow-sm transition hover:border-brand-cyan/40 hover:bg-slate-50">
-                <span>View All Properties</span>
-                <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-            </a>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="{{ route('properties.map') }}" class="group inline-flex items-center gap-1.5 rounded-xl border border-brand-cyan/30 bg-sky-50 px-4 py-2.5 text-xs font-bold text-brand-cyan shadow-sm transition hover:bg-brand-cyan hover:text-white">
+                    <i class="fa-solid fa-map-location-dot text-xs"></i>
+                    <span>Explore Map</span>
+                </a>
+                <a href="{{ route('properties.index') }}" class="group inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-navy shadow-sm transition hover:border-brand-cyan/40 hover:bg-slate-50">
+                    <span>View All Properties</span>
+                    <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
         </div>
 
         <!-- 4 Cards Grid -->
