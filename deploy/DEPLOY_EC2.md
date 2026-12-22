@@ -1,7 +1,7 @@
-# Deploying Housing365 to AWS EC2 (Ubuntu 24.04 LTS)
+# Deploying Housing365 to AWS EC2 (Ubuntu 26.04.1 LTS / PHP 8.5.4)
 
 ## 1. Launch EC2 Instance & Security Group
-1. Launch an **Ubuntu 24.04 LTS** EC2 instance (`t3.small` or `t3.medium` recommended).
+1. Launch an **Ubuntu 26.04.1 LTS** EC2 instance (`t3.small` or `t3.medium` recommended).
 2. Download your `.pem` key pair (e.g. `housing365-ec2.pem`).
 3. In the EC2 Security Group **Inbound rules**, allow:
    - **SSH (22)** from **My IP**
@@ -16,12 +16,12 @@ chmod 400 housing365-ec2.pem
 ssh -i housing365-ec2.pem ubuntu@YOUR_EC2_PUBLIC_IP
 ```
 
-Install Nginx, PHP 8.3 + extensions, Composer, Node.js 20 LTS, Git, and Supervisor:
+Install Nginx, PHP 8.5 + extensions, Composer, Node.js 20 LTS, Git, and Supervisor:
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y nginx git unzip curl supervisor certbot python3-certbot-nginx \
-  php8.3-fpm php8.3-cli php8.3-common php8.3-mbstring php8.3-xml php8.3-bcmath \
-  php8.3-curl php8.3-zip php8.3-intl php8.3-gd php8.3-sqlite3 php8.3-mysql php8.3-pgsql
+  php8.5-fpm php8.5-cli php8.5-common php8.5-mbstring php8.5-xml php8.5-bcmath \
+  php8.5-curl php8.5-zip php8.5-intl php8.5-gd php8.5-sqlite3 php8.5-mysql php8.5-pgsql
 
 # Composer
 curl -sS https://getcomposer.org/installer | php
@@ -32,12 +32,17 @@ curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
-## 3. Clone Repository & Configure `.env`
+Ensure `ubuntu` is in the `www-data` group so shared `ubuntu:www-data` permissions work cleanly for both CLI deploys and `php8.5-fpm`:
 ```bash
-sudo mkdir -p /var/www/housing365
-sudo chown -R ubuntu:www-data /var/www/housing365
-git clone https://github.com/ajaypoonia3012/housing365larvel.git /var/www/housing365
-cd /var/www/housing365
+sudo usermod -aG www-data ubuntu
+```
+
+## 3. Clone Repository & Configure `.env` in `/var/www/html`
+```bash
+sudo mkdir -p /var/www/html
+sudo chown -R ubuntu:www-data /var/www/html
+git clone https://github.com/ajaypoonia3012/housing365larvel.git /var/www/html
+cd /var/www/html
 
 cp .env.example .env
 nano .env
@@ -68,7 +73,7 @@ SESSION_DRIVER=database
 ```
 *(If starting with SQLite on a single EC2 instance instead of MySQL/RDS, set `DB_CONNECTION=sqlite` and run `touch database/database.sqlite`.)*
 
-Install dependencies, build assets, generate key, migrate, and set permissions:
+Install dependencies, build assets, generate key, migrate, and set `ubuntu:www-data` permissions:
 ```bash
 composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 npm ci && npm run build
@@ -80,13 +85,14 @@ php artisan filament:assets
 php artisan filament:optimize
 php artisan optimize
 
-sudo chown -R www-data:www-data storage bootstrap/cache
-sudo chmod -R 775 storage bootstrap/cache
+sudo chown -R ubuntu:www-data storage bootstrap/cache
+sudo find storage bootstrap/cache -type d -exec chmod 2775 {} +
+sudo find storage bootstrap/cache -type f -exec chmod 664 {} +
 ```
 
 ## 4. Configure Nginx & HTTPS (Let's Encrypt)
 ```bash
-sudo cp /var/www/housing365/deploy/nginx-housing365.conf.example /etc/nginx/sites-available/housing365
+sudo cp /var/www/html/deploy/nginx-housing365.conf.example /etc/nginx/sites-available/housing365
 # Edit server_name to match your domain/IP:
 sudo nano /etc/nginx/sites-available/housing365
 
@@ -103,13 +109,13 @@ Create `/etc/supervisor/conf.d/housing365-worker.conf`:
 ```ini
 [program:housing365-worker]
 process_name=%(program_name)s_%(process_num)02d
-command=php /var/www/housing365/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+command=php /var/www/html/artisan queue:work --sleep=3 --tries=3 --max-time=3600
 autostart=true
 autorestart=true
 user=www-data
 numprocs=1
 redirect_stderr=true
-stdout_logfile=/var/www/housing365/storage/logs/worker.log
+stdout_logfile=/var/www/html/storage/logs/worker.log
 ```
 Reload Supervisor and add Laravel Scheduler cron:
 ```bash
@@ -117,11 +123,11 @@ sudo supervisorctl reread
 sudo supervisorctl update
 sudo supervisorctl start housing365-worker:*
 
-(sudo crontab -u www-data -l 2>/dev/null; echo "* * * * * cd /var/www/housing365 && php artisan schedule:run >> /dev/null 2>&1") | sudo crontab -u www-data -
+(sudo crontab -u www-data -l 2>/dev/null; echo "* * * * * cd /var/www/html && php artisan schedule:run >> /dev/null 2>&1") | sudo crontab -u www-data -
 ```
 
-## 6. Future Updates (One-Command Deploy on EC2)
+## 6. Deploying Updates (Including Rollout from `5dd726e`)
+`deploy/ec2-deploy.sh` automatically clears stale `bootstrap/cache/*.php` files before running `composer install` (preventing stale cached `App\Providers\Filament\AdminPanelProvider` class references), rebuilds assets, runs migrations, normalizes `ubuntu:www-data` permissions, and reloads `php8.5-fpm`:
 ```bash
-cd /var/www/housing365 && sudo -u www-data bash deploy/ec2-deploy.sh
+cd /var/www/html && bash deploy/ec2-deploy.sh
 ```
-*(Or grant deploy user git access and run `bash deploy/ec2-deploy.sh` then re-verify `storage/` permissions.)*

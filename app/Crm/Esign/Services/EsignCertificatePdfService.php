@@ -133,7 +133,7 @@ class EsignCertificatePdfService
         $w = imagesx($src);
         $h = imagesy($src);
         if ($w <= 0 || $h <= 0) {
-            imagedestroy($src);
+            unset($src);
 
             return null;
         }
@@ -143,7 +143,7 @@ class EsignCertificatePdfService
         imagefill($canvas, 0, 0, $white);
         imagealphablending($canvas, true);
         imagecopy($canvas, $src, 0, 0, 0, 0, $w, $h);
-        imagedestroy($src);
+        unset($src);
 
         $rgb = '';
         for ($y = 0; $y < $h; $y++) {
@@ -152,7 +152,7 @@ class EsignCertificatePdfService
                 $rgb .= chr(($color >> 16) & 0xFF) . chr(($color >> 8) & 0xFF) . chr($color & 0xFF);
             }
         }
-        imagedestroy($canvas);
+        unset($canvas);
 
         $compressed = gzcompress($rgb, 6);
         if ($compressed === false) {
