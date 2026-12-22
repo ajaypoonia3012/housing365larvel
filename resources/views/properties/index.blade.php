@@ -53,8 +53,8 @@
 <section class="py-12 sm:py-16 bg-[#F8FAFD]">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         
-        <!-- Filter Bar -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-md mb-10">
+        <!-- Sticky Filter Bar -->
+        <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/80 shadow-md mb-10 lg:sticky lg:top-[76px] z-20">
             <form action="{{ route('properties.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
                 <!-- City -->
                 <div>
@@ -143,11 +143,15 @@
                 @endif
             </div>
 
-            <!-- Saved Filter + Grid vs Map Switcher -->
+            <!-- Saved Filter + Drawer + Grid vs Map Switcher -->
             <div class="flex flex-wrap items-center gap-2.5">
                 <button type="button" id="btn-filter-saved" onclick="toggleSavedFilter()" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-rose-300 hover:text-rose-600 shadow-sm transition">
                     <i class="fa-regular fa-heart text-rose-500"></i>
                     <span>Saved (<span data-saved-count>0</span>)</span>
+                </button>
+                <button type="button" onclick="window.Housing365Favorites && window.Housing365Favorites.openDrawer()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border border-slate-200 bg-white text-xs font-bold text-brand-navy hover:border-brand-cyan hover:text-brand-cyan shadow-sm transition">
+                    <i class="fa-solid fa-layer-group text-brand-cyan text-xs"></i>
+                    <span>Saved Drawer</span>
                 </button>
 
                 <div class="flex items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm">
@@ -218,7 +222,7 @@
 
                         <!-- Working Save / Heart Button -->
                         <button type="button"
-                                onclick="window.Housing365Favorites && window.Housing365Favorites.toggle({{ $prop->id }})"
+                                onclick="window.Housing365Favorites && window.Housing365Favorites.toggle({{ $prop->id }}, { title: @js($prop->title), location: @js($prop->city . ', ' . $prop->state), price: {{ (float) $prop->price }}, url: @js(route('properties.show', $prop->slug)) })"
                                 data-favorite-id="{{ $prop->id }}"
                                 aria-label="Save {{ $prop->title }}"
                                 aria-pressed="false"
@@ -263,17 +267,23 @@
                             @endif
                         </div>
 
-                        <!-- Amenities Bar & CTA -->
+                        <!-- Amenities Bar & Dual Tour/Apply CTAs -->
                         <div class="pt-4 border-t border-slate-100">
                             <div class="flex items-center justify-between text-xs text-slate-600 font-semibold mb-4">
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bed text-brand-cyan"></i> {{ $prop->bedrooms }} {{ $prop->bedrooms == 1 ? 'Bedroom' : 'Bedrooms' }}</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-bath text-brand-cyan"></i> {{ $prop->bathrooms }} Baths</span>
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-ruler-combined text-brand-cyan"></i> {{ $prop->sqft ? $prop->sqft . ' sqft' : 'Spacious' }}</span>
                             </div>
-                            <a href="{{ route('properties.show', $prop->slug) }}" class="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-xl bg-slate-50 group-hover:bg-brand-cyan group-hover:text-white text-brand-navy font-bold text-xs uppercase tracking-wider transition duration-200">
-                                <span>View Suite Details</span>
-                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="{{ route('properties.show', $prop->slug) }}" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-100 hover:bg-brand-navy hover:text-white text-brand-navy font-bold text-xs uppercase tracking-wider transition duration-200">
+                                    <i class="fa-regular fa-calendar text-[11px]"></i>
+                                    <span>Book Tour</span>
+                                </a>
+                                <a href="{{ route('properties.apply', $prop->slug) }}" class="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white font-bold text-xs uppercase tracking-wider transition duration-200 shadow-xs">
+                                    <span>Apply Online</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -310,7 +320,7 @@
                     Have a Property to Add to Our Portfolio?
                 </h2>
                 <p class="mt-4 text-base sm:text-lg text-slate-300">
-                    List your suite with Housing365 for fast 12–14 day tenant placement, $0 monthly retainers, and up to $50,000 rent protection.
+                    List your suite with Housing365 for full-service marketing, verified Equifax tenant screening, digital OSL leases, and $0 monthly retainers.
                 </p>
             </div>
 

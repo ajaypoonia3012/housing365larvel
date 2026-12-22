@@ -2,12 +2,15 @@
 
 namespace App\Cms\Models;
 
+use App\Core\Concerns\HasAutoSlug;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class BlogPost extends Model
 {
+    use HasAutoSlug;
+
     protected $guarded = [];
 
     protected $casts = [

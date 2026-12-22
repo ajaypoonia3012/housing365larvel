@@ -26,6 +26,7 @@ class FrontendController extends Controller
         $testimonials = Testimonial::where('is_featured', true)->orderBy('order')->take(3)->get();
         $faqs = Faq::where('is_active', true)->orderBy('order')->take(5)->get();
         $latestPosts = BlogPost::where('is_published', true)->latest('published_at')->take(3)->get();
+        $marketSnapshots = app(\App\Website\Services\OntarioMarketTrendsService::class)->getHomepageSnapshots();
 
         return view('home', compact(
             'page',
@@ -34,7 +35,8 @@ class FrontendController extends Controller
             'cities',
             'testimonials',
             'faqs',
-            'latestPosts'
+            'latestPosts',
+            'marketSnapshots'
         ));
     }
 

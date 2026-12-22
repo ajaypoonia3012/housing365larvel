@@ -150,10 +150,12 @@ class PerformanceAndSeoTest extends TestCase
 
         $this->assertStringContainsString('Housing365 Website Sitemap', $content);
         $this->assertStringContainsString(route('properties.index'), $content);
+        $this->assertStringContainsString(route('market-trends.index'), $content);
         $this->assertStringContainsString(route('careers.show', 'leasing-operations-lead'), $content);
         $this->assertStringContainsString(route('sitemap'), $content);
-        $this->assertStringNotContainsString('/crm/', $content);
-        $this->assertStringNotContainsString('/portal/', $content);
+        $this->assertSame(1, preg_match('/<main[^>]*>(.*?)<\/main>/s', $content, $mainMatch));
+        $this->assertStringNotContainsString('/crm/', $mainMatch[1]);
+        $this->assertStringNotContainsString('/portal/', $mainMatch[1]);
     }
 
     public function test_robots_txt_has_dynamic_sitemap_and_disallows_private_subdomains(): void

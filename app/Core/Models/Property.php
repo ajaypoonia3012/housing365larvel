@@ -2,6 +2,7 @@
 
 namespace App\Core\Models;
 
+use App\Core\Concerns\HasAutoSlug;
 use App\Crm\Contacts\Models\CrmContact;
 use App\Crm\Transactions\Models\CrmTransaction;
 use App\Crm\Leasing\Models\CrmUnit;
@@ -15,6 +16,8 @@ use Illuminate\Support\Facades\Storage;
 
 class Property extends Model
 {
+    use HasAutoSlug;
+
     protected $guarded = [];
 
     protected $casts = [

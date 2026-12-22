@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Cms\Filament\Resources\MarketTrends\Pages;
+
+use App\Cms\Filament\Resources\MarketTrends\MarketTrendResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditMarketTrend extends EditRecord
+{
+    protected static string $resource = MarketTrendResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make(),
+        ];
+    }
+}

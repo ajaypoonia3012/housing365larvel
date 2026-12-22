@@ -169,6 +169,12 @@
             </div>
         </div>
 
+        <!-- Saved Drawer Trigger -->
+        <button type="button" onclick="window.Housing365Favorites && window.Housing365Favorites.openDrawer()" class="h-11 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-extrabold text-brand-navy hover:border-rose-300 hover:text-rose-600 transition shrink-0">
+            <i class="fa-regular fa-heart text-rose-500"></i>
+            <span>Saved (<span data-saved-count>0</span>)</span>
+        </button>
+
         <!-- Primary Search This Area Button -->
         <button type="button" onclick="searchVisibleMapArea()" class="h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover px-5 text-xs font-extrabold text-white shadow-sm transition shrink-0">
             <span>Search this area</span>

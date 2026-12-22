@@ -6,7 +6,7 @@
 @section('content')
 
 <!-- ── SECTION 1: HERO SHOWCASE WITH INTERACTIVE PERFORMANCE DASHBOARD & 5-STAT STRIP ── -->
-<section class="relative overflow-hidden bg-gradient-to-b from-[#F4F9FE] via-white to-white pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20">
+<section class="relative overflow-hidden bg-gradient-to-b from-[#F4F9FE] via-white to-white pt-8 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
     <!-- Glow Effects -->
     <div class="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full opacity-40 blur-3xl" style="background: radial-gradient(circle, rgba(0,174,239,0.2) 0%, transparent 70%)" aria-hidden="true"></div>
     <div class="pointer-events-none absolute right-0 top-20 h-[600px] w-[600px] rounded-full opacity-30 blur-3xl" style="background: radial-gradient(circle, rgba(3,35,75,0.08) 0%, transparent 70%)" aria-hidden="true"></div>
@@ -14,19 +14,17 @@
     <div class="relative mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
 
-            <!-- Left Column: Copy, Proof Pill & CTAs -->
+            <!-- Left Column: Two-Sided Copy, Trust Pill & Dual Action Bar -->
             <div class="lg:col-span-6 xl:col-span-6">
-                <!-- Eyebrow + Rating Pill -->
+                <!-- Eyebrow + Market Trends Pill -->
                 <div class="mb-5 flex flex-wrap items-center gap-2.5">
                     <div class="inline-flex items-center gap-2 rounded-full border border-brand-cyan/25 bg-brand-cyan/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-cyan">
                         <span class="h-2 w-2 rounded-full bg-brand-cyan animate-pulse"></span>
-                        {{ $settings['hero_eyebrow'] ?? 'CANADA & UNITED STATES' }}
+                        ONTARIO &amp; GTA LEASING SPECIALISTS
                     </div>
-                    <a href="{{ route('reviews') }}" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-brand-navy shadow-xs hover:border-brand-cyan/40 transition">
-                        <span class="flex text-amber-400 text-[11px]" aria-hidden="true">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </span>
-                        <span>4.9/5 Verified Landlords</span>
+                    <a href="{{ route('market-trends.index') }}" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-brand-navy shadow-xs hover:border-brand-cyan/40 hover:text-brand-cyan transition">
+                        <i class="fa-solid fa-chart-line text-brand-cyan text-[11px]"></i>
+                        <span>Live GTA Market Trends</span>
                     </a>
                 </div>
 
@@ -37,93 +35,137 @@
                 </h1>
 
                 <!-- Subheadline -->
-                <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                    {{ $settings['hero_subtitle'] ?? 'Full-service leasing for landlords, property managers, and rental portfolios, with $0 monthly retainers, 75-point Equifax screening, and 12 to 14 day average placement.' }}
+                <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                    End-to-end leasing for landlords, investors, and renters across Toronto and the GTA — featuring $0 monthly management retainers, 75-point Equifax applicant screening, and direct digital lease applications.
                 </p>
 
-                <!-- Quick Value Highlights -->
-                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl text-xs sm:text-sm font-semibold text-slate-700">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>$0 Upfront &amp; No Monthly Retainers</span>
+                <!-- Two-Sided Hero Quick Action Bar (Renters & Owners) -->
+                <div class="mt-7 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xl shadow-slate-900/5 max-w-2xl">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-3 mb-3.5" role="tablist" aria-label="Choose renter or owner quick action">
+                        <button type="button" id="hero-tab-renter" onclick="switchHeroMode('renter')" role="tab" aria-selected="true"
+                                class="inline-flex items-center gap-1.5 rounded-xl bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-xs transition">
+                            <i class="fa-solid fa-key text-brand-cyan text-[11px]"></i>
+                            <span>Find a Rental</span>
+                        </button>
+                        <button type="button" id="hero-tab-owner" onclick="switchHeroMode('owner')" role="tab" aria-selected="false"
+                                class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-600 hover:text-brand-navy transition">
+                            <i class="fa-solid fa-building-user text-brand-cyan text-[11px]"></i>
+                            <span>Owner Rent &amp; Yield Appraisal</span>
+                        </button>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>Up to $50,000 Rent Guarantee</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>40+ Portal &amp; MLS Syndication</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>75-Point Tenant &amp; Fraud Vetting</span>
+
+                    <!-- Renter Quick Search Panel -->
+                    <form id="hero-panel-renter" action="{{ route('properties.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                        <div class="sm:col-span-5">
+                            <input type="text" name="city" aria-label="Search rental city" placeholder="City (e.g. Toronto, Mississauga)" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs sm:text-sm text-brand-navy placeholder-slate-400 focus:border-brand-cyan focus:bg-white focus:outline-none">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <select name="bedrooms" aria-label="Minimum bedrooms" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                                <option value="">Any Beds</option>
+                                <option value="1">1+ Bed</option>
+                                <option value="2">2+ Beds</option>
+                                <option value="3">3+ Beds</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <select name="max_price" aria-label="Maximum monthly rent" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs sm:text-sm font-semibold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                                <option value="">Max $</option>
+                                <option value="2200">$2,200</option>
+                                <option value="2800">$2,800</option>
+                                <option value="3500">$3,500</option>
+                                <option value="4500">$4,500</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover py-2.5 px-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/25 transition">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Owner Rent & Yield Appraisal Quick Panel -->
+                    <div id="hero-panel-owner" class="hidden grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+                        <div class="sm:col-span-4">
+                            <select id="hero-owner-city" aria-label="Select Ontario municipality" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                                <option value="Toronto" data-rent="2780" data-price="765000">Toronto</option>
+                                <option value="North York" data-rent="2620" data-price="720000">North York</option>
+                                <option value="Mississauga" data-rent="2590" data-price="710000">Mississauga</option>
+                                <option value="Markham" data-rent="2690" data-price="845000">Markham</option>
+                                <option value="Vaughan" data-rent="2650" data-price="825000">Vaughan</option>
+                                <option value="Oakville" data-rent="2890" data-price="940000">Oakville</option>
+                                <option value="Ottawa" data-rent="2240" data-price="580000">Ottawa</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <select id="hero-owner-type" aria-label="Select property type" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                                <option value="Condo" data-mult="0.93">Condo Apartment</option>
+                                <option value="Townhouse" data-mult="1.12">Townhouse</option>
+                                <option value="Detached" data-mult="1.32">Detached Home</option>
+                                <option value="Multi-Unit" data-mult="1.24">Multi-Unit</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <button type="button" onclick="launchHeroYieldEstimator()" class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover py-2.5 px-4 text-xs font-extrabold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/25 transition">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Estimate Rent &amp; Yield</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- CTA Buttons -->
-                <div class="mt-8 flex flex-wrap items-center gap-3.5">
-                    <a href="{{ $settings['hero_cta_primary_link'] ?? url('/contact?type=owner') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-7 py-4 text-sm font-bold text-white shadow-lg shadow-brand-cyan/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover hover:shadow-brand-cyan/40">
-                        <span>{{ $settings['hero_cta_primary_text'] ?? 'Get Free Rent Valuation' }}</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                <!-- Secondary Quick Links -->
+                <div class="mt-4 flex flex-wrap items-center gap-3.5 text-xs font-bold">
+                    <a href="{{ url('/contact?type=owner') }}" class="inline-flex items-center gap-1.5 text-brand-navy hover:text-brand-cyan transition">
+                        <i class="fa-solid fa-plus-circle text-brand-cyan"></i>
+                        <span>List a Property</span>
                     </a>
-
-                    <a href="{{ route('properties.index') }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 text-sm font-bold text-brand-navy shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-cyan/40 hover:bg-slate-50">
-                        <i class="fa-solid fa-building text-brand-cyan text-xs"></i>
-                        <span>Browse Rentals</span>
+                    <span class="text-slate-300">&bull;</span>
+                    <a href="{{ route('properties.map') }}" class="inline-flex items-center gap-1.5 text-brand-navy hover:text-brand-cyan transition">
+                        <i class="fa-solid fa-map-location-dot text-brand-cyan"></i>
+                        <span>Interactive Rental Map</span>
                     </a>
-
-                    <a href="#savings-calculator" class="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-bold text-brand-cyan hover:text-brand-navy transition">
-                        <i class="fa-solid fa-calculator"></i>
-                        <span>Calculate Savings</span>
-                    </a>
+                    <span class="text-slate-300">&bull;</span>
+                    <button type="button" onclick="openYieldModal()" class="inline-flex items-center gap-1.5 text-brand-cyan hover:text-brand-navy transition cursor-pointer">
+                        <i class="fa-solid fa-percent"></i>
+                        <span>Yield &amp; Cap-Rate Calculator</span>
+                    </button>
                 </div>
 
-                <!-- Contact Info Strip -->
+                <!-- Contact Info Strip (Compact Single Row) -->
                 @php
-                    $homePhone = filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904';
+                    $homePhone = \App\Core\Models\Setting::formatPhoneDisplay($settings['contact_phone'] ?? null);
                     $homePhoneHref = \App\Core\Models\Setting::telHref($homePhone);
-                    $homeWa = filled($settings['whatsapp_number'] ?? null) ? $settings['whatsapp_number'] : $homePhone;
+                    $homeWa = \App\Core\Models\Setting::formatPhoneDisplay($settings['whatsapp_number'] ?? null, $homePhone);
                     $homeWaDigits = \App\Core\Models\Setting::whatsappDigits($homeWa, $homePhone);
                     $homeWaEnabled = filter_var($settings['whatsapp_enabled'] ?? '1', FILTER_VALIDATE_BOOLEAN);
                     $homeAddress = filled($settings['office_address'] ?? null) ? $settings['office_address'] : '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada';
                 @endphp
-                <div class="mt-9 flex flex-wrap items-center gap-y-3 gap-x-5 border-t border-slate-200/80 pt-6 text-xs text-slate-600">
-                    <a href="tel:{{ $homePhoneHref }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
-                        <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
-                            <i class="fa-solid fa-phone text-[11px]"></i>
-                        </div>
-                        <span class="font-semibold">{{ $homePhone }}</span>
+                <div class="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-4 text-xs text-slate-600">
+                    <a href="tel:{{ $homePhoneHref }}" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-semibold hover:border-brand-cyan hover:text-brand-navy transition">
+                        <i class="fa-solid fa-phone text-brand-cyan text-[11px]"></i>
+                        <span>{{ $homePhone }}</span>
                     </a>
-
                     @if($homeWaEnabled)
-                    <a href="https://wa.me/{{ $homeWaDigits }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition hover:text-[#128C7E]">
-                        <div class="flex size-7 items-center justify-center rounded-full bg-[#25D366]/10 text-[#25D366]">
-                            <i class="fa-brands fa-whatsapp text-[12px]"></i>
-                        </div>
-                        <span class="font-semibold">WhatsApp: {{ $homeWa }}</span>
+                    <a href="https://wa.me/{{ $homeWaDigits }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-semibold hover:border-[#25D366] hover:text-[#128C7E] transition">
+                        <i class="fa-brands fa-whatsapp text-[#25D366] text-[12px]"></i>
+                        <span>WhatsApp</span>
                     </a>
                     @endif
-
-                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
-                        <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
-                            <i class="fa-solid fa-envelope text-[11px]"></i>
-                        </div>
-                        <span class="font-semibold">{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
+                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-semibold hover:border-brand-cyan hover:text-brand-navy transition">
+                        <i class="fa-solid fa-envelope text-brand-cyan text-[11px]"></i>
+                        <span>{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
                     </a>
-
-                    <div class="inline-flex items-center gap-2">
-                        <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
-                            <i class="fa-solid fa-location-dot text-[11px]"></i>
-                        </div>
-                        <span class="font-medium">{{ $homeAddress }}</span>
-                    </div>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-600">
+                        <i class="fa-solid fa-location-dot text-brand-cyan text-[11px]"></i>
+                        <span>{{ $homeAddress }}</span>
+                    </span>
                 </div>
             </div>
 
-            <!-- Right Column: Visual with Architecture Image + Interactive Property Performance Card -->
+            <!-- Right Column: Visual with Architecture Image + Inset Benchmark Preview Card -->
             <div class="relative lg:col-span-6 xl:col-span-6">
-                <div class="relative h-[540px] sm:h-[600px] lg:h-[640px] w-full overflow-hidden rounded-3xl shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200/80">
+                <div class="relative h-[460px] sm:h-[510px] lg:h-[540px] w-full overflow-hidden rounded-3xl shadow-2xl shadow-slate-900/15 ring-1 ring-slate-200/80">
                     <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&auto=format&fit=crop&q=75"
                          srcset="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=480&auto=format&fit=crop&q=75 480w,
                                  https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&auto=format&fit=crop&q=75 800w,
@@ -132,27 +174,27 @@
                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
                          alt="Luxury residential property building managed by Housing365"
                          width="800"
-                         height="640"
+                         height="540"
                          fetchpriority="high"
                          decoding="sync"
                          class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/10 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/15 to-transparent"></div>
 
-                    <!-- Top Floating Guarantee Pill -->
-                    <div class="hidden sm:inline-flex absolute top-5 left-5 items-center gap-2 rounded-full border border-white/30 bg-slate-950/70 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md shadow-lg">
+                    <!-- Top Floating Process Pill -->
+                    <div class="hidden sm:inline-flex absolute top-5 left-5 items-center gap-2 rounded-full border border-white/30 bg-slate-950/75 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur-md shadow-lg">
                         <i class="fa-solid fa-shield-halved text-brand-cyan"></i>
-                        <span>99.4% On-Time Rent Collection Across Portfolio</span>
+                        <span>75-Point Equifax Vetting &amp; Digital Leases</span>
                     </div>
 
-                    <!-- Floating Interactive Performance Card -->
-                    <div class="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/80 bg-white/95 p-4 shadow-2xl shadow-slate-900/30 backdrop-blur-md sm:bottom-6 sm:left-auto sm:right-6 sm:w-[465px] sm:p-5">
+                    <!-- Inset Interactive Performance Card (Zero Overflow) -->
+                    <div class="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-2xl border border-white/85 bg-white/95 p-4 shadow-2xl shadow-slate-900/30 backdrop-blur-md">
                         <!-- Card Header + Interactive Portfolio Switcher -->
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                             <div>
                                 <h3 class="text-xs font-extrabold text-brand-navy sm:text-sm">
-                                    Live Portfolio Benchmark
+                                    GTA Benchmark Preview
                                 </h3>
-                                <p class="text-[10px] text-slate-500">Select asset class to preview metrics</p>
+                                <p class="text-[10px] text-slate-500">Illustrative model by Ontario asset class</p>
                             </div>
                             <div class="flex items-center gap-1 rounded-lg bg-slate-100 p-0.5 text-[10px] font-bold" role="tablist" aria-label="Property portfolio type">
                                 <button type="button" onclick="setHeroBenchmark('condo')" id="bench-tab-condo" class="bench-tab rounded-md bg-white px-2.5 py-1 text-brand-navy shadow-xs transition">Condo</button>
@@ -239,36 +281,16 @@
 
         </div>
 
-        <!-- 5-Metric Stats Strip -->
-        <div class="mt-16 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:mt-20 sm:p-8">
+        <!-- 5-Metric Operational Standards Strip (Real & Neutral) -->
+        <div class="mt-14 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:mt-16 sm:p-7">
             <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5 lg:divide-x lg:divide-slate-100">
                 <div class="flex items-center gap-3.5">
                     <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-house text-base"></i>
+                        <i class="fa-solid fa-dollar-sign text-base"></i>
                     </div>
                     <div>
-                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">{{ $settings['hero_stat_1_val'] ?? '10K+' }}</p>
-                        <p class="text-xs text-slate-500 font-medium">{{ $settings['hero_stat_1_lbl'] ?? 'Properties Leased' }}</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3.5 lg:pl-6">
-                    <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-heart text-base"></i>
-                    </div>
-                    <div>
-                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">{{ $settings['hero_stat_2_val'] ?? '98%' }}</p>
-                        <p class="text-xs text-slate-500 font-medium">{{ $settings['hero_stat_2_lbl'] ?? 'Owner Satisfaction' }}</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3.5 lg:pl-6">
-                    <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-city text-base"></i>
-                    </div>
-                    <div>
-                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">{{ $settings['hero_stat_3_val'] ?? '160+' }}</p>
-                        <p class="text-xs text-slate-500 font-medium">{{ $settings['hero_stat_3_lbl'] ?? 'Cities Covered' }}</p>
+                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">$0 / mo</p>
+                        <p class="text-xs text-slate-500 font-medium">Monthly Retainers</p>
                     </div>
                 </div>
 
@@ -277,18 +299,38 @@
                         <i class="fa-solid fa-shield-halved text-base"></i>
                     </div>
                     <div>
-                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">{{ $settings['hero_stat_4_val'] ?? '$0 / mo' }}</p>
-                        <p class="text-xs text-slate-500 font-medium">{{ $settings['hero_stat_4_lbl'] ?? 'Monthly Retainers' }}</p>
+                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">75-Point</p>
+                        <p class="text-xs text-slate-500 font-medium">Equifax &amp; ID Vetting</p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-3.5 lg:pl-6">
                     <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-clock text-base"></i>
+                        <i class="fa-solid fa-globe text-base"></i>
                     </div>
                     <div>
-                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">{{ $settings['hero_stat_5_val'] ?? '12–14 Days' }}</p>
-                        <p class="text-xs text-slate-500 font-medium">{{ $settings['hero_stat_5_lbl'] ?? 'Avg Placement Velocity' }}</p>
+                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">40+ Portals</p>
+                        <p class="text-xs text-slate-500 font-medium">MLS® &amp; Rental Reach</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 lg:pl-6">
+                    <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
+                        <i class="fa-solid fa-file-signature text-base"></i>
+                    </div>
+                    <div>
+                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">100% Digital</p>
+                        <p class="text-xs text-slate-500 font-medium">OSL Leases &amp; Vault</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3.5 lg:pl-6">
+                    <div class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
+                        <i class="fa-solid fa-city text-base"></i>
+                    </div>
+                    <div>
+                        <p class="font-display text-lg font-extrabold text-brand-navy sm:text-xl">Ontario &amp; GTA</p>
+                        <p class="text-xs text-slate-500 font-medium">Core Leasing Markets</p>
                     </div>
                 </div>
             </div>
@@ -296,28 +338,77 @@
     </div>
 </section>
 
-<!-- ── SECTION 2: COMPLIANCE & 40+ PORTAL SYNDICATION TRUST STRIP ── -->
+<!-- ── SECTION 2: PLATFORM STANDARDS & SYNDICATION TRUST STRIP (REAL / NEUTRAL) ── -->
 <section class="border-y border-slate-200/80 bg-[#F8FAFD] py-7">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500 shrink-0">
-                <i class="fa-solid fa-award text-brand-cyan"></i>
-                <span>Licensed, Compliant &amp; Syndicated Across</span>
+                <i class="fa-solid fa-shield-halved text-brand-cyan"></i>
+                <span>Built on Transparent Operations</span>
             </div>
-            <div class="flex flex-wrap items-center justify-center lg:justify-end gap-x-7 gap-y-3 text-xs sm:text-sm font-extrabold tracking-tight text-brand-navy/75">
-                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-scale-balanced text-brand-cyan text-xs"></i> RECO Compliant</span>
-                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-brand-cyan text-xs"></i> OREA &amp; FRPO Member</span>
-                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-shield-check text-brand-cyan text-xs"></i> BBB Accredited</span>
-                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass-chart text-brand-cyan text-xs"></i> Equifax Verification</span>
-                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-globe text-brand-cyan text-xs"></i> MLS Realtor.ca</span>
-                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-house-signal text-brand-cyan text-xs"></i> Zillow &amp; Rentals.ca</span>
+            <div class="flex flex-wrap items-center justify-center lg:justify-end gap-x-7 gap-y-3 text-xs sm:text-sm font-extrabold tracking-tight text-brand-navy/80">
+                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-file-contract text-brand-cyan text-xs"></i> Ontario Standard Lease (OSL)</span>
+                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass-chart text-brand-cyan text-xs"></i> Equifax Applicant Screening</span>
+                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-globe text-brand-cyan text-xs"></i> MLS® Realtor.ca &amp; Rentals.ca</span>
+                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-pen-nib text-brand-cyan text-xs"></i> Native DigiSign Studio</span>
+                <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-lock text-brand-cyan text-xs"></i> Owner &amp; Tenant Portals</span>
             </div>
         </div>
     </div>
 </section>
 
+<!-- ── SECTION 2B: ONTARIO & GTA MARKET TRENDS SNAPSHOT ── -->
+@if(!empty($marketSnapshots))
+<section class="bg-white py-12 sm:py-14 border-b border-slate-100">
+    <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
+                    ONTARIO &amp; GTA RENTAL SNAPSHOT
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy">
+                    Explore Local Rental Benchmarks Before You Price or Apply
+                </h2>
+            </div>
+            <a href="{{ route('market-trends.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-brand-navy hover:bg-brand-cyan px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition shrink-0">
+                <i class="fa-solid fa-chart-area"></i>
+                <span>Open Full Market Trends</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            @foreach($marketSnapshots as $snap)
+                <a href="{{ $snap['url'] }}" class="group rounded-2xl border border-slate-200/80 bg-[#F8FAFD] p-5 hover:bg-white hover:border-brand-cyan/40 hover:shadow-lg transition">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="font-display text-lg font-extrabold text-brand-navy group-hover:text-brand-cyan transition">{{ $snap['name'] }}</h3>
+                            <p class="text-xs text-slate-500">{{ $snap['region'] }}</p>
+                        </div>
+                        <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $snap['yoy_change_pct'] >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }}">
+                            {{ $snap['yoy_change_pct'] >= 0 ? '+' : '' }}{{ number_format($snap['yoy_change_pct'], 1) }}% YoY
+                        </span>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/70 grid grid-cols-2 gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Median Rent</span>
+                            <span class="font-display text-xl font-extrabold text-brand-navy">${{ number_format($snap['median_rent']) }}<span class="text-xs font-medium text-slate-400">/mo</span></span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Avg DOM</span>
+                            <span class="font-display text-xl font-extrabold text-brand-cyan">{{ number_format($snap['avg_dom'], 1) }} <span class="text-xs font-medium text-slate-500">days</span></span>
+                        </div>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <!-- ── SECTION 3: HOW HOUSING365 WORKS (4-STEP TIMELINE) ── -->
-<section class="bg-white py-16 sm:py-20 lg:py-24">
+<section class="bg-white py-12 sm:py-16">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-12">
             <div class="max-w-3xl">
@@ -387,7 +478,7 @@
 </section>
 
 <!-- ── SECTION 4: DARK NAVY CONTRAST BAND — PROTECTION & INTERACTIVE SAVINGS CALCULATOR ── -->
-<section id="savings-calculator" class="relative overflow-hidden bg-[#03234B] py-16 sm:py-20 lg:py-24 text-white">
+<section id="savings-calculator" class="relative overflow-hidden bg-[#03234B] py-12 sm:py-16 text-white">
     <!-- Subtle Background Glow -->
     <div class="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full bg-[#00AEEF]/15 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -left-32 bottom-0 h-[400px] w-[400px] rounded-full bg-[#38BDF8]/10 blur-3xl" aria-hidden="true"></div>
@@ -434,10 +525,10 @@
                         <span>View Full Fee Schedule</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
-                    <a href="{{ url('/services/rent-guarantee') }}" class="inline-flex items-center gap-2 text-sm font-bold text-[#38BDF8] hover:text-white transition">
-                        <i class="fa-solid fa-umbrella"></i>
-                        <span>Explore $50,000 Rent Guarantee &rarr;</span>
-                    </a>
+                    <button type="button" onclick="openYieldModal()" class="inline-flex items-center gap-2 text-sm font-bold text-[#38BDF8] hover:text-white transition cursor-pointer">
+                        <i class="fa-solid fa-percent"></i>
+                        <span>Open Yield &amp; Cap-Rate Estimator &rarr;</span>
+                    </button>
                 </div>
             </div>
 
@@ -507,7 +598,7 @@
 </section>
 
 <!-- ── SECTION 5: COMPLETE LEASING & PROPERTY MANAGEMENT SOLUTIONS (8 SERVICES) ── -->
-<section class="bg-white py-16 sm:py-20 lg:py-24">
+<section class="bg-white py-12 sm:py-16">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <!-- Section Header -->
         <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -574,18 +665,18 @@
     </div>
 </section>
 
-<!-- ── SECTION 6: MAXIMIZE RENTAL VALUE WITH A TRUSTED PARTNER ── -->
-<section class="relative overflow-hidden bg-[#F8FAFD] py-16 sm:py-20 lg:py-24 border-y border-slate-100">
+<!-- ── SECTION 6: MAXIMIZE RENTAL VALUE WITH A TRUSTED PARTNER (BALANCED 2-COLUMN) ── -->
+<section class="relative overflow-hidden bg-[#F8FAFD] py-12 sm:py-16 border-y border-slate-100">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
 
             <!-- Left Column: Interactive Video Player -->
             <div class="relative lg:col-span-5">
                 @include('partials.owner-video-player')
             </div>
 
-            <!-- Center Column: Text & Checklist -->
-            <div class="lg:col-span-4 lg:pl-2">
+            <!-- Right Column: Copy, Checklist & 3-Pillar Operational Row -->
+            <div class="lg:col-span-7">
                 <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
                     <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
                     {{ $settings['owner_val_eyebrow'] ?? 'OWNERS' }}
@@ -595,77 +686,62 @@
                     {{ $settings['owner_val_title'] ?? 'Maximize Rental Value with a Trusted Partner' }}
                 </h2>
 
-                <p class="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                    {{ $settings['owner_val_desc'] ?? 'From single-family homes to multi-unit buildings, we help landlords and institutional owners achieve higher returns with less stress.' }}
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base max-w-2xl">
+                    {{ $settings['owner_val_desc'] ?? 'From single-family homes to multi-unit buildings, we help landlords and institutional owners achieve stronger rental performance with transparent execution.' }}
                 </p>
 
-                <!-- Checklist -->
-                <div class="mt-6 space-y-3">
+                <!-- Checklist (2 columns on desktop) -->
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="flex items-center gap-3">
                         <div class="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-cyan text-white shadow-sm">
                             <i class="fa-solid fa-check text-[10px]"></i>
                         </div>
-                        <span class="text-sm font-semibold text-slate-700">Data-driven pricing and market insights</span>
+                        <span class="text-sm font-semibold text-slate-700">Data-driven rent pricing &amp; GTA comps</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-cyan text-white shadow-sm">
                             <i class="fa-solid fa-check text-[10px]"></i>
                         </div>
-                        <span class="text-sm font-semibold text-slate-700">Professional 4K marketing and private showings</span>
+                        <span class="text-sm font-semibold text-slate-700">Professional 4K marketing &amp; showings</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-cyan text-white shadow-sm">
                             <i class="fa-solid fa-check text-[10px]"></i>
                         </div>
-                        <span class="text-sm font-semibold text-slate-700">75-point Equifax &amp; payroll tenant screening</span>
+                        <span class="text-sm font-semibold text-slate-700">75-point Equifax &amp; payroll screening</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-cyan text-white shadow-sm">
                             <i class="fa-solid fa-check text-[10px]"></i>
                         </div>
-                        <span class="text-sm font-semibold text-slate-700">Live showing logs and transparent reporting</span>
+                        <span class="text-sm font-semibold text-slate-700">Live showing logs &amp; Owner Portal access</span>
                     </div>
                 </div>
 
-                <!-- CTA -->
-                <div class="mt-8">
+                <!-- 3 Horizontal Neutral Pillars -->
+                <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+                        <p class="font-display text-lg font-extrabold text-brand-navy">$0 Upfront</p>
+                        <p class="text-xs font-semibold text-slate-500 mt-0.5">Success-fee only at signing</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+                        <p class="font-display text-lg font-extrabold text-brand-navy">75-Point</p>
+                        <p class="text-xs font-semibold text-slate-500 mt-0.5">Equifax &amp; income vetting</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+                        <p class="font-display text-lg font-extrabold text-brand-navy">24/7 Portal</p>
+                        <p class="text-xs font-semibold text-slate-500 mt-0.5">Statements &amp; digital vault</p>
+                    </div>
+                </div>
+
+                <div class="mt-7 flex flex-wrap items-center gap-3">
                     <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover">
                         <span>Talk to an Expert</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
-                </div>
-            </div>
-
-            <!-- Right Column: 3 Vertical Metric Cards -->
-            <div class="space-y-4 lg:col-span-3">
-                <div class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
-                    <div class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-rocket text-2xl"></i>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl font-extrabold text-brand-navy sm:text-3xl">{{ $settings['owner_metric_1_val'] ?? '30%' }}</p>
-                        <p class="text-xs font-semibold text-slate-500">{{ $settings['owner_metric_1_lbl'] ?? 'Faster Lease-Up' }}</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
-                    <div class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-arrow-trend-up text-2xl"></i>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl font-extrabold text-brand-navy sm:text-3xl">{{ $settings['owner_metric_2_val'] ?? '15%' }}</p>
-                        <p class="text-xs font-semibold text-slate-500">{{ $settings['owner_metric_2_lbl'] ?? 'Higher Rental Value' }}</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
-                    <div class="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
-                        <i class="fa-solid fa-award text-2xl"></i>
-                    </div>
-                    <div>
-                        <p class="font-display text-2xl font-extrabold text-brand-navy sm:text-3xl">{{ $settings['owner_metric_3_val'] ?? '98%' }}</p>
-                        <p class="text-xs font-semibold text-slate-500">{{ $settings['owner_metric_3_lbl'] ?? 'Owner Satisfaction' }}</p>
-                    </div>
+                    <button type="button" onclick="openYieldModal()" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-brand-navy hover:border-brand-cyan transition cursor-pointer">
+                        <span>Calculate Rental Yield</span>
+                    </button>
                 </div>
             </div>
 
@@ -673,10 +749,10 @@
     </div>
 </section>
 
-<!-- ── SECTION 7: FIND A HOME YOU'LL LOVE (FOR TENANTS WITH FUNCTIONAL SEARCH) ── -->
-<section class="bg-white py-16 sm:py-20 lg:py-24">
+<!-- ── SECTION 7: FOR RENTERS SHOWCASE (CLEAN VISUAL WITHOUT DUPLICATE SEARCH) ── -->
+<section class="bg-white py-12 sm:py-16">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
 
             <!-- Left Column: Copy & Actions -->
             <div class="lg:col-span-6">
@@ -690,11 +766,11 @@
                 </h2>
 
                 <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                    {{ $settings['tenant_desc'] ?? 'Explore verified rental apartments, condos, and homes across Canada and the United States. Zero fake listings, fast digital applications, and clear communication.' }}
+                    Explore verified rental apartments, condos, and homes with clear pricing, instant online tour booking, and a streamlined digital lease application experience.
                 </p>
 
                 <!-- Action Buttons -->
-                <div class="mt-8 flex flex-wrap items-center gap-4">
+                <div class="mt-7 flex flex-wrap items-center gap-3.5">
                     <a href="{{ route('properties.index') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-cyan/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-cyan-hover">
                         <span>Browse Rentals</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -711,14 +787,14 @@
                 </div>
 
                 <!-- 3 Pillars -->
-                <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div class="flex items-start gap-3">
                         <div class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-brand-cyan ring-1 ring-brand-cyan/20">
                             <i class="fa-solid fa-shield-halved text-base"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-brand-navy">Verified Listings</p>
-                            <p class="text-[11px] text-slate-500">100% genuine properties</p>
+                            <p class="text-xs font-bold text-brand-navy">Verified Suites</p>
+                            <p class="text-[11px] text-slate-500">Directly managed &amp; vetted</p>
                         </div>
                     </div>
 
@@ -727,8 +803,8 @@
                             <i class="fa-solid fa-file-circle-check text-base"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-brand-navy">Easy Applications</p>
-                            <p class="text-[11px] text-slate-500">Decisions within 24–48 hrs</p>
+                            <p class="text-xs font-bold text-brand-navy">Online Apply</p>
+                            <p class="text-[11px] text-slate-500">Fast digital lease workflow</p>
                         </div>
                     </div>
 
@@ -737,16 +813,16 @@
                             <i class="fa-solid fa-headset text-base"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-bold text-brand-navy">Responsive Support</p>
-                            <p class="text-[11px] text-slate-500">Tour to move-in care</p>
+                            <p class="text-xs font-bold text-brand-navy">Portal Support</p>
+                            <p class="text-[11px] text-slate-500">Rent, docs &amp; tickets online</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Photo with Functional Rental Search Card Overlay -->
+            <!-- Right Column: Crisp Lifestyle Card with Portal Highlight (No Duplicate Search) -->
             <div class="relative lg:col-span-6">
-                <div class="relative aspect-[16/11] w-full overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10 sm:aspect-[16/10]">
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10">
                     <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&auto=format&fit=crop&q=80"
                          alt="Bright modern rental residence interior offered by Housing365"
                          loading="lazy"
@@ -754,36 +830,15 @@
                          width="600"
                          height="400"
                          class="w-full h-full object-cover object-center">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-
-                    <!-- Floating Property Search Box -->
-                    <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/40 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md sm:inset-x-6 sm:bottom-6 sm:p-4">
-                        <!-- Interactive Property Type Quick-Filter Tabs -->
-                        <div class="flex flex-wrap items-center gap-1.5 pb-2.5" role="group" aria-label="Filter by property type">
-                            <button type="button" onclick="setHomeSearchType('', this)" class="home-type-btn rounded-lg px-3 py-1 text-xs font-bold bg-brand-cyan text-white shadow-xs transition">
-                                All Rentals
-                            </button>
-                            <button type="button" onclick="setHomeSearchType('Condo', this)" class="home-type-btn rounded-lg px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-                                Condos
-                            </button>
-                            <button type="button" onclick="setHomeSearchType('Apartment', this)" class="home-type-btn rounded-lg px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-                                Apartments
-                            </button>
-                            <button type="button" onclick="setHomeSearchType('House', this)" class="home-type-btn rounded-lg px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
-                                Houses
-                            </button>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+                    <div class="absolute inset-x-5 bottom-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/25 bg-slate-950/70 p-4 text-white backdrop-blur-md">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">Resident Self-Service</p>
+                            <p class="text-sm font-extrabold">Tour, Apply, Sign OSL &amp; Manage Your Lease Online</p>
                         </div>
-
-                        <!-- Search Bar Form -->
-                        <form action="{{ route('properties.index') }}" method="GET" class="flex items-center gap-2">
-                            <input type="hidden" name="property_type" id="home-search-type" value="">
-                            <div class="relative flex-1">
-                                <input type="text" name="city" aria-label="Search by city, neighbourhood or postal code" placeholder="Search city (e.g. Toronto, Vancouver, Miami)..." class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-brand-navy placeholder-slate-400 outline-none ring-brand-cyan transition focus:border-brand-cyan focus:ring-2 sm:text-sm">
-                            </div>
-                            <button type="submit" aria-label="Search properties" class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-cyan text-white shadow-md shadow-brand-cyan/25 transition hover:bg-brand-cyan-hover sm:size-11">
-                                <i class="fa-solid fa-magnifying-glass text-sm"></i>
-                            </button>
-                        </form>
+                        <a href="{{ route('properties.index') }}" class="rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover px-4 py-2 text-xs font-bold text-white transition shrink-0">
+                            Find a Suite &rarr;
+                        </a>
                     </div>
                 </div>
             </div>
@@ -792,8 +847,8 @@
     </div>
 </section>
 
-<!-- ── SECTION 8: EXPLORE RENTAL PROPERTIES ACROSS CANADA & THE US (4 FEATURED CARDS) ── -->
-<section class="bg-[#F8FAFD] py-16 sm:py-20 lg:py-24 border-t border-slate-100">
+<!-- ── SECTION 8: EXPLORE FEATURED RENTAL PROPERTIES ── -->
+<section class="bg-[#F8FAFD] py-12 sm:py-16 border-t border-slate-100">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
 
         <!-- Section Header -->
@@ -852,7 +907,7 @@
 
                         <!-- Working Save / Heart Button -->
                         <button type="button"
-                                onclick="window.Housing365Favorites && window.Housing365Favorites.toggle({{ $p->id }})"
+                                onclick="window.Housing365Favorites && window.Housing365Favorites.toggle({{ $p->id }}, { title: @js($p->title), location: @js($p->city . ', ' . $p->state), price: {{ (float) $p->price }}, url: @js(route('properties.show', $p->slug)) })"
                                 data-favorite-id="{{ $p->id }}"
                                 aria-label="Save {{ $p->title }}"
                                 aria-pressed="false"
@@ -910,11 +965,13 @@
                                 </span>
                             </div>
 
-                            <!-- Link -->
-                            <div class="mt-4">
-                                <a href="{{ route('properties.show', $p->slug) }}" class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-50 py-2.5 text-xs font-bold text-brand-navy transition group-hover:bg-brand-cyan group-hover:text-white">
-                                    <span>View Suite Details</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            <!-- Dual Tour/Apply Actions -->
+                            <div class="mt-4 grid grid-cols-2 gap-2">
+                                <a href="{{ route('properties.show', $p->slug) }}" class="inline-flex items-center justify-center rounded-xl bg-slate-100 py-2.5 text-xs font-bold text-brand-navy transition hover:bg-brand-navy hover:text-white">
+                                    Book Tour
+                                </a>
+                                <a href="{{ route('properties.apply', $p->slug) }}" class="inline-flex items-center justify-center rounded-xl bg-brand-cyan py-2.5 text-xs font-bold text-white transition hover:bg-brand-cyan-hover">
+                                    Apply Online
                                 </a>
                             </div>
                         </div>
@@ -927,7 +984,7 @@
 </section>
 
 <!-- ── SECTION 9: RENTAL PROPERTIES IN MAJOR CITIES (6 CITY CARDS) ── -->
-<section class="bg-white py-16 sm:py-20 lg:py-24">
+<section class="bg-white py-12 sm:py-16">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
 
         <!-- Section Header -->
@@ -980,93 +1037,100 @@
     </div>
 </section>
 
-<!-- ── SECTION 10: VERIFIED LANDLORD & RESIDENT REVIEWS ── -->
-@php
-    $displayReviews = isset($testimonials) && $testimonials->isNotEmpty()
-        ? $testimonials->map(fn ($t) => [
-            'name' => $t->name,
-            'role' => trim(($t->role ?? 'Property Owner') . (!empty($t->location) ? ' • ' . $t->location : '')),
-            'content' => $t->content,
-            'rating' => $t->rating ?? 5,
-            'metric' => 'Verified Client',
-        ])
-        : collect([
-            [
-                'name' => 'David K.',
-                'role' => 'Landlord of 3 Units • Downtown Toronto',
-                'content' => 'My previous broker had my 2-bedroom King West condo listed for 45 days with zero signed offers. Housing365 reshot the unit with HDR media and placed a vetted tenant with a 790 Equifax score in 9 days at $3,100/mo.',
-                'rating' => 5,
-                'metric' => 'Leased in 9 Days',
-            ],
-            [
-                'name' => 'Elena R.',
-                'role' => 'Multi-Unit Owner • Oakville, ON',
-                'content' => 'As a busy physician, I do not have time to vet dozens of random classified messages. Housing365 handles showings, payroll checks, and compliant OSL leases smoothly with zero monthly retainers.',
-                'rating' => 5,
-                'metric' => '100% On-Time Rent',
-            ],
-            [
-                'name' => 'Marcus T.',
-                'role' => 'Portfolio Investor • Mississauga & Calgary',
-                'content' => 'Switching from a 10% monthly property manager to Housing365 saved over $4,800 across my portfolio in the first year while actually speeding up lease-up velocity.',
-                'rating' => 5,
-                'metric' => '$4,800+ Saved/Yr',
-            ],
-        ]);
-@endphp
-<section class="bg-[#F8FAFD] py-16 sm:py-20 lg:py-24 border-t border-slate-100">
+<!-- ── SECTION 10: CLIENT TESTIMONIALS (DB-BACKED) OR OPERATIONAL SERVICE COMMITMENTS ── -->
+<section class="bg-[#F8FAFD] py-12 sm:py-16 border-t border-slate-100">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-12">
-            <div class="max-w-2xl">
-                <div class="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
-                    CLIENT TESTIMONIALS
+        @if(isset($testimonials) && $testimonials->isNotEmpty())
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-12">
+                <div class="max-w-2xl">
+                    <div class="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
+                        CLIENT FEEDBACK
+                    </div>
+                    <h2 class="font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+                        What Owners &amp; Residents Share About Working With Us
+                    </h2>
                 </div>
-                <h2 class="font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-                    Trusted by Landlords &amp; Investors Across North America
-                </h2>
-            </div>
 
-            <div class="flex flex-wrap items-center gap-3">
-                <div class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-navy shadow-xs">
-                    <span class="flex text-amber-400" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
-                    <span>4.9 / 5 Google &amp; Trustpilot</span>
-                </div>
-                <a href="{{ route('reviews') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-cyan hover:border-brand-cyan/40 transition">
-                    <span>All Reviews</span>
+                <a href="{{ route('reviews') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-cyan hover:border-brand-cyan/40 transition shrink-0">
+                    <span>View Client Stories</span>
                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
             </div>
-        </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-            @foreach($displayReviews as $rev)
-                <div class="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex text-amber-400 text-xs space-x-1" aria-label="{{ $rev['rating'] }} out of 5 stars">
-                                @for($i = 0; $i < $rev['rating']; $i++)
-                                    <i class="fa-solid fa-star"></i>
-                                @endfor
-                            </div>
-                            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700">
-                                {{ $rev['metric'] }}
-                            </span>
-                        </div>
-                        <p class="text-sm leading-relaxed text-slate-700 italic">"{{ $rev['content'] }}"</p>
-                    </div>
-                    <div class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
-                        <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-sm font-bold text-white">
-                            {{ strtoupper(substr($rev['name'], 0, 1)) }}
-                        </div>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                @foreach($testimonials as $t)
+                    <div class="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                         <div>
-                            <p class="text-sm font-extrabold text-brand-navy">{{ $rev['name'] }}</p>
-                            <p class="text-xs text-slate-500">{{ $rev['role'] }}</p>
+                            @if(!empty($t->rating))
+                                <div class="flex text-amber-400 text-xs space-x-1 mb-4" aria-label="{{ $t->rating }} out of 5 stars">
+                                    @for($i = 0; $i < (int) $t->rating; $i++)
+                                        <i class="fa-solid fa-star"></i>
+                                    @endfor
+                                </div>
+                            @endif
+                            <p class="text-sm leading-relaxed text-slate-700 italic">"{{ $t->content }}"</p>
+                        </div>
+                        <div class="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
+                            <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-navy text-sm font-bold text-white">
+                                {{ strtoupper(substr($t->name, 0, 1)) }}
+                            </div>
+                            <div>
+                                <p class="text-sm font-extrabold text-brand-navy">{{ $t->name }}</p>
+                                <p class="text-xs text-slate-500">{{ trim(($t->role ?? 'Client') . (!empty($t->location) ? ' • ' . $t->location : '')) }}</p>
+                            </div>
                         </div>
                     </div>
+                @endforeach
+            </div>
+        @else
+            <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-12">
+                <div class="max-w-2xl">
+                    <div class="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
+                        <span class="h-1.5 w-1.5 rounded-full bg-brand-cyan"></span>
+                        TWO-SIDED SERVICE STANDARDS
+                    </div>
+                    <h2 class="font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+                        Clear Commitments for Both Owners &amp; Renters
+                    </h2>
                 </div>
-            @endforeach
-        </div>
+
+                <a href="{{ route('portal-and-technology') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-cyan hover:border-brand-cyan/40 transition shrink-0">
+                    <span>Explore Portal &amp; Technology</span>
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm">
+                    <div class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan mb-4">
+                        <i class="fa-solid fa-file-signature text-lg"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-extrabold text-brand-navy">Transparent Fee Alignment</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                        Owners pay zero upfront marketing fees and zero recurring monthly management percentages on placement engagements.
+                    </p>
+                </div>
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm">
+                    <div class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan mb-4">
+                        <i class="fa-solid fa-user-shield text-lg"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-extrabold text-brand-navy">Verified Applicant Packages</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                        Every rental package includes Equifax credit verification, income/employment review, prior landlord checks, and OSL compliance.
+                    </p>
+                </div>
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm">
+                    <div class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-brand-cyan mb-4">
+                        <i class="fa-solid fa-laptop-house text-lg"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-extrabold text-brand-navy">Self-Service Portal &amp; E-Sign</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                        Tenants and owners get direct access to digital applications, native e-signatures, statements, and maintenance tracking inside <code class="text-xs font-bold text-brand-cyan">/portal</code>.
+                    </p>
+                </div>
+            </div>
+        @endif
     </div>
 </section>
 
@@ -1076,12 +1140,12 @@
         ? $faqs
         : collect([
             (object)['question' => 'Do you charge a monthly management percentage?', 'answer' => 'No. Housing365 is a full-service leasing platform with zero recurring monthly retainers. You pay our one-time leasing success fee only after a qualified tenant signs the lease.'],
-            (object)['question' => 'How quickly can Housing365 lease my property?', 'answer' => 'Our average time-to-lease across Toronto, the GTA, and major North American hubs is 12–14 days, driven by accurate market pricing, 4K HDR media, and syndication across 40+ rental channels.'],
+            (object)['question' => 'How quickly can Housing365 lease my property?', 'answer' => 'Time-to-lease varies by unit, price point, and season; our Ontario & GTA Market Trends tool tracks live Average Days on Market across your municipality.'],
             (object)['question' => 'What is included in your 75-point tenant screening?', 'answer' => 'Every applicant undergoes Equifax credit verification, bank-verified payroll and employment checks, prior landlord audits, identity fraud validation, and Landlord & Tenant Board / public court registry searches.'],
             (object)['question' => 'When do I pay the leasing success fee?', 'answer' => 'The fee is only invoiced once the lease is signed and the tenant submits first month’s rent and deposit, so you never pay out of pocket for an unleased unit.'],
         ]);
 @endphp
-<section class="bg-white py-16 sm:py-20 lg:py-24 border-t border-slate-100">
+<section class="bg-white py-12 sm:py-16 border-t border-slate-100">
     <div class="mx-auto w-full max-w-5xl px-4 sm:px-8">
         <div class="text-center mb-12">
             <div class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan">
@@ -1153,8 +1217,170 @@
     </div>
 </section>
 
+<!-- Interactive Yield, Cap-Rate & Instant Rent Estimate Modal -->
+<div id="h365-yield-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="yield-modal-title">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] overflow-y-auto">
+        <div class="bg-[#03234B] px-6 py-5 text-white flex items-center justify-between">
+            <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-cyan block">Housing365 Owner Calculator</span>
+                <h3 id="yield-modal-title" class="font-display text-xl font-extrabold">Rental Yield, Cap-Rate &amp; Rent Estimate</h3>
+            </div>
+            <button type="button" onclick="closeYieldModal()" class="size-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="ym-city" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Municipality</label>
+                    <select id="ym-city" onchange="recomputeYieldModal()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                        <option value="Toronto">Toronto</option>
+                        <option value="North York">North York</option>
+                        <option value="Mississauga">Mississauga</option>
+                        <option value="Markham">Markham</option>
+                        <option value="Vaughan">Vaughan</option>
+                        <option value="Oakville">Oakville</option>
+                        <option value="Ottawa">Ottawa</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ym-type" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Property Type</label>
+                    <select id="ym-type" onchange="recomputeYieldModal()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                        <option value="Condo">Condo Apartment</option>
+                        <option value="Townhouse">Townhouse</option>
+                        <option value="Detached">Detached Home</option>
+                        <option value="Multi-Unit">Multi-Unit</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ym-value" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Estimated Property Value ($)</label>
+                    <input id="ym-value" type="number" min="150000" step="10000" value="750000" oninput="recomputeYieldModal()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                </div>
+                <div>
+                    <label for="ym-rent" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Expected Monthly Rent ($)</label>
+                    <input id="ym-rent" type="number" min="800" step="50" value="2850" oninput="recomputeYieldModal()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label for="ym-expenses" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Annual Tax, Condo Fees &amp; Insurance ($)</label>
+                <input id="ym-expenses" type="number" min="0" step="500" value="9600" oninput="recomputeYieldModal()" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-sky-50 border border-brand-cyan/25 p-3.5 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Gross Yield</span>
+                    <span id="ym-gross-yield" class="font-display text-xl font-extrabold text-brand-navy">4.56%</span>
+                </div>
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Est. Net Cap Rate</span>
+                    <span id="ym-cap-rate" class="font-display text-xl font-extrabold text-emerald-700">3.28%</span>
+                </div>
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">1-Yr Savings vs 8% PM</span>
+                    <span id="ym-pm-savings" class="font-display text-xl font-extrabold text-brand-cyan">$2,736</span>
+                </div>
+            </div>
+
+            <!-- Save & Request Custom Comp -> CRM Inquiry -->
+            <form action="{{ route('inquiry.store') }}" method="POST" class="border-t border-slate-100 pt-4 space-y-3">
+                @csrf
+                <div class="hidden" style="display:none !important;" aria-hidden="true">
+                    <input type="text" name="website_url_hp" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="hidden" name="lead_type" value="owner">
+                <input type="hidden" name="source" value="Yield & Cap-Rate Estimator">
+                <input type="hidden" name="service_type" value="Owner Rent Appraisal">
+                <input type="hidden" name="city" id="ym-form-city" value="Toronto">
+                <input type="hidden" name="subject" id="ym-form-subject" value="Owner Yield & Rent Appraisal — Toronto">
+                <input type="hidden" name="message" id="ym-form-message" value="">
+
+                <p class="text-xs font-bold text-brand-navy">Want a unit-specific comparable lease packet sent to your inbox?</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" name="name" required placeholder="Your Full Name *" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                    <input type="email" name="email" required placeholder="Email Address *" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-brand-navy focus:border-brand-cyan focus:bg-white focus:outline-none">
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-brand-cyan hover:bg-brand-cyan-hover text-white font-bold py-3 px-6 text-xs uppercase tracking-wider shadow-md shadow-brand-cyan/25 transition">
+                    Email My Rent &amp; Yield Report
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
 @push('scripts')
 <script>
+// 0. Two-Sided Hero Tabs & Yield Estimator Modal
+function switchHeroMode(mode) {
+    const renterBtn = document.getElementById('hero-tab-renter');
+    const ownerBtn = document.getElementById('hero-tab-owner');
+    const renterPanel = document.getElementById('hero-panel-renter');
+    const ownerPanel = document.getElementById('hero-panel-owner');
+    if (!renterBtn || !ownerBtn || !renterPanel || !ownerPanel) return;
+
+    const isOwner = mode === 'owner';
+    renterPanel.classList.toggle('hidden', isOwner);
+    ownerPanel.classList.toggle('hidden', !isOwner);
+    renterBtn.setAttribute('aria-selected', isOwner ? 'false' : 'true');
+    ownerBtn.setAttribute('aria-selected', isOwner ? 'true' : 'false');
+
+    renterBtn.className = !isOwner
+        ? 'inline-flex items-center gap-1.5 rounded-xl bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-xs transition'
+        : 'inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-600 hover:text-brand-navy transition';
+    ownerBtn.className = isOwner
+        ? 'inline-flex items-center gap-1.5 rounded-xl bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-xs transition'
+        : 'inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-600 hover:text-brand-navy transition';
+}
+
+function launchHeroYieldEstimator() {
+    const citySel = document.getElementById('hero-owner-city');
+    const typeSel = document.getElementById('hero-owner-type');
+    const cityOpt = citySel?.options[citySel.selectedIndex];
+    const typeOpt = typeSel?.options[typeSel.selectedIndex];
+
+    const baseRent = parseFloat(cityOpt?.getAttribute('data-rent') || '2780');
+    const basePrice = parseFloat(cityOpt?.getAttribute('data-price') || '765000');
+    const mult = parseFloat(typeOpt?.getAttribute('data-mult') || '1.0');
+
+    document.getElementById('ym-city').value = citySel?.value || 'Toronto';
+    document.getElementById('ym-type').value = typeSel?.value || 'Condo';
+    document.getElementById('ym-rent').value = Math.round((baseRent * mult) / 10) * 10;
+    document.getElementById('ym-value').value = Math.round((basePrice * mult) / 5000) * 5000;
+    openYieldModal();
+}
+
+function openYieldModal() {
+    recomputeYieldModal();
+    document.getElementById('h365-yield-modal')?.classList.remove('hidden');
+}
+
+function closeYieldModal() {
+    document.getElementById('h365-yield-modal')?.classList.add('hidden');
+}
+
+function recomputeYieldModal() {
+    const city = document.getElementById('ym-city')?.value || 'Toronto';
+    const type = document.getElementById('ym-type')?.value || 'Condo';
+    const val = Math.max(1, parseFloat(document.getElementById('ym-value')?.value || '750000'));
+    const rent = Math.max(0, parseFloat(document.getElementById('ym-rent')?.value || '2850'));
+    const exp = Math.max(0, parseFloat(document.getElementById('ym-expenses')?.value || '9600'));
+
+    const annualGross = rent * 12;
+    const annualNoi = Math.max(0, annualGross - exp);
+    const grossYield = (annualGross / val) * 100;
+    const capRate = (annualNoi / val) * 100;
+    const pmSavings = annualGross * 0.08;
+
+    document.getElementById('ym-gross-yield').textContent = grossYield.toFixed(2) + '%';
+    document.getElementById('ym-cap-rate').textContent = capRate.toFixed(2) + '%';
+    document.getElementById('ym-pm-savings').textContent = '$' + Math.round(pmSavings).toLocaleString('en-US');
+
+    document.getElementById('ym-form-city').value = city;
+    document.getElementById('ym-form-subject').value = `Owner Yield & Rent Appraisal — ${city} (${type})`;
+    document.getElementById('ym-form-message').value = `Requested appraisal for ${type} in ${city}: Est. Value $${Math.round(val).toLocaleString()}, Expected Rent $${Math.round(rent).toLocaleString()}/mo, Gross Yield ${grossYield.toFixed(2)}%, Est. Net Cap Rate ${capRate.toFixed(2)}%.`;
+}
+
 // 1. Hero Portfolio Benchmark Switcher
 const HERO_BENCHMARKS = {
     condo: {

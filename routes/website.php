@@ -5,6 +5,7 @@ use App\Website\Http\Controllers\BlogController;
 use App\Website\Http\Controllers\CareersController;
 use App\Website\Http\Controllers\DdfDiscoveryController;
 use App\Website\Http\Controllers\FrontendController;
+use App\Website\Http\Controllers\MarketTrendsController;
 use App\Website\Http\Controllers\PropertyListingController;
 use App\Website\Http\Controllers\PublicRentalApplicationController;
 use App\Website\Http\Controllers\SitemapController;
@@ -36,6 +37,10 @@ Route::group(filled($websiteDomain) ? ['domain' => $websiteDomain] : [], functio
     Route::get('/us', [FrontendController::class, 'usIndex'])->name('us.index');
     Route::get('/us/{state}', [FrontendController::class, 'usState'])->name('us.state');
     Route::get('/us/{state}/{city}', [FrontendController::class, 'usCity'])->name('us.city');
+
+    // Ontario & GTA Market Trends & Rental Intelligence
+    Route::get('/market-trends', [MarketTrendsController::class, 'index'])->name('market-trends.index');
+    Route::get('/market-trends/data', [MarketTrendsController::class, 'data'])->name('market-trends.data');
 
     // Properties & Rental Map Explorer
     Route::get('/properties', [PropertyListingController::class, 'index'])->name('properties.index');

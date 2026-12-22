@@ -162,7 +162,7 @@
                     <div>
                         <span class="text-xs text-slate-400 font-medium block">Direct Inquiries</span>
                         <a href="tel:{{ \App\Core\Models\Setting::telHref($settings['contact_phone'] ?? null) }}" class="font-heading font-bold text-brand-navy hover:text-brand-cyan text-sm transition">
-                            {{ filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904' }}
+                            {{ \App\Core\Models\Setting::formatPhoneDisplay($settings['contact_phone'] ?? null) }}
                         </a>
                     </div>
                 </div>

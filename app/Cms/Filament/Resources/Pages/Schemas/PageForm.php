@@ -6,6 +6,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class PageForm
 {
@@ -13,10 +14,18 @@ class PageForm
     {
         return $schema
             ->components([
-                TextInput::make('slug')
-                    ->required(),
                 TextInput::make('title')
-                    ->required(),
+                    ->required()
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(function ($state, callable $set, $record): void {
+                        if (! $record && filled($state)) {
+                            $set('slug', Str::slug($state));
+                        }
+                    }),
+                TextInput::make('slug')
+                    ->unique(ignoreRecord: true)
+                    ->maxLength(255)
+                    ->helperText('Auto-generated from title if left blank.'),
                 TextInput::make('hero_badge')
                     ->default(null),
                 TextInput::make('hero_title')

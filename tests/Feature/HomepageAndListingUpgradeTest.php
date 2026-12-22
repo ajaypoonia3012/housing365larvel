@@ -24,14 +24,21 @@ class HomepageAndListingUpgradeTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('RECO Compliant');
+        $response->assertSee('Ontario Standard Lease (OSL)');
         $response->assertSee('From Vacant Unit to Qualified Tenant in 4 Clear Steps');
         $response->assertSee('Leasing Fee &amp; Annual Savings Estimator', false);
         $response->assertSee('calc-rent-slider', false);
-        $response->assertSee('CLIENT TESTIMONIALS');
+        $response->assertSee('TWO-SIDED SERVICE STANDARDS');
+        $response->assertDontSee('David K.');
+        $response->assertDontSee('BBB Accredited');
+        $response->assertSee('Portal Login');
+        $response->assertSee('Find a Rental');
+        $response->assertSee('Owner Rent &amp; Yield Appraisal', false);
+        $response->assertSee('h365-yield-modal', false);
         $response->assertSee('Frequently Asked Questions');
         $response->assertSee('/services/tenant-placement', false);
         $response->assertSee('List a Property');
+        $response->assertDontSee('chart.umd.min.js', false);
     }
 
     public function test_properties_index_renders_saved_filter_and_active_filter_chips(): void

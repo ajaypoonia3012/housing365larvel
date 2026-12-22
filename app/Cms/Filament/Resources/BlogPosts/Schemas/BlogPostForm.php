@@ -9,6 +9,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class BlogPostForm
 {
@@ -17,9 +18,17 @@ class BlogPostForm
         return $schema
             ->components([
                 TextInput::make('title')
-                    ->required(),
+                    ->required()
+                    ->live(onBlur: true)
+                    ->afterStateUpdated(function ($state, callable $set, $record): void {
+                        if (! $record && filled($state)) {
+                            $set('slug', Str::slug($state));
+                        }
+                    }),
                 TextInput::make('slug')
-                    ->required(),
+                    ->unique(ignoreRecord: true)
+                    ->maxLength(255)
+                    ->helperText('Auto-generated from title if left blank.'),
                 TextInput::make('category')
                     ->required()
                     ->default('Rental Guide'),

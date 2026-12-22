@@ -192,6 +192,7 @@ class SitemapController extends Controller
             ['label' => 'Home', 'loc' => url('/'), 'priority' => '1.0', 'changefreq' => 'daily'],
             ['label' => 'Browse Properties', 'loc' => route('properties.index'), 'priority' => '0.9', 'changefreq' => 'daily'],
             ['label' => 'Interactive Rental Map', 'loc' => route('properties.map'), 'priority' => '0.9', 'changefreq' => 'daily'],
+            ['label' => 'Ontario & GTA Market Trends', 'loc' => route('market-trends.index'), 'priority' => '0.9', 'changefreq' => 'daily'],
             ['label' => 'Services', 'loc' => route('services'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['label' => 'Pricing Guide', 'loc' => route('pricing'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['label' => 'Locations', 'loc' => route('locations'), 'priority' => '0.8', 'changefreq' => 'weekly'],

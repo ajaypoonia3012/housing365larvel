@@ -4,12 +4,15 @@ namespace App\Cms\Models;
 
 use App\Cms\Jobs\PublishJobPostingToLinkedIn;
 use Illuminate\Database\Eloquent\Builder;
+use App\Core\Concerns\HasAutoSlug;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class JobPosting extends Model
 {
+    use HasAutoSlug;
+
     protected $guarded = [];
 
     protected $casts = [
@@ -25,16 +28,6 @@ class JobPosting extends Model
     protected static function booted(): void
     {
         static::creating(function (JobPosting $job) {
-            if (empty($job->slug)) {
-                $base = Str::slug($job->title);
-                $slug = $base;
-                $counter = 1;
-                while (static::where('slug', $slug)->exists()) {
-                    $slug = $base . '-' . $counter++;
-                }
-                $job->slug = $slug;
-            }
-
             if ($job->is_published && empty($job->published_at)) {
                 $job->published_at = now();
             }

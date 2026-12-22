@@ -104,7 +104,7 @@
                     </a>
                     <a href="tel:{{ \App\Core\Models\Setting::telHref($settings['contact_phone'] ?? null) }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white shadow-sm px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-brand-navy hover:bg-slate-50 transition">
                         <i class="fa-solid fa-phone text-brand-cyan"></i>
-                        <span>{{ filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904' }}</span>
+                        <span>{{ \App\Core\Models\Setting::formatPhoneDisplay($settings['contact_phone'] ?? null) }}</span>
                     </a>
                 </div>
             </div>

@@ -6,6 +6,7 @@ use App\Cms\Models\BlogPost;
 use App\Cms\Models\Faq;
 use App\Cms\Models\JobApplication;
 use App\Cms\Models\JobPosting;
+use App\Cms\Models\MarketTrendSnapshot;
 use App\Cms\Models\Page;
 use App\Cms\Models\Service;
 use App\Core\Models\Inquiry;
@@ -127,6 +128,7 @@ class AppServiceProvider extends ServiceProvider
             'App\\Models\\InquiryNote' => InquiryNote::class,
             JobPosting::class => JobPosting::class,
             'App\\Models\\JobPosting' => JobPosting::class,
+            MarketTrendSnapshot::class => MarketTrendSnapshot::class,
             JobApplication::class => JobApplication::class,
             'App\\Models\\JobApplication' => JobApplication::class,
             BlogPost::class => BlogPost::class,

@@ -1,5 +1,5 @@
 @php
-    $waFallback = \App\Core\Models\Setting::get('contact_phone', '+14178043904') ?: '+14178043904';
+    $waFallback = \App\Core\Models\Setting::get('contact_phone', '+1 (417) 804-3904') ?: '+1 (417) 804-3904';
     $waRaw = \App\Core\Models\Setting::get('whatsapp_number', $waFallback) ?: $waFallback;
     $waClean = \App\Core\Models\Setting::whatsappDigits($waRaw, $waFallback);
     $agentName = \App\Core\Models\Setting::get('whatsapp_agent_name', 'Housing365 Concierge');
@@ -7,7 +7,7 @@
 @endphp
 
 @if($enabled)
-<div id="housing365-whatsapp-container" class="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 font-sans text-slate-800">
+<div id="housing365-whatsapp-container" class="fixed bottom-20 right-4 sm:bottom-5 sm:right-5 z-40 font-sans text-slate-800">
 
     <!-- Floating Chat Window (Initially Hidden) -->
     <div id="housing365-wa-drawer" class="hidden mb-4 w-[92vw] sm:w-[380px] max-w-[420px] rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden transform transition-all duration-300 origin-bottom-right">
@@ -140,24 +140,11 @@
 
     </div>
 
-    <!-- Floating WhatsApp Trigger Button & Teaser -->
-    <div class="flex items-center gap-3">
-        
-        <!-- Teaser Popup Badge -->
-        <div id="housing365-wa-teaser" class="hidden sm:flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl shadow-xl border border-slate-100 text-xs text-brand-navy font-semibold animate-bounce cursor-pointer" onclick="toggleWaDrawer()">
-            <span class="size-2 rounded-full bg-[#25D366] animate-pulse"></span>
-            <span>Questions? Chat on WhatsApp</span>
-            <button type="button" onclick="event.stopPropagation(); document.getElementById('housing365-wa-teaser').remove();" class="text-slate-300 hover:text-slate-500 ml-1">
-                &times;
-            </button>
-        </div>
-
-        <!-- Main Button -->
-        <button id="housing365-wa-btn" type="button" onclick="toggleWaDrawer()" class="relative size-14 sm:size-16 rounded-full bg-gradient-to-tr from-[#25D366] to-[#128C7E] text-white flex items-center justify-center shadow-xl shadow-[#25D366]/40 hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none group ring-4 ring-white" aria-label="Open WhatsApp Chat">
-            <i class="fa-brands fa-whatsapp text-3xl"></i>
-            <span class="absolute top-0 right-0 size-4 rounded-full bg-red-500 border-2 border-white flex items-center justify-center text-[9px] font-extrabold text-white">1</span>
+    <!-- Floating WhatsApp Trigger Button (Clean, Zero Content Overlap) -->
+    <div class="flex items-center justify-end">
+        <button id="housing365-wa-btn" type="button" onclick="toggleWaDrawer()" title="Chat with Housing365 on WhatsApp" class="relative size-12 sm:size-14 rounded-full bg-gradient-to-tr from-[#25D366] to-[#128C7E] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/35 hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none ring-2 ring-white" aria-label="Open WhatsApp Chat">
+            <i class="fa-brands fa-whatsapp text-2xl sm:text-[26px]"></i>
         </button>
-
     </div>
 
 </div>

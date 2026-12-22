@@ -28,7 +28,7 @@ class ContactSettingsTest extends TestCase
         foreach (['/', '/contact', '/blog', '/blog/ontario-leasing-market-update'] as $path) {
             $response = $this->get($path);
             $response->assertStatus(200);
-            $response->assertSee('+14178043904', false);
+            $response->assertSee('+1 (417) 804-3904', false);
             $response->assertSee('tel:+14178043904', false);
             $response->assertSee('https://wa.me/14178043904', false);
             $response->assertDontSee('335-6449', false);

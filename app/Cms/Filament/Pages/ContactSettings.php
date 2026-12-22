@@ -34,9 +34,9 @@ class ContactSettings extends Page
 
     protected static ?int $navigationSort = 97;
 
-    public string $contact_phone = '+14178043904';
+    public string $contact_phone = '+1 (417) 804-3904';
     public string $contact_phone_alt = '';
-    public string $whatsapp_number = '+14178043904';
+    public string $whatsapp_number = '+1 (417) 804-3904';
     public bool $whatsapp_enabled = true;
     public string $whatsapp_agent_name = 'Housing365 Concierge';
     public string $contact_email = 'contact@housing365.ca';
@@ -45,9 +45,9 @@ class ContactSettings extends Page
 
     public function mount(): void
     {
-        $this->contact_phone = (string) (Setting::get('contact_phone', '+14178043904') ?: '+14178043904');
+        $this->contact_phone = Setting::formatPhoneDisplay(Setting::get('contact_phone', '+1 (417) 804-3904'));
         $this->contact_phone_alt = (string) Setting::get('contact_phone_alt', '');
-        $this->whatsapp_number = (string) (Setting::get('whatsapp_number', $this->contact_phone) ?: $this->contact_phone);
+        $this->whatsapp_number = Setting::formatPhoneDisplay(Setting::get('whatsapp_number', $this->contact_phone), $this->contact_phone);
         $this->whatsapp_enabled = filter_var(Setting::get('whatsapp_enabled', '1'), FILTER_VALIDATE_BOOLEAN);
         $this->whatsapp_agent_name = (string) (Setting::get('whatsapp_agent_name', 'Housing365 Concierge') ?: 'Housing365 Concierge');
         $this->contact_email = (string) (Setting::get('contact_email', 'contact@housing365.ca') ?: 'contact@housing365.ca');

@@ -16,6 +16,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
+use Illuminate\Support\Str;
 
 class PropertyForm
 {
@@ -38,12 +39,19 @@ class PropertyForm
                                             TextInput::make('title')
                                                 ->label('Units Name / Listing Title')
                                                 ->required()
+                                                ->live(onBlur: true)
+                                                ->afterStateUpdated(function ($state, callable $set, $record): void {
+                                                    if (! $record && filled($state)) {
+                                                        $set('slug', Str::slug($state));
+                                                    }
+                                                })
                                                 ->placeholder('e.g. 2 Bedroom Luxury Waterfront Condo')
                                                 ->columnSpan(2),
                                             TextInput::make('slug')
                                                 ->label('URL Slug')
-                                                ->required()
                                                 ->unique(ignoreRecord: true)
+                                                ->maxLength(255)
+                                                ->helperText('Auto-generated from title if left blank.')
                                                 ->placeholder('e.g. 2-bedroom-luxury-waterfront-condo'),
                                             Select::make('property_type')
                                                 ->label('Unit Type')

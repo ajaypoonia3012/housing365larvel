@@ -32,7 +32,7 @@
                 <label for="contact_phone" style="display: block; font-size: 0.8rem; font-weight: 700; color: #03234B; margin-bottom: 0.4rem;">
                     Primary Contact Phone *
                 </label>
-                <input id="contact_phone" type="text" wire:model="contact_phone" placeholder="+14178043904"
+                <input id="contact_phone" type="text" wire:model="contact_phone" placeholder="+1 (417) 804-3904"
                        style="width: 100%; border: 1px solid #CBD5E1; border-radius: 0.625rem; padding: 0.65rem 0.85rem; font-size: 0.875rem; color: #0F172A;">
                 @error('contact_phone') <p style="color:#DC2626; font-size:0.75rem; margin-top:0.25rem;">{{ $message }}</p> @enderror
                 <p style="font-size: 0.72rem; color: #64748B; margin: 0.35rem 0 0 0;">Used in hero, footer, contact cards, emergency FAQ, mobile call bar, and blog CTAs.</p>
@@ -45,7 +45,7 @@
                         Copy from Primary Phone
                     </button>
                 </label>
-                <input id="whatsapp_number" type="text" wire:model="whatsapp_number" placeholder="+14178043904"
+                <input id="whatsapp_number" type="text" wire:model="whatsapp_number" placeholder="+1 (417) 804-3904"
                        style="width: 100%; border: 1px solid #CBD5E1; border-radius: 0.625rem; padding: 0.65rem 0.85rem; font-size: 0.875rem; color: #0F172A;">
                 @error('whatsapp_number') <p style="color:#DC2626; font-size:0.75rem; margin-top:0.25rem;">{{ $message }}</p> @enderror
                 <p style="font-size: 0.72rem; color: #64748B; margin: 0.35rem 0 0 0;">Normalized automatically to <code>wa.me/{{ \App\Core\Models\Setting::whatsappDigits($whatsapp_number) }}</code>.</p>

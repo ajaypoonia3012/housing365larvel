@@ -31,7 +31,8 @@ class JobPostingForm
                 TextInput::make('slug')
                     ->label('URL Slug')
                     ->placeholder('e.g., senior-property-manager')
-                    ->required()
+                    ->maxLength(255)
+                    ->helperText('Auto-generated from vacancy title if left blank.')
                     ->unique(JobPosting::class, 'slug', ignoreRecord: true),
 
                 Select::make('department')

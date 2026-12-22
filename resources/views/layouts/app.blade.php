@@ -94,11 +94,11 @@
                 </svg>
             </a>
 
-            <!-- Desktop Nav Groups (xl+ only) — Streamlined 6-item PropTech Nav -->
+            <!-- Desktop Nav Groups (xl+ only) — Clean 6-item Nav -->
             <nav class="hidden xl:flex items-center space-x-1 text-sm font-semibold" aria-label="Main navigation">
                 <!-- Owners Dropdown -->
                 <div class="relative group">
-                    <button type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg {{ request()->routeIs('owners','property-managers','portal-and-technology') ? 'text-brand-cyan bg-brand-cyan/5' : 'text-brand-navy/80 hover:text-brand-navy hover:bg-slate-100/80' }} transition">
+                    <button type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-lg {{ request()->routeIs('owners','property-managers','portal-and-technology','services*') ? 'text-brand-cyan bg-brand-cyan/5' : 'text-brand-navy/80 hover:text-brand-navy hover:bg-slate-100/80' }} transition">
                         <span>Owners</span>
                         <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
                     </button>
@@ -108,6 +108,10 @@
                                 <span class="font-bold text-sm text-brand-navy block">Landlord &amp; Owner Hub</span>
                                 <span class="text-xs text-slate-500 block font-normal">Command centre for property owners</span>
                             </a>
+                            <a href="{{ route('services') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
+                                <span class="font-bold text-sm text-brand-navy block">All 14 Leasing Services</span>
+                                <span class="text-xs text-slate-500 block font-normal">Placement, screening, leases &amp; protection</span>
+                            </a>
                             <a href="{{ route('property-managers') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Property Managers</span>
                                 <span class="text-xs text-slate-500 block font-normal">Dedicated partner leasing team</span>
@@ -116,13 +120,9 @@
                                 <span class="font-bold text-sm text-brand-navy block">Portal &amp; Technology</span>
                                 <span class="text-xs text-slate-500 block font-normal">Owner analytics and reporting dashboard</span>
                             </a>
-                            <a href="{{ route('pricing') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
-                                <span class="font-bold text-sm text-brand-navy block">Fee Schedule &amp; Pricing</span>
-                                <span class="text-xs text-slate-500 block font-normal">$0 upfront retainers, success-fee only</span>
-                            </a>
-                            <a href="{{ route('reviews') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
-                                <span class="font-bold text-sm text-brand-navy block">Client Reviews (4.9/5)</span>
-                                <span class="text-xs text-slate-500 block font-normal">See what landlords say about Housing365</span>
+                            <a href="{{ url('/contact?type=owner') }}" class="block px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-brand-cyan/15 transition">
+                                <span class="font-bold text-sm text-brand-cyan block">List a Property &rarr;</span>
+                                <span class="text-xs text-slate-500 block font-normal">Request a complimentary rental appraisal</span>
                             </a>
                         </div>
                     </div>
@@ -192,6 +192,7 @@
                 </div>
 
                 <a href="{{ route('properties.index') }}" class="px-3.5 py-2 rounded-lg {{ request()->routeIs('properties.*') ? 'text-brand-cyan bg-brand-cyan/5' : 'text-brand-navy/80 hover:text-brand-navy hover:bg-slate-100/80' }} transition">Properties</a>
+                <a href="{{ route('market-trends.index') }}" class="px-3.5 py-2 rounded-lg {{ request()->routeIs('market-trends.*') ? 'text-brand-cyan bg-brand-cyan/5' : 'text-brand-navy/80 hover:text-brand-navy hover:bg-slate-100/80' }} transition">Market Trends</a>
                 <a href="{{ route('pricing') }}" class="px-3.5 py-2 rounded-lg {{ request()->routeIs('pricing') ? 'text-brand-cyan bg-brand-cyan/5' : 'text-brand-navy/80 hover:text-brand-navy hover:bg-slate-100/80' }} transition">Pricing</a>
 
                 <!-- Markets & Company Dropdown -->
@@ -202,17 +203,21 @@
                     </button>
                     <div class="absolute right-0 top-full pt-2 hidden group-hover:block z-50">
                         <div class="min-w-[270px] bg-white rounded-2xl shadow-2xl shadow-slate-900/10 border border-slate-100 p-2 space-y-1">
+                            <a href="{{ route('market-trends.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
+                                <span class="font-bold text-sm text-brand-navy block">Ontario &amp; GTA Market Trends</span>
+                                <span class="text-xs text-slate-500 block font-normal">Median rent, DOM &amp; absorption analytics</span>
+                            </a>
                             <a href="{{ route('locations') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Canada &amp; U.S. Markets</span>
-                                <span class="text-xs text-slate-500 block font-normal">160+ cities covered across North America</span>
+                                <span class="text-xs text-slate-500 block font-normal">Regional coverage &amp; local hubs</span>
                             </a>
                             <a href="{{ route('about') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">About Housing365</span>
-                                <span class="text-xs text-slate-500 block font-normal">Leadership, mission, and RECO compliance</span>
+                                <span class="text-xs text-slate-500 block font-normal">Leadership, mission &amp; leasing standards</span>
                             </a>
                             <a href="{{ route('reviews') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Reviews &amp; Case Studies</span>
-                                <span class="text-xs text-slate-500 block font-normal">4.9/5 verified landlord &amp; resident stories</span>
+                                <span class="text-xs text-slate-500 block font-normal">Landlord &amp; resident client feedback</span>
                             </a>
                             <a href="{{ route('blog.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Market Insights &amp; Blog</span>
@@ -227,10 +232,11 @@
                 </div>
             </nav>
 
-            <!-- Right Dual CTAs -->
-            <div class="hidden xl:flex items-center space-x-2.5">
-                <a href="{{ url('/contact?type=owner') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-navy hover:border-brand-cyan hover:text-brand-cyan transition">
-                    List a Property
+            <!-- Right CTAs (Clean 2-button hierarchy) -->
+            <div class="hidden xl:flex items-center space-x-2.5 shrink-0">
+                <a href="{{ route('filament.portal.auth.login') }}" rel="nofollow" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-brand-navy hover:border-brand-cyan hover:text-brand-cyan transition">
+                    <i class="fa-regular fa-user text-[11px] text-brand-cyan"></i>
+                    <span>Portal Login</span>
                 </a>
                 <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-cyan px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-brand-cyan/20 hover:bg-brand-cyan-hover transition">
                     <span>Talk to an Expert</span>
@@ -256,12 +262,14 @@
             <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Services (14 Sub-Services)</a>
             <a href="{{ route('properties.index') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Properties &amp; Rentals</a>
             <a href="{{ route('properties.map') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Interactive Rental Map</a>
+            <a href="{{ route('market-trends.index') }}" class="block px-3 py-2 rounded-lg text-brand-cyan font-bold hover:bg-slate-50">Ontario &amp; GTA Market Trends</a>
             <a href="{{ route('locations') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Locations</a>
             <a href="{{ url('/us') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">U.S. Expansion Markets</a>
             <a href="{{ route('pricing') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Pricing</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">About</a>
             <a href="{{ route('reviews') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Reviews</a>
             <a href="{{ route('blog.index') }}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50">Blog</a>
+            <a href="{{ route('filament.portal.auth.login') }}" rel="nofollow" class="block px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-brand-navy text-center font-bold mt-2">Owner &amp; Tenant Portal Login</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2.5 rounded-xl bg-brand-cyan text-white text-center font-bold mt-2">Talk to an Expert</a>
         </div>
     </header>
@@ -318,9 +326,9 @@
 
                     <!-- Contact Info -->
                     @php
-                        $contactPhoneDisplay = filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904';
+                        $contactPhoneDisplay = \App\Core\Models\Setting::formatPhoneDisplay($settings['contact_phone'] ?? null);
                         $contactPhoneHref = \App\Core\Models\Setting::telHref($contactPhoneDisplay);
-                        $whatsappDisplay = filled($settings['whatsapp_number'] ?? null) ? $settings['whatsapp_number'] : $contactPhoneDisplay;
+                        $whatsappDisplay = \App\Core\Models\Setting::formatPhoneDisplay($settings['whatsapp_number'] ?? null, $contactPhoneDisplay);
                         $whatsappHrefDigits = \App\Core\Models\Setting::whatsappDigits($whatsappDisplay, $contactPhoneDisplay);
                         $whatsappActive = filter_var($settings['whatsapp_enabled'] ?? '1', FILTER_VALIDATE_BOOLEAN);
                         $officeAddressDisplay = filled($settings['office_address'] ?? null) ? $settings['office_address'] : '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada';
@@ -411,6 +419,7 @@
                         <h3 class="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-cyan">Owner Resources</h3>
                         <ul class="space-y-2.5 text-sm text-slate-400">
                             <li><a href="{{ route('owners') }}" class="hover:text-white transition">Owner Hub</a></li>
+                            <li><a href="{{ route('market-trends.index') }}" class="hover:text-white transition">Ontario Market Trends</a></li>
                             <li><a href="{{ route('property-managers') }}" class="hover:text-white transition">Property Managers</a></li>
                             <li><a href="{{ route('portal-and-technology') }}" class="hover:text-white transition">Portal &amp; Technology</a></li>
                             <li><a href="{{ route('pricing') }}" class="hover:text-white transition">Pricing Guide</a></li>
@@ -467,6 +476,28 @@
         </div>
     </div>
 
+    <!-- Slide-out Saved Favorites Drawer -->
+    <div id="h365-saved-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs" onclick="window.Housing365Favorites.closeDrawer()"></div>
+    <aside id="h365-saved-drawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col" aria-label="Saved Rental Properties">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100 bg-[#03234B] text-white">
+            <div>
+                <h3 class="font-display text-lg font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-rose-400"></i>
+                    <span>Saved Rentals (<span data-saved-count>0</span>)</span>
+                </h3>
+                <p class="text-xs text-slate-300 mt-0.5">Compare saved suites and apply directly online</p>
+            </div>
+            <button type="button" onclick="window.Housing365Favorites.closeDrawer()" class="size-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Close saved drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="h365-saved-drawer-body" class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#F8FAFD]"></div>
+        <div class="p-4 border-t border-slate-200 bg-white flex items-center justify-between gap-3">
+            <a href="{{ route('properties.index') }}" class="flex-1 text-center rounded-xl border border-slate-200 py-2.5 text-xs font-bold text-brand-navy hover:border-brand-cyan transition">Browse Rentals</a>
+            <a href="{{ route('properties.map') }}" class="flex-1 text-center rounded-xl bg-brand-cyan py-2.5 text-xs font-bold text-white hover:bg-brand-cyan-hover transition">Open Map</a>
+        </div>
+    </aside>
+
     <!-- Mobile Drawer & Global Saved Favorites JS -->
     <script>
         (function() {
@@ -482,6 +513,7 @@
 
         window.Housing365Favorites = (function() {
             var KEY = 'housing365_saved_properties';
+            var META_KEY = 'housing365_saved_property_meta';
 
             function getSaved() {
                 try {
@@ -496,6 +528,25 @@
             function setSaved(list) {
                 try {
                     localStorage.setItem(KEY, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            function getMeta() {
+                try {
+                    var raw = localStorage.getItem(META_KEY);
+                    var parsed = raw ? JSON.parse(raw) : {};
+                    return parsed && typeof parsed === 'object' ? parsed : {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function registerMeta(id, info) {
+                if (!id || !info) return;
+                try {
+                    var meta = getMeta();
+                    meta[String(id)] = info;
+                    localStorage.setItem(META_KEY, JSON.stringify(meta));
                 } catch (e) {}
             }
 
@@ -517,6 +568,54 @@
                 }
             }
 
+            function escapeH(s) {
+                return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+            }
+
+            function renderDrawer() {
+                var body = document.getElementById('h365-saved-drawer-body');
+                if (!body) return;
+                var saved = getSaved();
+                var meta = getMeta();
+                if (saved.length === 0) {
+                    body.innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center"><i class="fa-regular fa-heart text-2xl text-slate-300 mb-2"></i><p class="text-sm font-bold text-brand-navy">No saved rentals yet</p><p class="text-xs text-slate-500 mt-1">Click the heart icon on any listing to bookmark and compare suites here.</p></div>';
+                    return;
+                }
+                body.innerHTML = saved.map(function(id) {
+                    var item = meta[id] || {};
+                    var title = escapeH(item.title || ('Saved Suite #' + id));
+                    var city = escapeH(item.location || 'Ontario / GTA');
+                    var price = item.price ? ('$' + Number(item.price).toLocaleString() + '/mo') : '';
+                    var url = item.url ? escapeH(item.url) : ('/properties');
+                    return '<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs flex items-start justify-between gap-3">' +
+                        '<div class="min-w-0">' +
+                            (price ? '<p class="font-display text-sm font-extrabold text-brand-cyan">' + price + '</p>' : '') +
+                            '<a href="' + url + '" class="font-bold text-sm text-brand-navy hover:text-brand-cyan block truncate">' + title + '</a>' +
+                            '<p class="text-xs text-slate-500 mt-0.5">' + city + '</p>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-2 shrink-0">' +
+                            '<a href="' + url + '" class="rounded-lg bg-sky-50 px-2.5 py-1.5 text-[11px] font-bold text-brand-cyan hover:bg-brand-cyan hover:text-white transition">View</a>' +
+                            '<button type="button" onclick="window.Housing365Favorites.toggle(\'' + escapeH(id) + '\')" class="size-7 rounded-lg bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white flex items-center justify-center text-xs transition" aria-label="Remove saved listing"><i class="fa-solid fa-trash"></i></button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            function openDrawer() {
+                renderDrawer();
+                var b = document.getElementById('h365-saved-drawer-backdrop');
+                var d = document.getElementById('h365-saved-drawer');
+                if (b) b.classList.remove('hidden');
+                if (d) d.classList.remove('hidden');
+            }
+
+            function closeDrawer() {
+                var b = document.getElementById('h365-saved-drawer-backdrop');
+                var d = document.getElementById('h365-saved-drawer');
+                if (b) b.classList.add('hidden');
+                if (d) d.classList.add('hidden');
+            }
+
             function refreshAll() {
                 var saved = getSaved();
                 document.querySelectorAll('[data-favorite-id]').forEach(function(btn) {
@@ -526,10 +625,12 @@
                 document.querySelectorAll('[data-saved-count]').forEach(function(el) {
                     el.textContent = saved.length;
                 });
+                renderDrawer();
             }
 
-            function toggle(id) {
+            function toggle(id, info) {
                 var key = String(id);
+                if (info) registerMeta(key, info);
                 var saved = getSaved();
                 var idx = saved.indexOf(key);
                 if (idx === -1) {
@@ -546,8 +647,11 @@
 
             return {
                 getSaved: getSaved,
+                registerMeta: registerMeta,
                 toggle: toggle,
-                refreshAll: refreshAll
+                refreshAll: refreshAll,
+                openDrawer: openDrawer,
+                closeDrawer: closeDrawer
             };
         })();
     </script>

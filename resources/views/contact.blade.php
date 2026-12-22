@@ -63,9 +63,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             
             @php
-                $contactPhoneDisplay = filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904';
+                $contactPhoneDisplay = \App\Core\Models\Setting::formatPhoneDisplay($settings['contact_phone'] ?? null);
                 $contactPhoneHref = \App\Core\Models\Setting::telHref($contactPhoneDisplay);
-                $whatsappDisplay = filled($settings['whatsapp_number'] ?? null) ? $settings['whatsapp_number'] : $contactPhoneDisplay;
+                $whatsappDisplay = \App\Core\Models\Setting::formatPhoneDisplay($settings['whatsapp_number'] ?? null, $contactPhoneDisplay);
                 $whatsappDigits = \App\Core\Models\Setting::whatsappDigits($whatsappDisplay, $contactPhoneDisplay);
                 $whatsappActive = filter_var($settings['whatsapp_enabled'] ?? '1', FILTER_VALIDATE_BOOLEAN);
                 $officeAddressDisplay = filled($settings['office_address'] ?? null) ? $settings['office_address'] : '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada';
