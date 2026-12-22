@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\BlogTopic;
+use App\Cms\Models\BlogTopic;
 
 class BlogTopicsSeeder extends Seeder
 {

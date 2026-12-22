@@ -5,6 +5,71 @@
 
 @section('content')
 
+@php
+    $locationParts = array_map('trim', explode(',', (string) $job->location));
+    $employmentMap = [
+        'Full-time' => 'FULL_TIME',
+        'Part-time' => 'PART_TIME',
+        'Contract' => 'CONTRACTOR',
+        'Internship' => 'INTERN',
+    ];
+    $jobSchema = [
+        '@context' => 'https://schema.org/',
+        '@type' => 'JobPosting',
+        'title' => (string) $job->title,
+        'description' => trim(strip_tags((string) ($job->summary ? $job->summary . "\n\n" . $job->description : $job->description))),
+        'identifier' => [
+            '@type' => 'PropertyValue',
+            'name' => 'Housing365',
+            'value' => 'H365-JOB-' . $job->id,
+        ],
+        'datePosted' => ($job->published_at ?? $job->created_at)?->toDateString(),
+        'employmentType' => $employmentMap[$job->employment_type] ?? 'FULL_TIME',
+        'hiringOrganization' => [
+            '@type' => 'Organization',
+            'name' => 'Housing365',
+            'sameAs' => url('/'),
+            'logo' => asset('images/housing365-internal-logo.jpg'),
+        ],
+        'jobLocation' => [
+            '@type' => 'Place',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => $locationParts[0] ?? 'Toronto',
+                'addressRegion' => $locationParts[1] ?? 'ON',
+                'addressCountry' => str_contains(strtolower((string) $job->location), 'us') || $job->currency === 'USD' ? 'US' : 'CA',
+            ],
+        ],
+        'directApply' => true,
+        'url' => route('careers.show', $job->slug),
+    ];
+
+    if ($job->deadline_at) {
+        $jobSchema['validThrough'] = $job->deadline_at->toIso8601String();
+    }
+    if (strtolower((string) $job->workplace_arrangement) === 'remote') {
+        $jobSchema['jobLocationType'] = 'TELECOMMUTE';
+    }
+    if (filled($job->salary_range) && preg_match_all('/[\d,]+/', (string) $job->salary_range, $nums) && ! empty($nums[0])) {
+        $values = array_values(array_filter(array_map(fn ($v) => (float) str_replace(',', '', $v), $nums[0]), fn ($v) => $v > 0));
+        if (! empty($values)) {
+            $jobSchema['baseSalary'] = [
+                '@type' => 'MonetaryAmount',
+                'currency' => $job->currency ?: 'CAD',
+                'value' => [
+                    '@type' => 'QuantitativeValue',
+                    'minValue' => $values[0],
+                    'maxValue' => $values[1] ?? $values[0],
+                    'unitText' => str_contains(strtolower((string) $job->salary_range), 'hour') ? 'HOUR' : 'YEAR',
+                ],
+            ];
+        }
+    }
+@endphp
+<script type="application/ld+json">
+{!! json_encode($jobSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+</script>
+
 <!-- Breadcrumb -->
 <div class="bg-white border-b border-slate-100 py-3.5 text-sm text-slate-500">
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center space-x-2">

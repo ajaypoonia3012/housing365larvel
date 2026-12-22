@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Housing365 | Stress-Free Property Ownership, Higher Returns across Canada and the US')
-@section('meta_description', 'Full-service leasing and property management company delivering end-to-end leasing execution for landlords, property managers, and institutional rental operators across Canada and the United States.')
+@section('meta_description', 'Full-service leasing and property management company handling marketing, screening, leases, and ongoing operations for landlords and property managers across Canada and the United States.')
 
 @section('content')
 
@@ -38,7 +38,7 @@
 
                 <!-- Subheadline -->
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                    {{ $settings['hero_subtitle'] ?? 'Full-service leasing execution for landlords, property managers, and institutional rental operators — $0 monthly retainers, 75-point Equifax screening, and 12–14 day average placement.' }}
+                    {{ $settings['hero_subtitle'] ?? 'Full-service leasing for landlords, property managers, and rental portfolios, with $0 monthly retainers, 75-point Equifax screening, and 12 to 14 day average placement.' }}
                 </p>
 
                 <!-- Quick Value Highlights -->
@@ -80,13 +80,30 @@
                 </div>
 
                 <!-- Contact Info Strip -->
+                @php
+                    $homePhone = filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904';
+                    $homePhoneHref = \App\Core\Models\Setting::telHref($homePhone);
+                    $homeWa = filled($settings['whatsapp_number'] ?? null) ? $settings['whatsapp_number'] : $homePhone;
+                    $homeWaDigits = \App\Core\Models\Setting::whatsappDigits($homeWa, $homePhone);
+                    $homeWaEnabled = filter_var($settings['whatsapp_enabled'] ?? '1', FILTER_VALIDATE_BOOLEAN);
+                    $homeAddress = filled($settings['office_address'] ?? null) ? $settings['office_address'] : '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada';
+                @endphp
                 <div class="mt-9 flex flex-wrap items-center gap-y-3 gap-x-5 border-t border-slate-200/80 pt-6 text-xs text-slate-600">
-                    <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
+                    <a href="tel:{{ $homePhoneHref }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
                         <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
                             <i class="fa-solid fa-phone text-[11px]"></i>
                         </div>
-                        <span class="font-semibold">{{ $settings['contact_phone'] ?? '+1 (647) 335-6449' }}</span>
+                        <span class="font-semibold">{{ $homePhone }}</span>
                     </a>
+
+                    @if($homeWaEnabled)
+                    <a href="https://wa.me/{{ $homeWaDigits }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 transition hover:text-[#128C7E]">
+                        <div class="flex size-7 items-center justify-center rounded-full bg-[#25D366]/10 text-[#25D366]">
+                            <i class="fa-brands fa-whatsapp text-[12px]"></i>
+                        </div>
+                        <span class="font-semibold">WhatsApp: {{ $homeWa }}</span>
+                    </a>
+                    @endif
 
                     <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="inline-flex items-center gap-2 transition hover:text-brand-navy">
                         <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
@@ -99,7 +116,7 @@
                         <div class="flex size-7 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan">
                             <i class="fa-solid fa-location-dot text-[11px]"></i>
                         </div>
-                        <span class="font-medium">{{ $settings['office_address'] ?? '1108 - 250 Consumers Road, North York, ON M2J 4V6' }}</span>
+                        <span class="font-medium">{{ $homeAddress }}</span>
                     </div>
                 </div>
             </div>
@@ -312,7 +329,7 @@
                     From Vacant Unit to Qualified Tenant in 4 Clear Steps
                 </h2>
                 <p class="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-                    Zero upfront retainers. Transparent execution at every stage — backed by real-time updates in your owner portal.
+                    Zero upfront retainers and clear updates at every stage in your owner portal.
                 </p>
             </div>
             <a href="{{ route('owners') }}" class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-brand-cyan hover:text-brand-cyan-hover transition">
@@ -351,7 +368,7 @@
                 </div>
                 <h3 class="font-display text-lg font-extrabold text-brand-navy">75-Point Equifax Vetting</h3>
                 <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
-                    Private showings plus forensic applicant underwriting: Equifax credit pulls, payroll API income verification, landlord audits, and LTB/court screening.
+                    Private showings paired with thorough screening: Equifax credit checks, verified payroll and income, prior landlord references, and LTB/court record checks.
                 </p>
             </div>
 
@@ -390,7 +407,7 @@
                 </h2>
 
                 <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg max-w-xl">
-                    Traditional property managers lock you into perpetual monthly percentages on top of placement fees. With Housing365, you get institutional-grade leasing, forensic screening, and legal lease execution for a single success fee — only when a qualified tenant signs.
+                    Traditional property managers charge ongoing monthly percentages on top of placement fees. With Housing365, you get full marketing, verified tenant screening, and compliant lease signing for a single placement fee paid only when a qualified tenant signs.
                 </p>
 
                 <!-- 3 Side-by-Side Micro Comparison Cards -->
@@ -503,7 +520,7 @@
                     Complete Leasing &amp; Property Management Solutions
                 </h2>
                 <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                    We handle everything from marketing and tenant screening to lease execution and rent protection — so you get qualified tenants, faster lease-ups, and maximum rental value.
+                    We handle marketing, tenant screening, lease signing, and rent protection so you get qualified tenants, faster lease-ups, and stronger rental returns.
                 </p>
             </div>
 
@@ -984,7 +1001,7 @@
             [
                 'name' => 'Elena R.',
                 'role' => 'Multi-Unit Owner • Oakville, ON',
-                'content' => 'As a busy physician, I do not have time to vet dozens of random classified messages. Housing365 handles showings, payroll checks, and compliant OSL leases seamlessly with zero monthly retainers.',
+                'content' => 'As a busy physician, I do not have time to vet dozens of random classified messages. Housing365 handles showings, payroll checks, and compliant OSL leases smoothly with zero monthly retainers.',
                 'rating' => 5,
                 'metric' => '100% On-Time Rent',
             ],
@@ -1061,7 +1078,7 @@
             (object)['question' => 'Do you charge a monthly management percentage?', 'answer' => 'No. Housing365 is a full-service leasing platform with zero recurring monthly retainers. You pay our one-time leasing success fee only after a qualified tenant signs the lease.'],
             (object)['question' => 'How quickly can Housing365 lease my property?', 'answer' => 'Our average time-to-lease across Toronto, the GTA, and major North American hubs is 12–14 days, driven by accurate market pricing, 4K HDR media, and syndication across 40+ rental channels.'],
             (object)['question' => 'What is included in your 75-point tenant screening?', 'answer' => 'Every applicant undergoes Equifax credit verification, bank-verified payroll and employment checks, prior landlord audits, identity fraud validation, and Landlord & Tenant Board / public court registry searches.'],
-            (object)['question' => 'When do I pay the leasing success fee?', 'answer' => 'The fee is only invoiced once the lease is executed and the tenant submits first month’s rent and deposit — so you never pay out of pocket for an unleased unit.'],
+            (object)['question' => 'When do I pay the leasing success fee?', 'answer' => 'The fee is only invoiced once the lease is signed and the tenant submits first month’s rent and deposit, so you never pay out of pocket for an unleased unit.'],
         ]);
 @endphp
 <section class="bg-white py-16 sm:py-20 lg:py-24 border-t border-slate-100">
@@ -1119,7 +1136,7 @@
                 </h2>
 
                 <p class="mt-4 text-base sm:text-lg text-slate-300">
-                    {{ $settings['cta_banner_desc'] ?? 'Request a complimentary rent valuation or connect with our dedicated leasing team today — zero upfront obligations.' }}
+                    {{ $settings['cta_banner_desc'] ?? 'Request a complimentary rent valuation or connect with our dedicated leasing team today with zero upfront obligations.' }}
                 </p>
             </div>
 

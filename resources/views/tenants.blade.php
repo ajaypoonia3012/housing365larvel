@@ -254,7 +254,7 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">INCLUSIVE HOUSING ACCESS</span>
                     <h3 class="text-2xl font-bold text-brand-navy mt-1 mb-4">New to Canada or International Student?</h3>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                        Don't have a Canadian credit score yet? You shouldn't be locked out of quality rental homes. Housing 365 partners with approved institutional guarantor services to help newcomers, immigrants, and students qualify for rental homes seamlessly.
+                        Don't have a Canadian credit score yet? You shouldn't be locked out of quality rental homes. Housing 365 works with approved institutional guarantor partners to help newcomers, immigrants, and students qualify with confidence.
                     </p>
 
                     <div class="space-y-3 pt-4 border-t border-slate-100 text-sm font-medium text-slate-700">

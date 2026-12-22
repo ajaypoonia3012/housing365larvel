@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\CityLocation;
-use App\Models\Property;
+use App\Cms\Models\CityLocation;
+use App\Core\Models\Property;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;

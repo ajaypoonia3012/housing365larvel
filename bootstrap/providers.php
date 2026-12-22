@@ -2,5 +2,7 @@
 
 return [
     App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\AdminPanelProvider::class,
+    App\Cms\Filament\AdminPanelProvider::class,
+    App\Crm\Filament\CrmPanelProvider::class,
+    App\Portal\Filament\PortalPanelProvider::class,
 ];

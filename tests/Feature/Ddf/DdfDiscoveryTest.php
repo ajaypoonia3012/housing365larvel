@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Models\Ddf\DdfProperty;
-use App\Models\Property;
-use App\Models\Setting;
+use App\Website\Ddf\Models\DdfProperty;
+use App\Core\Models\Property;
+use App\Core\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Tests\TestCase;
@@ -154,7 +154,7 @@ class DdfDiscoveryTest extends TestCase
         $response->assertStatus(403);
 
         // Verify zero leads created and zero outbound requests
-        $this->assertEquals(0, \App\Models\Ddf\DdfLead::count());
+        $this->assertEquals(0, \App\Website\Ddf\Models\DdfLead::count());
         \Illuminate\Support\Facades\Http::assertNothingSent();
     }
 
@@ -184,6 +184,6 @@ class DdfDiscoveryTest extends TestCase
         ]);
 
         $response->assertSessionHas('success');
-        $this->assertEquals(1, \App\Models\Ddf\DdfLead::where('listing_key', 'AUTH-INQ-KEY')->count());
+        $this->assertEquals(1, \App\Website\Ddf\Models\DdfLead::where('listing_key', 'AUTH-INQ-KEY')->count());
     }
 }

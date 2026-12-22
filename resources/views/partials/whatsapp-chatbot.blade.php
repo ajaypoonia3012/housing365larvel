@@ -1,11 +1,9 @@
 @php
-    $waRaw = \App\Models\Setting::get('whatsapp_number', '+1 (647) 335-6449');
-    $waClean = preg_replace('/[^0-9]/', '', $waRaw);
-    if (!str_starts_with($waClean, '1') && strlen($waClean) === 10) {
-        $waClean = '1' . $waClean;
-    }
-    $agentName = \App\Models\Setting::get('whatsapp_agent_name', 'Housing365 Concierge');
-    $enabled = \App\Models\Setting::get('whatsapp_enabled', '1');
+    $waFallback = \App\Core\Models\Setting::get('contact_phone', '+14178043904') ?: '+14178043904';
+    $waRaw = \App\Core\Models\Setting::get('whatsapp_number', $waFallback) ?: $waFallback;
+    $waClean = \App\Core\Models\Setting::whatsappDigits($waRaw, $waFallback);
+    $agentName = \App\Core\Models\Setting::get('whatsapp_agent_name', 'Housing365 Concierge');
+    $enabled = filter_var(\App\Core\Models\Setting::get('whatsapp_enabled', '1'), FILTER_VALIDATE_BOOLEAN);
 @endphp
 
 @if($enabled)
@@ -112,7 +110,7 @@
 
                 <div>
                     <label for="wa-input-phone" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Phone / WhatsApp Number (Optional)</label>
-                    <input id="wa-input-phone" type="tel" placeholder="+1 (647) 000-0000" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-brand-cyan">
+                    <input id="wa-input-phone" type="tel" placeholder="+1 417-000-0000" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-brand-cyan">
                 </div>
 
                 <div>

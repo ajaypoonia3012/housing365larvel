@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /admin/
-Disallow: /property-discovery/
-
-Sitemap: https://housing365.ca/sitemap.xml

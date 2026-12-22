@@ -3,10 +3,10 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Page;
-use App\Models\Service;
-use App\Models\CityLocation;
-use App\Models\Faq;
+use App\Cms\Models\Page;
+use App\Cms\Models\Service;
+use App\Cms\Models\CityLocation;
+use App\Cms\Models\Faq;
 
 class DynamicContentSeeder extends Seeder
 {
@@ -130,7 +130,7 @@ class DynamicContentSeeder extends Seeder
                     'metrics' => [
                         ['val' => 'Co-Brokered Leasing Fees', 'icon' => 'circle-check'],
                         ['val' => 'Dedicated Placement Desk', 'icon' => 'circle-check'],
-                        ['val' => 'White-Label Available', 'icon' => 'circle-check'],
+                        ['val' => 'Co-Branded Partner Delivery', 'icon' => 'circle-check'],
                     ],
                 ],
                 'is_published' => true,
@@ -142,7 +142,7 @@ class DynamicContentSeeder extends Seeder
                 'hero_title' => 'Real-Time Insights. <br class="hidden sm:inline"><span class="font-display font-medium text-brand-cyan">Modern Rental Management.</span>',
                 'hero_subtitle' => 'Access your financial statements, rent distribution tracking, maintenance requests, and signed lease documents anytime, anywhere from any device.',
                 'hero_cta_text' => 'Access Owner Portal',
-                'hero_cta_link' => 'https://portal.revun.com/login',
+                'hero_cta_link' => '/portal/login',
                 'meta_title' => 'Cloud Rental Portal & Technology | Housing 365',
                 'meta_description' => 'Manage your rental property 24/7 with real-time financial tracking, automated rent collection, digital lease storage, and instant maintenance tickets.',
                 'sections_data' => [
@@ -187,7 +187,7 @@ class DynamicContentSeeder extends Seeder
                 'hero_title' => 'Get in Touch with <span class="font-display font-medium text-brand-cyan">Housing365.</span>',
                 'hero_subtitle' => 'Have questions about a property listing, lease agreement, or property management contract? Our dedicated specialists reply within 2 hours during business hours.',
                 'hero_cta_text' => 'Direct Phone Support',
-                'hero_cta_link' => 'tel:+16473356449',
+                'hero_cta_link' => 'tel:+14178043904',
                 'meta_title' => 'Contact Housing365 | Leasing Specialists & Property Management',
                 'meta_description' => 'Connect with our advisory team for leasing consultations, tenant screening, property onboarding, and institutional management.',
                 'sections_data' => [],
@@ -290,7 +290,7 @@ class DynamicContentSeeder extends Seeder
                         'hero_eyebrow' => $data['heroEyebrow'] ?? null,
                         'hero_headline' => $data['heroHeadline'] ?? null,
                         'hero_lede' => $data['heroLede'] ?? null,
-                        'hero_backdrop' => \App\Services\ServiceCatalog::getHeroBackdrop($slug)['src'] ?? null,
+                        'hero_backdrop' => \App\Website\Services\ServiceCatalog::getHeroBackdrop($slug)['src'] ?? null,
                         'features' => $data['problemPoints'] ?? [],
                         'scope' => $data['scope'] ?? [],
                         'how_it_works' => $data['howItWorks'] ?? [],

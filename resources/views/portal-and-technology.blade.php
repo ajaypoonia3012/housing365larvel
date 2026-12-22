@@ -30,7 +30,7 @@
             <!-- Headline -->
             <h1 class="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-brand-navy sm:text-5xl lg:text-6xl">
                 Real-Time Transparency. <br>
-                <span class="text-brand-cyan font-extrabold">Zero Black-Box Management.</span>
+                <span class="text-brand-cyan font-extrabold">Clear, Real-Time Control.</span>
             </h1>
 
             <!-- Subheadline -->

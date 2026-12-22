@@ -102,9 +102,9 @@
                         <span>Talk to an Expert</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
-                    <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white shadow-sm px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-brand-navy hover:bg-slate-50 transition">
+                    <a href="tel:{{ \App\Core\Models\Setting::telHref($settings['contact_phone'] ?? null) }}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white shadow-sm px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-brand-navy hover:bg-slate-50 transition">
                         <i class="fa-solid fa-phone text-brand-cyan"></i>
-                        <span>{{ $settings['contact_phone'] ?? '+1 (647) 335-6449' }}</span>
+                        <span>{{ filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904' }}</span>
                     </a>
                 </div>
             </div>

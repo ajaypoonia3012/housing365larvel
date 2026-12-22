@@ -260,7 +260,7 @@
                     <i class="fa-solid fa-building-circle-check"></i>
                 </div>
                 <h3 class="font-display text-xl text-brand-navy font-bold mb-2">Institutional Lease-Up</h3>
-                <p class="text-sm text-slate-600 leading-relaxed mb-4">High-velocity multi-family lease up campaigns for REITs, developers, and institutional property managers.</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">Multi-unit lease-up campaigns for REITs, developers, and property management teams.</p>
                 <a href="{{ url('/services/institutional-lease-up') }}" class="text-xs font-bold text-brand-cyan hover:underline flex items-center gap-1.5">
                     Developer Solutions <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>

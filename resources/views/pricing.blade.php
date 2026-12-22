@@ -51,7 +51,7 @@
 
             <!-- Lede -->
             <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg md:text-xl">
-                {{ $page->hero_subtitle ?? 'Housing365 is a full-service leasing and property management company. There are no recurring monthly retainers or ongoing management percentages. You pay our leasing success fee — typically equivalent to one month of rent — only when a qualified tenant signs the lease.' }}
+                {{ $page->hero_subtitle ?? 'Housing365 is a full-service leasing and property management company. With our placement plan, there are no recurring monthly retainers or ongoing percentages. You pay our one-time success fee (typically one month of rent) only when a qualified tenant signs the lease.' }}
             </p>
 
             <!-- CTAs -->
@@ -99,7 +99,7 @@
                 One-time<span class="text-[#00AEEF]">.</span>
             </div>
             <p class="mt-2 text-sm uppercase tracking-[0.18em] text-slate-500 font-semibold">
-                Leasing success fee &mdash; only when a qualified tenant signs.
+                Leasing success fee, paid only when a qualified tenant signs.
             </p>
 
             <!-- Inline fact chips -->
@@ -138,7 +138,7 @@
             <div class="flex items-center gap-3">
                 <span aria-hidden="true" class="h-px w-8 bg-[#00AEEF]/60"></span>
                 <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brand-navy/60">
-                    &sect; 01 &middot; How we charge
+                    How We Charge
                 </p>
             </div>
             <h2 class="mt-3 max-w-3xl font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
@@ -181,7 +181,7 @@
                         All-Inclusive Onboarding.
                     </h3>
                     <p class="text-sm sm:text-base leading-relaxed text-slate-600">
-                        Professional HDR photography, syndication across 40+ portals, screening, and documentation setup. No recurring monthly retainers or markups — our primary leasing placement fee is earned only when a qualified tenant is placed.
+                        Professional HDR photography, syndication across 40+ portals, screening, and documentation setup with no recurring monthly retainers or markups. Our primary placement fee is earned only when a qualified tenant signs.
                     </p>
                 </div>
             </article>
@@ -217,7 +217,7 @@
                         Paid only when a lease is signed.
                     </h3>
                     <p class="text-sm sm:text-base leading-relaxed text-slate-600">
-                        When a qualified tenant signs a lease we negotiated, you pay a single one-time success fee — typically equivalent to one month of contracted rent. Invoiced once, on placement. We are a leasing platform, not an ongoing manager: there is no monthly percentage, ever.
+                        When a qualified tenant signs a lease we negotiated, you pay a single one-time success fee, typically equivalent to one month of contracted rent. Invoiced once on placement, with no monthly management percentage on our placement-only plan.
                     </p>
                 </div>
             </article>
@@ -331,7 +331,7 @@
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
             <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brand-navy/60">
-                &sect; 02 &middot; The fee schedule
+                The Fee Schedule
             </p>
         </div>
 
@@ -371,7 +371,7 @@
                         Always
                     </p>
                     <p class="mt-3 text-base leading-relaxed text-white/90 sm:text-lg">
-                        You pay nothing to engage Housing365. The only fee on a standard leasing engagement is a one-time success fee, charged when a qualified tenant signs the lease &mdash; typically one month rent equivalent.
+                        You pay nothing upfront to list with Housing365. The only charge on a standard leasing engagement is a one-time success fee when a qualified tenant signs the lease (typically one month's rent).
                     </p>
                     <a
                         href="{{ url('/contact?type=owner') }}"
@@ -623,7 +623,7 @@
                     One success fee. <span class="font-display font-medium text-brand-cyan">No monthly drag</span><span class="text-[#00AEEF]">.</span>
                 </h2>
                 <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-                    Traditional property managers charge a monthly percentage for the life of the tenancy &mdash; that adds up to a multiple of our one-time success fee over a typical two-year hold. We're paid once, on placement, then we step back.
+                    Traditional property managers charge a monthly percentage for the life of the tenancy, which adds up to several times our one-time placement fee over a two-year hold. With placement-only service, you pay once when the lease is signed and keep 100% of your monthly rent.
                 </p>
                 <ul class="mt-7 space-y-3.5">
                     <li class="flex items-start gap-3">
@@ -663,7 +663,7 @@
                     <!-- Caption pill -->
                     <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-xl bg-white/95 px-4 py-3 shadow-md backdrop-blur">
                         <p class="text-xs sm:text-sm font-semibold text-brand-navy leading-tight">
-                            Built for owners of a single condo &mdash; or a 40-unit portfolio.
+                            Built for owners of a single condo or a 40-unit portfolio.
                         </p>
                     </div>
                 </div>
@@ -703,7 +703,7 @@
                     If we don't place a qualified tenant, you don't <span class="font-display font-medium text-brand-cyan">pay a dollar</span><span class="text-[#00AEEF]">.</span>
                 </h2>
                 <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-                    Our model is contractually risk-shifted. Every cost we carry &mdash; photography, syndication, screening, lease prep &mdash; is on our balance sheet until your unit is leased. No clawbacks, no kill-fee, no time-and-materials hidden in a footer.
+                    We carry the upfront costs of photography, listing syndication, tenant screening, and lease preparation until your unit is rented. There are no clawbacks, kill fees, or hidden hourly charges.
                 </p>
                 <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                     We back it with the paperwork: a Tenant Replacement Guarantee for the first six months and a No-Placement, No-Fee Promise written into every engagement letter.
@@ -718,10 +718,10 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
             <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brand-navy/60">
-                &sect; 03 &middot; What the success fee includes
+                What the Success Fee Includes
             </p>
             <h2 class="mt-3 max-w-4xl font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
-                Every leasing service we offer &mdash; in <span class="font-display font-medium text-brand-cyan">one fee</span><span class="text-[#00AEEF]">.</span>
+                Every leasing service included in <span class="font-display font-medium text-brand-cyan">one fee</span><span class="text-[#00AEEF]">.</span>
             </h2>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Most brokerages itemize photography, syndication, and screening as separate line items. We don't. The success fee covers all nine pillars of our leasing service. Add-ons are clearly labelled and never assumed.
@@ -1099,13 +1099,13 @@
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div>
             <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brand-navy/60">
-                &sect; 06 &middot; Money-back &amp; guarantees
+                Money-Back &amp; Guarantees
             </p>
             <h2 class="mt-3 max-w-3xl font-display text-3xl font-normal tracking-tight text-brand-navy sm:text-4xl lg:text-[2.6rem]">
                 We back the price with the <span class="font-display font-medium text-brand-cyan">paperwork</span><span class="text-[#00AEEF]">.</span>
             </h2>
             <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Each guarantee is written into the leasing services agreement &mdash; not buried in a footer.
+                Each guarantee is written directly into your leasing agreement, never buried in fine print.
             </p>
         </div>
 
@@ -1180,7 +1180,7 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
             <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-brand-navy/60">
-                &sect; 07 &middot; Owners on our pricing
+                Owners on Our Pricing
             </p>
             <h2 class="mt-3 font-display text-3xl font-normal leading-tight text-brand-navy sm:text-4xl">
                 No surprise invoices. <span class="font-display font-medium text-brand-cyan">Ever</span><span class="text-[#00AEEF]">.</span>
@@ -1221,7 +1221,7 @@
                         <i class="fa-solid fa-star text-sm"></i>
                     </div>
                     <blockquote class="text-sm sm:text-base leading-relaxed text-slate-600">
-                        &ldquo;Transparent pricing gave us true peace of mind. They handled professional photography, MLS syndication, and tenant credit vetting seamlessly without recurring monthly management fees.&rdquo;
+                        &ldquo;Transparent pricing gave us true peace of mind. They handled professional photography, MLS syndication, and tenant credit vetting smoothly without recurring monthly management fees.&rdquo;
                     </blockquote>
                 </div>
                 <div class="mt-6 pt-5 border-t border-slate-200/70">

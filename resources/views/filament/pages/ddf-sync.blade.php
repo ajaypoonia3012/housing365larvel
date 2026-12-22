@@ -20,7 +20,7 @@
 
             <div style="display: flex; align-items: center; gap: 0.75rem;">
                 @php
-                    $isAutoSync = app(\App\Services\Ddf\DdfConfigService::class)->isAutoSyncEnabled();
+                    $isAutoSync = app(\App\Website\Ddf\Services\DdfConfigService::class)->isAutoSyncEnabled();
                 @endphp
                 <button wire:click="toggleAutoSync" type="button"
                    style="background: {{ $isAutoSync ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)' }}; color: {{ $isAutoSync ? '#FCA5A5' : '#6EE7B7' }}; font-size: 0.75rem; font-weight: 700; padding: 0.55rem 1.15rem; border-radius: 0.5rem; border: 1px solid {{ $isAutoSync ? 'rgba(239, 68, 68, 0.4)' : 'rgba(16, 185, 129, 0.4)' }}; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">

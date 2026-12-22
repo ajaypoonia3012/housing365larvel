@@ -3,16 +3,16 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\User;
-use App\Models\Setting;
-use App\Models\Page;
-use App\Models\Service;
-use App\Models\Property;
-use App\Models\CityLocation;
-use App\Models\Testimonial;
-use App\Models\TeamMember;
-use App\Models\BlogPost;
-use App\Models\Faq;
+use App\Core\Models\User;
+use App\Core\Models\Setting;
+use App\Cms\Models\Page;
+use App\Cms\Models\Service;
+use App\Core\Models\Property;
+use App\Cms\Models\CityLocation;
+use App\Cms\Models\Testimonial;
+use App\Cms\Models\TeamMember;
+use App\Cms\Models\BlogPost;
+use App\Cms\Models\Faq;
 
 class DatabaseSeeder extends Seeder
 {
@@ -33,8 +33,11 @@ class DatabaseSeeder extends Seeder
             ['key' => 'site_name', 'value' => 'Housing365', 'group' => 'brand', 'label' => 'Brand Name'],
             ['key' => 'site_tagline', 'value' => 'Full-Service Leasing & Property Management Across Canada and the United States', 'group' => 'brand', 'label' => 'Brand Tagline'],
             ['key' => 'contact_email', 'value' => 'contact@housing365.ca', 'group' => 'contact', 'label' => 'Contact Email'],
-            ['key' => 'contact_phone', 'value' => '+1 (647) 335-6449', 'group' => 'contact', 'label' => 'Primary Phone'],
-            ['key' => 'contact_phone_alt', 'value' => '+1 (647) 470-4513', 'group' => 'contact', 'label' => 'Secondary Phone'],
+            ['key' => 'contact_phone', 'value' => '+14178043904', 'group' => 'contact', 'label' => 'Primary Phone'],
+            ['key' => 'contact_phone_alt', 'value' => '', 'group' => 'contact', 'label' => 'Secondary Phone'],
+            ['key' => 'whatsapp_number', 'value' => '+14178043904', 'group' => 'contact', 'label' => 'Official WhatsApp Number'],
+            ['key' => 'whatsapp_enabled', 'value' => '1', 'group' => 'contact', 'label' => 'Enable WhatsApp Chatbot Widget'],
+            ['key' => 'whatsapp_agent_name', 'value' => 'Housing365 Concierge', 'group' => 'contact', 'label' => 'WhatsApp Agent Display Name'],
             ['key' => 'office_address', 'value' => '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada', 'group' => 'contact', 'label' => 'Head Office Address'],
             
             // Hero Section Settings
@@ -158,7 +161,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'tenants',
                 'icon' => 'shield',
                 'short_description' => 'Protect your property and rental income.',
-                'full_description' => 'Mandatory content and liability insurance program seamlessly integrated into the tenant lease signup workflow.',
+                'full_description' => 'Mandatory content and liability insurance built directly into the tenant lease signup workflow.',
                 'features' => ['$1M-$2M Third-Party Liability', 'Water Damage & Fire Coverage', 'Temporary Relocation Living Costs', 'Digital Policy Issuance'],
                 'pricing_info' => 'Starting at $18/mo for tenants',
                 'order' => 5,

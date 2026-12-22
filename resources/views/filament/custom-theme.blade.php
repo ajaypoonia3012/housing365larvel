@@ -66,6 +66,22 @@
         text-decoration: none !important;
     }
 
+    .fi-sidebar-header .fi-logo,
+    .fi-simple-header .fi-logo {
+        height: auto !important;
+        max-height: none !important;
+    }
+
+    .fi-simple-header {
+        align-items: center !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .fi-simple-main {
+        border: 1px solid #E2E8F0 !important;
+        box-shadow: 0 12px 32px -8px rgba(3, 35, 75, 0.08) !important;
+    }
+
     /* Sidebar Navigation Items */
     .fi-sidebar-item {
         margin-bottom: 0.15rem !important;

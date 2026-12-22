@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Inquiry;
+use App\Core\Models\Inquiry;
 
 class InquiryLeadFlowSeeder extends Seeder
 {

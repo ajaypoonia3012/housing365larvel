@@ -234,7 +234,7 @@
                     </div>
                     <h3 class="font-display text-2xl font-bold text-brand-navy mb-3">100% On-Time Rent with Zero Landlord Stress</h3>
                     <p class="text-slate-600 text-sm leading-relaxed mb-6">
-                        "As a busy physician, I don't have time to answer midnight calls or vet dozens of random classified messages. Housing 365 handles every step seamlessly. Their rent guarantee gives me absolute peace of mind knowing my mortgage payments are 100% protected."
+                        "As a busy physician, I don't have time to answer midnight calls or vet dozens of random classified messages. Housing 365 handles every step smoothly. Their rent guarantee gives me real peace of mind knowing my mortgage payments are protected."
                     </p>
                 </div>
                 <div class="pt-6 border-t border-slate-100 grid grid-cols-3 gap-4 text-center">

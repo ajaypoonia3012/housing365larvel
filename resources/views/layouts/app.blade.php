@@ -8,9 +8,9 @@
 
     {{-- Google Search Console Site Verification --}}
     @php
-        $gscCode = \App\Models\Setting::get('google_search_console_code');
-        $gaId = \App\Models\Setting::get('google_analytics_id');
-        $customScript = \App\Models\Setting::get('google_analytics_script');
+        $gscCode = \App\Core\Models\Setting::get('google_search_console_code');
+        $gaId = \App\Core\Models\Setting::get('google_analytics_id');
+        $customScript = \App\Core\Models\Setting::get('google_analytics_script');
     @endphp
     @if(!empty($gscCode))
         @if(str_contains($gscCode, '<meta'))
@@ -110,7 +110,7 @@
                             </a>
                             <a href="{{ route('property-managers') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Property Managers</span>
-                                <span class="text-xs text-slate-500 block font-normal">White-label leasing-as-a-service</span>
+                                <span class="text-xs text-slate-500 block font-normal">Dedicated partner leasing team</span>
                             </a>
                             <a href="{{ route('portal-and-technology') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Portal &amp; Technology</span>
@@ -182,7 +182,7 @@
                             </a>
                             <a href="{{ url('/services/institutional-lease-up') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-brand-cyan/5 transition">
                                 <span class="font-bold text-sm text-brand-navy block">Institutional Lease-Up</span>
-                                <span class="text-xs text-slate-500 block font-normal">High-velocity multi-family lease-up</span>
+                                <span class="text-xs text-slate-500 block font-normal">Rapid multi-family lease-up teams</span>
                             </a>
                             <a href="{{ route('services') }}" class="block px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-brand-cyan/10 transition mt-1 text-center">
                                 <span class="font-bold text-xs uppercase tracking-wider text-brand-cyan block">View All 14 Services &rarr;</span>
@@ -313,26 +313,42 @@
                     </a>
 
                     <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
-                        {{ $settings['site_tagline'] ?? 'Full-service leasing and property management company delivering end-to-end leasing execution for landlords, property managers, and institutional rental operators across Canada and the United States.' }}
+                        {{ $settings['site_tagline'] ?? 'Full-service leasing and property management company handling marketing, screening, leases, and ongoing operations for landlords and property managers across Canada and the United States.' }}
                     </p>
 
                     <!-- Contact Info -->
+                    @php
+                        $contactPhoneDisplay = filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904';
+                        $contactPhoneHref = \App\Core\Models\Setting::telHref($contactPhoneDisplay);
+                        $whatsappDisplay = filled($settings['whatsapp_number'] ?? null) ? $settings['whatsapp_number'] : $contactPhoneDisplay;
+                        $whatsappHrefDigits = \App\Core\Models\Setting::whatsappDigits($whatsappDisplay, $contactPhoneDisplay);
+                        $whatsappActive = filter_var($settings['whatsapp_enabled'] ?? '1', FILTER_VALIDATE_BOOLEAN);
+                        $officeAddressDisplay = filled($settings['office_address'] ?? null) ? $settings['office_address'] : '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada';
+                    @endphp
                     <div class="mt-5 space-y-1.5">
-                        <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
+                        <a href="tel:{{ $contactPhoneHref }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
                             <i class="fa-solid fa-phone text-xs text-brand-cyan"></i>
-                            <span>{{ $settings['contact_phone'] ?? '+1 (647) 335-6449' }}</span>
+                            <span>{{ $contactPhoneDisplay }}</span>
                         </a>
-                        <a href="tel:{{ $settings['contact_phone_alt'] ?? '+16474704513' }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
+                        @if(!empty($settings['contact_phone_alt']))
+                        <a href="tel:{{ \App\Core\Models\Setting::telHref($settings['contact_phone_alt']) }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
                             <i class="fa-solid fa-phone text-xs text-brand-cyan"></i>
-                            <span>{{ $settings['contact_phone_alt'] ?? '+1 (647) 470-4513' }}</span>
+                            <span>{{ $settings['contact_phone_alt'] }}</span>
                         </a>
+                        @endif
+                        @if($whatsappActive)
+                        <a href="https://wa.me/{{ $whatsappHrefDigits }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-[#25D366]">
+                            <i class="fa-brands fa-whatsapp text-xs text-[#25D366]"></i>
+                            <span>WhatsApp: {{ $whatsappDisplay }}</span>
+                        </a>
+                        @endif
                         <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-cyan">
                             <i class="fa-solid fa-envelope text-xs text-brand-cyan"></i>
                             <span>{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
                         </a>
                         <address class="flex items-start gap-2 text-sm not-italic text-slate-400">
                             <i class="fa-solid fa-location-dot text-xs text-brand-cyan mt-1"></i>
-                            <span>{{ $settings['office_address'] ?? '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada' }}</span>
+                            <span>{{ $officeAddressDisplay }}</span>
                         </address>
                     </div>
 
@@ -431,6 +447,7 @@
             <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row text-sm text-slate-500">
                 <p>{{ $settings['footer_copyright'] ?? '© 2026 Housing365 Inc. All rights reserved.' }}</p>
                 <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:justify-end">
+                    <a href="{{ route('sitemap.html') }}" class="hover:text-slate-300">Sitemap</a>
                     <a href="{{ route('contact') }}" class="hover:text-slate-300">Privacy Policy</a>
                     <a href="{{ route('contact') }}" class="hover:text-slate-300">Terms of Service</a>
                 </div>
@@ -441,7 +458,7 @@
     <!-- Mobile Sticky Bottom CTA Bar -->
     <div class="fixed bottom-0 left-0 right-0 z-50 lg:hidden p-3 bg-white/90 backdrop-blur-lg border-t border-slate-200">
         <div class="flex gap-3">
-            <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="flex items-center justify-center w-12 h-12 rounded-xl bg-white text-brand-cyan ring-1 ring-slate-200" aria-label="Call Housing365">
+            <a href="tel:{{ \App\Core\Models\Setting::telHref($settings['contact_phone'] ?? null) }}" class="flex items-center justify-center w-12 h-12 rounded-xl bg-white text-brand-cyan ring-1 ring-slate-200" aria-label="Call Housing365">
                 <i class="fa-solid fa-phone text-base"></i>
             </a>
             <a href="{{ route('contact') }}" class="flex-1 flex items-center justify-center h-12 rounded-xl bg-brand-cyan text-white font-heading font-semibold text-sm hover:bg-brand-cyan-hover transition">

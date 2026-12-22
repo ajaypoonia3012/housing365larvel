@@ -2,12 +2,12 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Models\Ddf\DdfMedia;
-use App\Models\Ddf\DdfProperty;
-use App\Models\Ddf\DdfSyncState;
-use App\Services\Ddf\DdfPropertySyncService;
-use App\Services\Ddf\DdfReconciliationService;
-use App\Services\Ddf\DdfReplicationService;
+use App\Website\Ddf\Models\DdfMedia;
+use App\Website\Ddf\Models\DdfProperty;
+use App\Website\Ddf\Models\DdfSyncState;
+use App\Website\Ddf\Services\DdfPropertySyncService;
+use App\Website\Ddf\Services\DdfReconciliationService;
+use App\Website\Ddf\Services\DdfReplicationService;
 use Exception;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;

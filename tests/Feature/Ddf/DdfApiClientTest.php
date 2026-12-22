@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Services\Ddf\DdfApiClient;
-use App\Services\Ddf\DdfAuthenticationService;
+use App\Website\Ddf\Services\DdfApiClient;
+use App\Website\Ddf\Services\DdfAuthenticationService;
 use Exception;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;

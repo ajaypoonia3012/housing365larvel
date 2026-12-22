@@ -141,7 +141,7 @@
                 </div>
                 <h3 class="text-lg font-bold text-brand-navy mb-2">Fabricated Applications</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                    Sophisticated fraudulent paystubs and fake references slip right past basic credit checks without forensic verification.
+                    Altered paystubs and fake references often slip past basic credit checks unless employment and bank records are verified directly.
                 </p>
             </div>
 
@@ -271,7 +271,7 @@
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-brand-cyan font-bold">
-                    Zero black-box communication
+                    Full real-time portal updates
                 </div>
             </div>
         </div>

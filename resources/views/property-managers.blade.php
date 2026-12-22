@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $page->meta_title ?? 'Outsourced Leasing for Property Managers & PMCs | Housing 365')
-@section('meta_description', $page->meta_description ?? 'Outsource the leasing operation and keep the management contract. White-label leasing-as-a-service for PM firms with rapid 14-day lease-up, structured screening, and PMS-integrated handoff.')
+@section('meta_description', $page->meta_description ?? 'Outsource your leasing workload and keep the management contract. Dedicated partner leasing for PM firms with 14-day average lease-up, verified screening, and clean PMS handoff.')
 
 @section('content')
 
@@ -26,7 +26,7 @@
                 <!-- Eyebrow Badge -->
                 <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-cyan/20 bg-brand-cyan/5 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-cyan">
                     <span class="h-2 w-2 rounded-full bg-brand-cyan animate-pulse"></span>
-                    {{ $page->hero_badge ?? 'WHITE-LABEL LEASING-AS-A-SERVICE FOR PMCS' }}
+                    {{ $page->hero_badge ?? 'DEDICATED PARTNER LEASING FOR PM FIRMS' }}
                 </div>
 
                 <!-- Headline -->
@@ -37,18 +37,18 @@
 
                 <!-- Subheadline -->
                 <p class="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 max-w-2xl">
-                    {{ $page->hero_subtitle ?? 'End-to-end leasing execution engineered specifically for property management companies and asset managers. We absorb the marketing, showing, and screening overhead while you retain long-term property management fees.' }}
+                    {{ $page->hero_subtitle ?? 'Dedicated leasing support built for property management companies and asset managers. We handle marketing, showings, and screening while you keep your clients and recurring management fees.' }}
                 </p>
 
                 <!-- Key Benefits Checklist -->
                 <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-semibold text-slate-700">
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>Zero upfront retainers or fixed payroll</span>
+                        <span>No upfront retainers or fixed payroll</span>
                     </div>
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>100% white-label or co-branded delivery</span>
+                        <span>Co-branded or under your firm's name</span>
                     </div>
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-circle-check text-brand-cyan"></i>
@@ -56,7 +56,7 @@
                     </div>
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-circle-check text-brand-cyan"></i>
-                        <span>Guaranteed 14-day average lease velocity</span>
+                        <span>14-day average unit turnaround</span>
                     </div>
                 </div>
 
@@ -231,10 +231,10 @@
                 STRUCTURED WORKFLOW
             </div>
             <h2 class="font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-                The 6-Stage White-Label Leasing Protocol
+                How Partner Leasing Works in 6 Steps
             </h2>
             <p class="mt-4 text-base text-slate-600">
-                A seamless, institutional leasing machine operating as an invisible extension of your property management brand.
+                A structured leasing workflow that works quietly behind your property management brand from listing intake to key handoff.
             </p>
         </div>
 
@@ -299,7 +299,7 @@
                     </div>
                     <h3 class="text-lg font-bold text-brand-navy mb-2">High-Touch Showing Execution</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        Licensed, background-checked showing coordinators conduct in-person guided walkthroughs 7 days a week, handling inquiries, building check-ins, and key management seamlessly.
+                        Licensed, background-checked showing coordinators conduct in-person guided walkthroughs 7 days a week, managing inquiries, building check-ins, and keys cleanly.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 font-semibold">
@@ -354,7 +354,7 @@
                     SOFTWARE INTEGRATIONS
                 </div>
                 <h2 class="font-display text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-                    Works Seamlessly with Your Existing Property Management Stack
+                    Works Smoothly with Your Existing Property Management Stack
                 </h2>
                 <p class="mt-4 text-base text-slate-600 leading-relaxed">
                     No new logins for your property owners or accountants. Housing 365 exports fully executed tenancy contracts, tenant contact dossiers, emergency contacts, insurance certificates, and rent ledgers directly into your core management software.
@@ -506,7 +506,7 @@
                     Frequently Asked Questions for Property Managers
                 </h2>
                 <p class="mt-2 text-base text-slate-600 max-w-2xl">
-                    Everything you need to know about partnering with Housing 365, white-label execution, and legal non-solicitation guarantees.
+                    Everything you need to know about partnering with Housing 365, co-branded leasing workflows, and written non-solicitation protections.
                 </p>
             </div>
             <div class="shrink-0">
@@ -534,7 +534,7 @@
                 <div>
                     <h3 class="font-heading font-bold text-brand-navy text-lg mb-3 flex items-start gap-3">
                         <span class="size-8 rounded-xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-sm shrink-0 font-bold mt-0.5">Q</span>
-                        <span>How does white-label branding work during showings and communications?</span>
+                        <span>How does co-branded leasing work during showings and tenant emails?</span>
                     </h3>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed pl-11">
                         We can operate completely under your brand umbrella or as your official leasing execution partner. Signage, digital applications, email notifications, and lease paperwork will feature your company logo and styling.
@@ -585,7 +585,7 @@
                         <span>What happens if an approved tenant breaks their lease early?</span>
                     </h3>
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed pl-11">
-                        All our white-label placements are backed by our 12-month tenant replacement warranty. If a resident breaks the lease or leaves before completing the initial lease term, we re-market and place a replacement resident at zero fee.
+                        All partner placements include our 12-month tenant replacement warranty. If a placed resident breaks the lease or leaves before completing the initial term, we re-market and place a replacement tenant at no extra fee.
                     </p>
                 </div>
             </div>
@@ -606,7 +606,7 @@
                     Ready to Streamline Your Leasing Operations?
                 </h2>
                 <p class="mt-4 text-base sm:text-lg text-slate-600">
-                    Schedule a confidential 20-minute discovery call to explore custom white-label pricing and portfolio onboarding.
+                    Schedule a confidential 20-minute call to review partner rates and onboarding for your portfolio.
                 </p>
             </div>
             <div class="shrink-0">

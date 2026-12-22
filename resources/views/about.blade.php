@@ -190,10 +190,10 @@
 
                 <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-600">
                     <p>
-                        Housing 365 was founded with a singular conviction: renting a home should be as seamless, transparent, and dignified as booking a 5-star hotel.
+                        Housing 365 started with a simple goal: renting a home should feel clear, honest, and straightforward for both owners and tenants.
                     </p>
                     <p>
-                        For too long, the rental market was plagued by fragmented paper contracts, misleading classified listings, delayed maintenance, and distrust between owners and occupants. Housing 365 brings institution-grade operational excellence to residential communities across North America.
+                        For too long, landlords and renters have dealt with paper contracts, misleading classified ads, slow repair follow-ups, and unclear communication. Housing 365 brings reliable operations and live portal tracking to residential rentals across North America.
                     </p>
                 </div>
 

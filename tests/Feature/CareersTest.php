@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\JobApplication;
-use App\Models\JobApplicationNote;
-use App\Models\JobPosting;
-use App\Models\User;
+use App\Cms\Models\JobApplication;
+use App\Cms\Models\JobApplicationNote;
+use App\Cms\Models\JobPosting;
+use App\Core\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -543,7 +543,7 @@ class CareersTest extends TestCase
 
     public function test_about_page_links_to_careers(): void
     {
-        \App\Models\TeamMember::create([
+        \App\Cms\Models\TeamMember::create([
             'name' => 'Jordan Lee',
             'role' => 'Managing Broker',
             'order' => 1,

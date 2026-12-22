@@ -123,14 +123,23 @@
                     <label for="client_secret" style="display: block; font-size: 0.825rem; font-weight: 700; color: #1E293B; margin-bottom: 0.4rem;">
                         Client Secret (Write-Only)
                     </label>
-                    <input type="password"
-                           id="client_secret"
-                           wire:model="client_secret"
-                           autocomplete="new-password"
-                           placeholder="{{ ($environment === 'production' ? $prod_masked_secret : $test_masked_secret) ? '•••••••••••••••• (Leave blank to keep existing encrypted secret)' : 'Enter client secret' }}"
-                           style="width: 100%; border: 1px solid #CBD5E1; border-radius: 0.625rem; padding: 0.65rem 0.85rem; font-size: 0.85rem; color: #0F172A; outline: none; transition: border-color 0.15s; font-family: monospace;"
-                           onfocus="this.style.borderColor='#00AEEF'"
-                           onblur="this.style.borderColor='#CBD5E1'">
+                    <div style="position: relative;">
+                        <input type="password"
+                               id="client_secret"
+                               wire:model="client_secret"
+                               autocomplete="new-password"
+                               placeholder="{{ ($environment === 'production' ? $prod_masked_secret : $test_masked_secret) ? '•••••••••••••••• (Leave blank to keep existing encrypted secret)' : 'Enter client secret' }}"
+                               style="width: 100%; border: 1px solid #CBD5E1; border-radius: 0.625rem; padding: 0.65rem 2.75rem 0.65rem 0.85rem; font-size: 0.85rem; color: #0F172A; outline: none; transition: border-color 0.15s; font-family: monospace;"
+                               onfocus="this.style.borderColor='#00AEEF'"
+                               onblur="this.style.borderColor='#CBD5E1'">
+                        <button type="button"
+                                aria-label="Show secret"
+                                aria-pressed="false"
+                                onclick="var el=document.getElementById('client_secret');var r=el.type==='password';el.type=r?'text':'password';this.setAttribute('aria-pressed',r?'true':'false');this.setAttribute('aria-label',r?'Hide secret':'Show secret');this.querySelector('i').className=r?'fa-regular fa-eye-slash':'fa-regular fa-eye';"
+                                style="position: absolute; top: 0; bottom: 0; right: 0; padding: 0 0.85rem; display: flex; align-items: center; background: transparent; border: none; color: #64748B; cursor: pointer;">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
                     <p style="font-size: 0.725rem; color: #64748B; margin: 0.35rem 0 0 0;">
                         The client secret is encrypted via Laravel's <code>Crypt::encryptString</code> immediately upon saving. It is never rendered into the HTML document, responses, or browser memory.
                     </p>

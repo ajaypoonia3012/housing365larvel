@@ -46,10 +46,17 @@
                 <!-- City -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">City</label>
+                    @php
+                        $ddfCity = \App\Core\Support\SqlSafe::stringInput(request('city'), 100);
+                        $ddfType = \App\Core\Support\SqlSafe::stringInput(request('property_type'), 80);
+                        $ddfBedrooms = \App\Core\Support\SqlSafe::stringInput(request('bedrooms'), 10);
+                        $ddfMaxPrice = \App\Core\Support\SqlSafe::stringInput(request('max_price'), 20);
+                        $ddfSort = \App\Core\Support\SqlSafe::stringInput(request('sort'), 30);
+                    @endphp
                     <select name="city" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan">
                         <option value="">All Cities</option>
                         @foreach($cities as $c)
-                            <option value="{{ $c }}" {{ request('city') == $c ? 'selected' : '' }}>{{ $c }}</option>
+                            <option value="{{ $c }}" {{ $ddfCity === $c ? 'selected' : '' }}>{{ $c }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -60,7 +67,7 @@
                     <select name="property_type" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan">
                         <option value="">All Types</option>
                         @foreach($types as $t)
-                            <option value="{{ $t }}" {{ request('property_type') == $t ? 'selected' : '' }}>{{ $t }}</option>
+                            <option value="{{ $t }}" {{ $ddfType === $t ? 'selected' : '' }}>{{ $t }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -70,26 +77,26 @@
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Bedrooms</label>
                     <select name="bedrooms" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan">
                         <option value="">Any</option>
-                        <option value="1" {{ request('bedrooms') == '1' ? 'selected' : '' }}>1+ Bed</option>
-                        <option value="2" {{ request('bedrooms') == '2' ? 'selected' : '' }}>2+ Beds</option>
-                        <option value="3" {{ request('bedrooms') == '3' ? 'selected' : '' }}>3+ Beds</option>
-                        <option value="4" {{ request('bedrooms') == '4' ? 'selected' : '' }}>4+ Beds</option>
+                        <option value="1" {{ $ddfBedrooms === '1' ? 'selected' : '' }}>1+ Bed</option>
+                        <option value="2" {{ $ddfBedrooms === '2' ? 'selected' : '' }}>2+ Beds</option>
+                        <option value="3" {{ $ddfBedrooms === '3' ? 'selected' : '' }}>3+ Beds</option>
+                        <option value="4" {{ $ddfBedrooms === '4' ? 'selected' : '' }}>4+ Beds</option>
                     </select>
                 </div>
 
                 <!-- Max Price -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Max Price</label>
-                    <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="e.g. 1500000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan">
+                    <input type="number" name="max_price" value="{{ $ddfMaxPrice }}" placeholder="e.g. 1500000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan">
                 </div>
 
                 <!-- Sort -->
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Sort By</label>
                     <select name="sort" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan">
-                        <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest Updates</option>
-                        <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>Price: Low to High</option>
-                        <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>Price: High to Low</option>
+                        <option value="newest" {{ $ddfSort === 'newest' ? 'selected' : '' }}>Newest Updates</option>
+                        <option value="price_asc" {{ $ddfSort === 'price_asc' ? 'selected' : '' }}>Price: Low to High</option>
+                        <option value="price_desc" {{ $ddfSort === 'price_desc' ? 'selected' : '' }}>Price: High to Low</option>
                     </select>
                 </div>
 

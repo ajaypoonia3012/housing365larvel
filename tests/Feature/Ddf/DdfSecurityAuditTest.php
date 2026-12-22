@@ -2,16 +2,16 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Models\Ddf\DdfProperty;
-use App\Models\Property;
-use App\Models\Setting;
-use App\Models\User;
-use App\Services\Ddf\DdfAuthenticationService;
-use App\Services\Ddf\DdfConfigService;
-use App\Services\Ddf\DdfLeadService;
-use App\Services\Ddf\DdfReadinessService;
-use App\Services\Ddf\DdfReconciliationService;
-use App\Services\Ddf\DdfReplicationService;
+use App\Website\Ddf\Models\DdfProperty;
+use App\Core\Models\Property;
+use App\Core\Models\Setting;
+use App\Core\Models\User;
+use App\Website\Ddf\Services\DdfAuthenticationService;
+use App\Website\Ddf\Services\DdfConfigService;
+use App\Website\Ddf\Services\DdfLeadService;
+use App\Website\Ddf\Services\DdfReadinessService;
+use App\Website\Ddf\Services\DdfReconciliationService;
+use App\Website\Ddf\Services\DdfReplicationService;
 use Exception;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;

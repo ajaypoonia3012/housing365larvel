@@ -81,7 +81,7 @@
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input id="map-search-input"
                    type="text"
-                   value="{{ request('q') ?? request('city') }}"
+                   value="{{ \App\Core\Support\SqlSafe::stringInput(request('q'), 120) ?? \App\Core\Support\SqlSafe::stringInput(request('city'), 100) }}"
                    oninput="applyClientFilters()"
                    placeholder="City, neighbourhood, address or postal code"
                    aria-label="City, neighbourhood, address or postal code"
@@ -92,12 +92,17 @@
         <div class="relative min-w-[140px] flex-1 lg:flex-none rounded-xl border border-slate-200 bg-white px-3 py-1.5 hover:border-slate-300 transition">
             <label for="map-rent-select" class="block text-[10px] font-semibold text-slate-400 leading-tight">Monthly rent</label>
             <select id="map-rent-select" onchange="applyClientFilters()" class="w-full bg-transparent text-xs font-extrabold text-brand-navy focus:outline-none cursor-pointer">
+                @php
+                    $mapMaxPrice = \App\Core\Support\SqlSafe::stringInput(request('max_price'), 20);
+                    $mapBedrooms = \App\Core\Support\SqlSafe::stringInput(request('bedrooms'), 10);
+                    $mapType = \App\Core\Support\SqlSafe::stringInput(request('property_type'), 80);
+                @endphp
                 <option value="">Any</option>
-                <option value="2000" {{ request('max_price') == '2000' ? 'selected' : '' }}>Up to $2,000</option>
-                <option value="2500" {{ request('max_price') == '2500' ? 'selected' : '' }}>Up to $2,500</option>
-                <option value="3000" {{ request('max_price') == '3000' ? 'selected' : '' }}>Up to $3,000</option>
-                <option value="4000" {{ request('max_price') == '4000' ? 'selected' : '' }}>Up to $4,000</option>
-                <option value="5000" {{ request('max_price') == '5000' ? 'selected' : '' }}>Up to $5,000</option>
+                <option value="2000" {{ $mapMaxPrice === '2000' ? 'selected' : '' }}>Up to $2,000</option>
+                <option value="2500" {{ $mapMaxPrice === '2500' ? 'selected' : '' }}>Up to $2,500</option>
+                <option value="3000" {{ $mapMaxPrice === '3000' ? 'selected' : '' }}>Up to $3,000</option>
+                <option value="4000" {{ $mapMaxPrice === '4000' ? 'selected' : '' }}>Up to $4,000</option>
+                <option value="5000" {{ $mapMaxPrice === '5000' ? 'selected' : '' }}>Up to $5,000</option>
             </select>
         </div>
 
@@ -106,10 +111,10 @@
             <label for="map-beds-select" class="block text-[10px] font-semibold text-slate-400 leading-tight">Beds / baths</label>
             <select id="map-beds-select" onchange="applyClientFilters()" class="w-full bg-transparent text-xs font-extrabold text-brand-navy focus:outline-none cursor-pointer">
                 <option value="">Any</option>
-                <option value="1" {{ request('bedrooms') == '1' ? 'selected' : '' }}>1+ Bed</option>
-                <option value="2" {{ request('bedrooms') == '2' ? 'selected' : '' }}>2+ Beds</option>
-                <option value="3" {{ request('bedrooms') == '3' ? 'selected' : '' }}>3+ Beds</option>
-                <option value="4" {{ request('bedrooms') == '4' ? 'selected' : '' }}>4+ Beds</option>
+                <option value="1" {{ $mapBedrooms === '1' ? 'selected' : '' }}>1+ Bed</option>
+                <option value="2" {{ $mapBedrooms === '2' ? 'selected' : '' }}>2+ Beds</option>
+                <option value="3" {{ $mapBedrooms === '3' ? 'selected' : '' }}>3+ Beds</option>
+                <option value="4" {{ $mapBedrooms === '4' ? 'selected' : '' }}>4+ Beds</option>
             </select>
         </div>
 
@@ -119,7 +124,7 @@
             <select id="map-type-select" onchange="syncTypeFromSelect(this.value)" class="w-full bg-transparent text-xs font-extrabold text-brand-navy focus:outline-none cursor-pointer">
                 <option value="">Any</option>
                 @foreach($types as $t)
-                    <option value="{{ $t }}" {{ request('property_type') == $t ? 'selected' : '' }}>{{ $t }}</option>
+                    <option value="{{ $t }}" {{ $mapType === $t ? 'selected' : '' }}>{{ $t }}</option>
                 @endforeach
             </select>
         </div>
@@ -384,7 +389,7 @@ const CITY_CENTROIDS = {
 let rentalMap = null;
 let clusterGroup = null;
 const markerRegistry = {};
-let activeTypeFilter = @json(request('property_type', ''));
+let activeTypeFilter = @json(\App\Core\Support\SqlSafe::stringInput(request('property_type'), 80) ?? '');
 let boundsFilterActive = false;
 let activeBounds = null;
 let drawnPolygonLatLngs = null;

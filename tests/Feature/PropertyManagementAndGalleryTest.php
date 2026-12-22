@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Property;
-use App\Models\User;
+use App\Core\Models\Property;
+use App\Core\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;

@@ -42,11 +42,34 @@ return [
         'max_tokens' => (int) env('ANTHROPIC_MAX_TOKENS', 4000),
     ],
 
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'text_model' => env('GEMINI_TEXT_MODEL', 'gemini-4-hydrogen'),
+        'image_model' => env('GEMINI_IMAGE_MODEL', 'gemini-nano-banana-3'),
+        'api_version' => env('GEMINI_API_VERSION', 'v1beta'),
+        'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 120),
+        'image_timeout' => (int) env('GEMINI_IMAGE_TIMEOUT', 300),
+    ],
+
     'linkedin' => [
         'client_id' => env('LINKEDIN_CLIENT_ID'),
         'client_secret' => env('LINKEDIN_CLIENT_SECRET'),
         'organization_id' => env('LINKEDIN_ORGANIZATION_ID'),
         'access_token' => env('LINKEDIN_ACCESS_TOKEN'),
+        'api_version' => env('LINKEDIN_API_VERSION', '202601'),
+    ],
+
+    'stripe' => [
+        'key' => env('STRIPE_KEY'),
+        'secret' => env('STRIPE_SECRET'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'currency' => env('STRIPE_CURRENCY', 'usd'),
+    ],
+
+    'esign' => [
+        'driver' => env('CRM_ESIGN_DRIVER', 'native'), // native (built-in Housing365 E-Sign, zero third-party fees)
+        'webhook_secret' => env('CRM_ESIGN_WEBHOOK_SECRET'),
     ],
 
 

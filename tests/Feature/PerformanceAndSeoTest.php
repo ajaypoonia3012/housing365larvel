@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Cms\Models\JobPosting;
+use App\Website\Services\LocationCatalog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -66,17 +68,123 @@ class PerformanceAndSeoTest extends TestCase
         $this->assertStringContainsString('<loc>' . htmlspecialchars(route('services'), ENT_XML1, 'UTF-8') . '</loc>', $content);
         $this->assertStringContainsString('<loc>' . htmlspecialchars(route('locations'), ENT_XML1, 'UTF-8') . '</loc>', $content);
 
+        // US programmatic SEO state and city routes included
+        $firstState = LocationCatalog::getStates()[0] ?? null;
+        if ($firstState && ! empty($firstState['slug'])) {
+            $this->assertStringContainsString('<loc>' . htmlspecialchars(route('us.state', $firstState['slug']), ENT_XML1, 'UTF-8') . '</loc>', $content);
+        }
+        $firstCity = LocationCatalog::getCities()[0] ?? null;
+        if ($firstCity && ! empty($firstCity['stateSlug']) && ! empty($firstCity['slug'])) {
+            $this->assertStringContainsString('<loc>' . htmlspecialchars(route('us.city', ['state' => $firstCity['stateSlug'], 'city' => $firstCity['slug']]), ENT_XML1, 'UTF-8') . '</loc>', $content);
+        }
+
         // Gated/Admin interfaces must NOT be indexed
         $this->assertStringNotContainsString('/admin', $content);
         $this->assertStringNotContainsString('/property-discovery', $content);
     }
 
-    public function test_robots_txt_has_sitemap_and_disallows(): void
+    public function test_sitemap_xml_includes_only_published_non_expired_career_vacancies(): void
     {
-        $robotsContent = file_get_contents(public_path('robots.txt'));
+        JobPosting::create([
+            'title' => 'Senior Leasing Specialist',
+            'slug' => 'senior-leasing-specialist',
+            'department' => 'Leasing & Property Management',
+            'location' => 'Toronto, ON',
+            'employment_type' => 'Full-Time',
+            'summary' => 'Open role.',
+            'description' => 'Open role details.',
+            'is_published' => true,
+            'deadline_at' => now()->addWeeks(2),
+        ]);
 
-        $this->assertStringContainsString('Sitemap: https://housing365.ca/sitemap.xml', $robotsContent);
+        JobPosting::create([
+            'title' => 'Draft Hidden Role',
+            'slug' => 'draft-hidden-role',
+            'department' => 'Operations',
+            'location' => 'Toronto, ON',
+            'employment_type' => 'Full-Time',
+            'summary' => 'Draft role.',
+            'description' => 'Draft role details.',
+            'is_published' => false,
+        ]);
+
+        JobPosting::create([
+            'title' => 'Expired Closed Role',
+            'slug' => 'expired-closed-role',
+            'department' => 'Operations',
+            'location' => 'Toronto, ON',
+            'employment_type' => 'Full-Time',
+            'summary' => 'Expired role.',
+            'description' => 'Expired role details.',
+            'is_published' => true,
+            'deadline_at' => now()->subDay(),
+        ]);
+
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertStatus(200);
+        $content = $response->getContent();
+
+        $this->assertStringContainsString('<loc>' . htmlspecialchars(route('careers.show', 'senior-leasing-specialist'), ENT_XML1, 'UTF-8') . '</loc>', $content);
+        $this->assertStringNotContainsString('draft-hidden-role', $content);
+        $this->assertStringNotContainsString('expired-closed-role', $content);
+    }
+
+    public function test_html_sitemap_page_renders_public_navigation_without_private_leaks(): void
+    {
+        JobPosting::create([
+            'title' => 'Leasing Operations Lead',
+            'slug' => 'leasing-operations-lead',
+            'department' => 'Leasing & Property Management',
+            'location' => 'Toronto, ON',
+            'employment_type' => 'Full-Time',
+            'summary' => 'Open role.',
+            'description' => 'Open role details.',
+            'is_published' => true,
+        ]);
+
+        $response = $this->get('/sitemap');
+
+        $response->assertStatus(200);
+        $content = $response->getContent();
+
+        $this->assertStringContainsString('Housing365 Website Sitemap', $content);
+        $this->assertStringContainsString(route('properties.index'), $content);
+        $this->assertStringContainsString(route('careers.show', 'leasing-operations-lead'), $content);
+        $this->assertStringContainsString(route('sitemap'), $content);
+        $this->assertStringNotContainsString('/crm/', $content);
+        $this->assertStringNotContainsString('/portal/', $content);
+    }
+
+    public function test_robots_txt_has_dynamic_sitemap_and_disallows_private_subdomains(): void
+    {
+        $response = $this->get('/robots.txt');
+        $response->assertStatus(200);
+        $this->assertStringContainsString('text/plain', (string) $response->headers->get('Content-Type'));
+
+        $robotsContent = $response->getContent();
         $this->assertStringContainsString('Disallow: /admin/', $robotsContent);
+        $this->assertStringContainsString('Disallow: /crm/', $robotsContent);
+        $this->assertStringContainsString('Disallow: /portal/', $robotsContent);
         $this->assertStringContainsString('Disallow: /property-discovery/', $robotsContent);
+        $this->assertStringContainsString('Sitemap: ' . url('/sitemap.xml'), $robotsContent);
+
+        // When subdomain split is configured, custom website domain is emitted on website host
+        // and private subdomains (crm, portal, cms) are completely blocked with Disallow: /
+        config()->set('domains.website', 'housing365.ca');
+        config()->set('domains.crm', 'crm.housing365.ca');
+        config()->set('domains.portal', 'portal.housing365.ca');
+        config()->set('domains.cms', 'cms.housing365.ca');
+        config()->set('app.url', 'https://housing365.ca');
+
+        $websiteRobots = $this->get('https://housing365.ca/robots.txt');
+        $websiteRobots->assertStatus(200);
+        $this->assertStringContainsString('Sitemap: https://housing365.ca/sitemap.xml', $websiteRobots->getContent());
+
+        foreach (['crm.housing365.ca', 'portal.housing365.ca', 'cms.housing365.ca'] as $privateHost) {
+            $privateRobots = $this->get("https://{$privateHost}/robots.txt");
+            $privateRobots->assertStatus(200);
+            $this->assertSame("User-agent: *\nDisallow: /\n", $privateRobots->getContent());
+        }
     }
 }

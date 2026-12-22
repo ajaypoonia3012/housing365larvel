@@ -2,13 +2,13 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Models\Ddf\DdfProperty;
-use App\Models\Ddf\DdfSyncRun;
-use App\Models\Setting;
-use App\Models\User;
-use App\Services\Ddf\DdfAuthenticationService;
-use App\Services\Ddf\DdfConfigService;
-use App\Services\Ddf\DdfReconciliationService;
+use App\Website\Ddf\Models\DdfProperty;
+use App\Website\Ddf\Models\DdfSyncRun;
+use App\Core\Models\Setting;
+use App\Core\Models\User;
+use App\Website\Ddf\Services\DdfAuthenticationService;
+use App\Website\Ddf\Services\DdfConfigService;
+use App\Website\Ddf\Services\DdfReconciliationService;
 use Exception;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
@@ -240,8 +240,8 @@ class DdfManagementTest extends TestCase
 
     public function test_operational_status_is_never_shown_as_operational_when_gates_are_blocked(): void
     {
-        /** @var \App\Services\Ddf\DdfReadinessService $readinessService */
-        $readinessService = app(\App\Services\Ddf\DdfReadinessService::class);
+        /** @var \App\Website\Ddf\Services\DdfReadinessService $readinessService */
+        $readinessService = app(\App\Website\Ddf\Services\DdfReadinessService::class);
 
         // Even if master switch is toggled ON, missing credentials and agreement must block operational readiness
         Setting::set('ddf_enabled', '1', 'ddf_settings', 'boolean');
@@ -257,8 +257,8 @@ class DdfManagementTest extends TestCase
 
     public function test_feed_sync_status_displays_never_executed_when_only_audit_actions_exist(): void
     {
-        /** @var \App\Services\Ddf\DdfReadinessService $readinessService */
-        $readinessService = app(\App\Services\Ddf\DdfReadinessService::class);
+        /** @var \App\Website\Ddf\Services\DdfReadinessService $readinessService */
+        $readinessService = app(\App\Website\Ddf\Services\DdfReadinessService::class);
 
         // Record only an admin audit action
         $this->configService->logAdminAction('settings_updated', ['test' => true]);
@@ -274,8 +274,8 @@ class DdfManagementTest extends TestCase
 
     public function test_production_activation_requires_verified_crea_approval_record(): void
     {
-        /** @var \App\Services\Ddf\DdfReadinessService $readinessService */
-        $readinessService = app(\App\Services\Ddf\DdfReadinessService::class);
+        /** @var \App\Website\Ddf\Services\DdfReadinessService $readinessService */
+        $readinessService = app(\App\Website\Ddf\Services\DdfReadinessService::class);
 
         Setting::set('ddf_environment', DdfConfigService::ENV_PRODUCTION, 'ddf_settings', 'text');
         Setting::set('ddf_agreement_confirmed', '1', 'ddf_settings', 'boolean');
@@ -299,7 +299,7 @@ class DdfManagementTest extends TestCase
 
     public function test_stalled_lock_recovery_blocks_active_jobs_and_requires_reason(): void
     {
-        $auditPage = new \App\Filament\Pages\DdfAuditLogPage();
+        $auditPage = new \App\Cms\Filament\Pages\DdfAuditLogPage();
 
         // Simulate an active job started 2 minutes ago
         $activeRun = DdfSyncRun::create([

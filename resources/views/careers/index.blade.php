@@ -67,7 +67,7 @@
                     <input 
                         type="text" 
                         name="q" 
-                        value="{{ request('q') }}" 
+                        value="{{ \App\Core\Support\SqlSafe::stringInput($searchQuery ?? request('q'), 120) }}" 
                         placeholder="Search by job title, location, or keywords..."
                         class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan"
                     >
@@ -81,7 +81,7 @@
                     >
                         <option value="">All Departments</option>
                         @foreach($departments as $dept)
-                            <option value="{{ $dept }}" {{ request('department') === $dept ? 'selected' : '' }}>
+                            <option value="{{ $dept }}" {{ \App\Core\Support\SqlSafe::stringInput($selectedDepartment ?? request('department'), 100) === $dept ? 'selected' : '' }}>
                                 {{ $dept }}
                             </option>
                         @endforeach
@@ -96,7 +96,7 @@
                     >
                         <option value="">All Types</option>
                         @foreach($employmentTypes as $type)
-                            <option value="{{ $type }}" {{ request('type') === $type ? 'selected' : '' }}>
+                            <option value="{{ $type }}" {{ \App\Core\Support\SqlSafe::stringInput($selectedType ?? request('type'), 80) === $type ? 'selected' : '' }}>
                                 {{ $type }}
                             </option>
                         @endforeach
@@ -271,7 +271,7 @@
                 <div class="w-12 h-12 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xl mb-6">
                     <i class="fa-solid fa-chart-line"></i>
                 </div>
-                <h3 class="font-heading text-lg font-bold text-brand-navy mb-2">High-Velocity Growth</h3>
+                <h3 class="font-heading text-lg font-bold text-brand-navy mb-2">Fast-Paced Growth</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
                     Operate across Canada and expanding U.S. metropolitan markets with real upward mobility and executive mentorship.
                 </p>

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Property;
-use App\Models\Service;
+use App\Core\Models\Property;
+use App\Cms\Models\Service;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Resources\Properties\Pages\ListProperties;
-use App\Models\Property;
-use App\Models\User;
-use App\Services\PropertyCsvImporter;
+use App\Cms\Filament\Resources\Properties\Pages\ListProperties;
+use App\Core\Models\Property;
+use App\Core\Models\User;
+use App\Cms\Services\PropertyCsvImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;

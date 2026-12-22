@@ -62,27 +62,44 @@
     <div class="mx-auto w-full max-w-[1720px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             
+            @php
+                $contactPhoneDisplay = filled($settings['contact_phone'] ?? null) ? $settings['contact_phone'] : '+14178043904';
+                $contactPhoneHref = \App\Core\Models\Setting::telHref($contactPhoneDisplay);
+                $whatsappDisplay = filled($settings['whatsapp_number'] ?? null) ? $settings['whatsapp_number'] : $contactPhoneDisplay;
+                $whatsappDigits = \App\Core\Models\Setting::whatsappDigits($whatsappDisplay, $contactPhoneDisplay);
+                $whatsappActive = filter_var($settings['whatsapp_enabled'] ?? '1', FILTER_VALIDATE_BOOLEAN);
+                $officeAddressDisplay = filled($settings['office_address'] ?? null) ? $settings['office_address'] : '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada';
+                $contactEmailDisplay = filled($settings['contact_email'] ?? null) ? $settings['contact_email'] : 'contact@housing365.ca';
+            @endphp
             <!-- Left Info Column -->
             <div class="lg:col-span-4 space-y-6">
-                <!-- Phone -->
+                <!-- Phone & WhatsApp -->
                 <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm transition hover:shadow-md">
                     <div class="size-12 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-xl mb-4">
                         <i class="fa-solid fa-phone"></i>
                     </div>
-                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Direct Phone Support</h3>
+                    <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Direct Phone &amp; WhatsApp Support</h3>
                     <p class="text-xs text-slate-500 mb-4 leading-relaxed">
                         Monday – Friday: 8:00 AM – 8:00 PM EST<br>
                         Saturday – Sunday: 9:00 AM – 5:00 PM EST
                     </p>
                     <div class="space-y-2.5">
-                        <a href="tel:{{ $settings['contact_phone'] ?? '+16473356449' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2 transition">
+                        <a href="tel:{{ $contactPhoneHref }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2 transition">
                             <i class="fa-solid fa-phone text-xs"></i>
-                            <span>{{ $settings['contact_phone'] ?? '+1 (647) 335-6449' }}</span>
+                            <span>{{ $contactPhoneDisplay }}</span>
                         </a>
-                        <a href="tel:{{ $settings['contact_phone_alt'] ?? '+16474704513' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2 transition">
+                        @if(!empty($settings['contact_phone_alt']))
+                        <a href="tel:{{ \App\Core\Models\Setting::telHref($settings['contact_phone_alt']) }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2 transition">
                             <i class="fa-solid fa-phone text-xs"></i>
-                            <span>{{ $settings['contact_phone_alt'] ?? '+1 (647) 470-4513' }}</span>
+                            <span>{{ $settings['contact_phone_alt'] }}</span>
                         </a>
+                        @endif
+                        @if($whatsappActive)
+                        <a href="https://wa.me/{{ $whatsappDigits }}" target="_blank" rel="noopener noreferrer" class="text-[#128C7E] font-bold text-sm hover:underline flex items-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i>
+                            <span>WhatsApp: {{ $whatsappDisplay }}</span>
+                        </a>
+                        @endif
                     </div>
                 </div>
 
@@ -93,9 +110,9 @@
                     </div>
                     <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Email Advisory</h3>
                     <p class="text-xs text-slate-500 mb-4">We reply to all leasing and management inquiries within 2 hours during active business hours.</p>
-                    <a href="mailto:{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2">
+                    <a href="mailto:{{ $contactEmailDisplay }}" class="text-brand-cyan font-bold text-sm hover:underline flex items-center gap-2">
                         <i class="fa-solid fa-envelope text-xs"></i>
-                        <span>{{ $settings['contact_email'] ?? 'contact@housing365.ca' }}</span>
+                        <span>{{ $contactEmailDisplay }}</span>
                     </a>
                 </div>
 
@@ -106,7 +123,7 @@
                     </div>
                     <h3 class="font-heading font-bold text-lg text-brand-navy mb-1">Head Office</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        {{ $settings['office_address'] ?? '1108 - 250 Consumers Road, North York, ON M2J 4V6, Canada' }}
+                        {{ $officeAddressDisplay }}
                     </p>
                     <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500">
                         Conveniently located near Don Mills Subway &amp; Highway 401/404.
@@ -171,7 +188,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Phone Number</label>
-                                <input type="tel" name="phone" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition" placeholder="+1 (647) 000-0000">
+                                <input type="tel" name="phone" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition" placeholder="+1 417-000-0000">
                             </div>
 
                             <div>
@@ -296,7 +313,7 @@
                     <span>How do I submit an emergency maintenance request after hours?</span>
                 </h3>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed pl-9">
-                    Current residents should call our 24/7 emergency dispatch line directly at +1 (647) 335-6449 or submit an urgent maintenance ticket through the resident portal. For life-threatening emergencies or gas leaks, please contact 911 or your local utility emergency line immediately.
+                    Current residents should call our 24/7 emergency dispatch line directly at <a href="tel:{{ $contactPhoneHref }}" class="font-semibold text-brand-cyan hover:underline">{{ $contactPhoneDisplay }}</a> or submit an urgent maintenance ticket through the resident portal. For life-threatening emergencies or gas leaks, please contact 911 or your local utility emergency line immediately.
                 </p>
             </div>
 
@@ -336,7 +353,7 @@
                     <span>Where should official tenancy notices or legal documents be served?</span>
                 </h3>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed pl-9">
-                    Formal legal correspondence and tenancy notices should be delivered to our corporate headquarters at 100 Sheppard Ave E, Suite 800, North York, ON M2N 6N5, or emailed directly to compliance@housing365.com with confirmation receipt requested.
+                    Formal legal correspondence and tenancy notices should be delivered to our corporate headquarters at {{ $officeAddressDisplay }}, or emailed directly to {{ $contactEmailDisplay }} with confirmation receipt requested.
                 </p>
             </div>
         </div>

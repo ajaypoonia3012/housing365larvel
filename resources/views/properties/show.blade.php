@@ -468,10 +468,52 @@
                             Submit Inquiry & Book Tour
                         </button>
 
+                        <a href="{{ route('properties.apply', $property->slug) }}" class="w-full py-3 px-4 rounded-xl border border-brand-navy/20 bg-slate-50 hover:bg-brand-navy hover:text-white text-brand-navy font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <span>Submit Formal Rental Application</span>
+                        </a>
+
                         <p class="text-[11px] text-center text-slate-400 mt-3 flex items-center justify-center gap-1">
                             <i class="fa-solid fa-lock text-[10px]"></i> Your information is private & encrypted.
                         </p>
                     </form>
+
+                    <!-- Ask Housing365 AI Property Concierge -->
+                    <div class="mt-6 pt-6 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-navy flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-brand-cyan"></i>
+                                Ask Housing365 AI
+                            </span>
+                            <span class="text-[10px] font-semibold text-slate-400">Instant Listing Q&amp;A</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mb-2.5">
+                            @foreach([
+                                'Are utilities & parking included?',
+                                'When is it available & lease term?',
+                                'How do I apply?',
+                            ] as $chip)
+                                <button type="button"
+                                        onclick="askPropertyAiPrompt(@js($chip))"
+                                        class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 hover:bg-brand-cyan/10 hover:text-brand-navy text-slate-600 transition">
+                                    {{ $chip }}
+                                </button>
+                            @endforeach
+                        </div>
+                        <form onsubmit="submitPropertyAiQuestion(event)" class="flex gap-2">
+                            <input id="propertyAiQuestion"
+                                   type="text"
+                                   maxlength="400"
+                                   placeholder="Ask about utilities, laundry, parking..."
+                                   class="flex-1 bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan">
+                            <button id="propertyAiSubmit"
+                                    type="submit"
+                                    class="px-3.5 py-2 rounded-xl bg-brand-navy hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition">
+                                Ask
+                            </button>
+                        </form>
+                        <div id="propertyAiAnswerBox" class="hidden mt-3 p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 leading-relaxed whitespace-pre-line"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -913,6 +955,61 @@ async function handleTourSubmit(e) {
         submitBtn.disabled = false;
         spinnerText.innerText = 'Confirm & Schedule Tour';
         spinner.classList.add('hidden');
+    }
+}
+
+let propertyAiInteractionId = null;
+
+function askPropertyAiPrompt(promptText) {
+    const input = document.getElementById('propertyAiQuestion');
+    if (!input) return;
+    input.value = promptText;
+    submitPropertyAiQuestion();
+}
+
+async function submitPropertyAiQuestion(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('propertyAiQuestion');
+    const btn = document.getElementById('propertyAiSubmit');
+    const box = document.getElementById('propertyAiAnswerBox');
+    if (!input || !btn || !box) return;
+
+    const question = input.value.trim();
+    if (question.length < 3) return;
+
+    btn.disabled = true;
+    btn.innerText = '...';
+    box.classList.remove('hidden');
+    box.innerText = 'Checking property details...';
+
+    try {
+        const res = await fetch('{{ route("properties.ask-ai", $property->slug) }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                question: question,
+                previous_interaction_id: propertyAiInteractionId
+            })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+            box.innerText = data.answer;
+            if (data.interaction_id) {
+                propertyAiInteractionId = data.interaction_id;
+            }
+        } else {
+            box.innerText = data.message || 'Unable to answer right now. Please use the inquiry form above.';
+        }
+    } catch (err) {
+        box.innerText = 'Unable to connect right now. Please submit the inquiry form above.';
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'Ask';
     }
 }
 </script>

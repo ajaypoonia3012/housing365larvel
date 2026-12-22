@@ -189,7 +189,7 @@
                 <div class="size-14 rounded-2xl bg-brand-cyan/10 text-brand-cyan flex items-center justify-center text-2xl mb-6">
                     <i class="fa-solid fa-network-wired"></i>
                 </div>
-                <h3 class="font-display text-xl text-brand-navy font-bold mb-2">High-Velocity Syndication</h3>
+                <h3 class="font-display text-xl text-brand-navy font-bold mb-2">Broad Portal Syndication</h3>
                 <p class="text-sm text-slate-600 leading-relaxed">
                     Direct automated push distribution to 40+ leading rental channels (Zillow, Realtor.com, Trulia, HotPads, MLS), capturing incoming corporate relocations and qualified residents.
                 </p>

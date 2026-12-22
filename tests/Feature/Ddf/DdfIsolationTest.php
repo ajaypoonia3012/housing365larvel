@@ -2,9 +2,9 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Models\Ddf\DdfProperty;
-use App\Models\Property;
-use App\Services\Ddf\DdfPropertySyncService;
+use App\Website\Ddf\Models\DdfProperty;
+use App\Core\Models\Property;
+use App\Website\Ddf\Services\DdfPropertySyncService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Tests\TestCase;

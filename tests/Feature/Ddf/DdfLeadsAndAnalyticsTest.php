@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Ddf;
 
-use App\Models\Ddf\DdfAnalyticsEvent;
-use App\Models\Ddf\DdfLead;
-use App\Models\Ddf\DdfProperty;
-use App\Services\Ddf\DdfAnalyticsService;
-use App\Services\Ddf\DdfLeadService;
+use App\Website\Ddf\Models\DdfAnalyticsEvent;
+use App\Website\Ddf\Models\DdfLead;
+use App\Website\Ddf\Models\DdfProperty;
+use App\Website\Ddf\Services\DdfAnalyticsService;
+use App\Website\Ddf\Services\DdfLeadService;
 use Exception;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;

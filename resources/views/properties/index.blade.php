@@ -62,7 +62,7 @@
                     <select id="filter-city" name="city" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                         <option value="">All Cities</option>
                         @foreach($cities as $c)
-                            <option value="{{ $c }}" {{ request('city') == $c ? 'selected' : '' }}>{{ $c }}</option>
+                            <option value="{{ $c }}" {{ \App\Core\Support\SqlSafe::stringInput(request('city'), 100) === $c ? 'selected' : '' }}>{{ $c }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -73,7 +73,7 @@
                     <select id="filter-property-type" name="property_type" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                         <option value="">All Types</option>
                         @foreach($types as $t)
-                            <option value="{{ $t }}" {{ request('property_type') == $t ? 'selected' : '' }}>{{ $t }}</option>
+                            <option value="{{ $t }}" {{ \App\Core\Support\SqlSafe::stringInput(request('property_type'), 80) === $t ? 'selected' : '' }}>{{ $t }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -83,16 +83,16 @@
                     <label for="filter-bedrooms" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Bedrooms</label>
                     <select id="filter-bedrooms" name="bedrooms" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                         <option value="">Any Bedrooms</option>
-                        <option value="1" {{ request('bedrooms') == '1' ? 'selected' : '' }}>1+ Bedroom</option>
-                        <option value="2" {{ request('bedrooms') == '2' ? 'selected' : '' }}>2+ Bedrooms</option>
-                        <option value="3" {{ request('bedrooms') == '3' ? 'selected' : '' }}>3+ Bedrooms</option>
+                        <option value="1" {{ \App\Core\Support\SqlSafe::stringInput(request('bedrooms'), 10) === '1' ? 'selected' : '' }}>1+ Bedroom</option>
+                        <option value="2" {{ \App\Core\Support\SqlSafe::stringInput(request('bedrooms'), 10) === '2' ? 'selected' : '' }}>2+ Bedrooms</option>
+                        <option value="3" {{ \App\Core\Support\SqlSafe::stringInput(request('bedrooms'), 10) === '3' ? 'selected' : '' }}>3+ Bedrooms</option>
                     </select>
                 </div>
 
                 <!-- Max Price -->
                 <div>
                     <label for="filter-max-price" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Max Rent</label>
-                    <input id="filter-max-price" type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max Monthly Rent" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
+                    <input id="filter-max-price" type="number" name="max_price" value="{{ \App\Core\Support\SqlSafe::stringInput(request('max_price'), 20) }}" placeholder="Max Monthly Rent" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan transition">
                 </div>
 
                 <!-- Action Buttons -->
@@ -111,26 +111,33 @@
         <div class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-semibold text-slate-500">
             <div class="flex flex-wrap items-center gap-2.5">
                 <span>Showing <strong class="text-brand-navy" id="visible-suite-count">{{ $properties->total() }}</strong> verified available suites</span>
-                @if(request()->filled('city') || request()->filled('property_type') || request()->filled('bedrooms') || request()->filled('max_price'))
+                @php
+                    $activeCity = \App\Core\Support\SqlSafe::stringInput(request('city'), 100);
+                    $activeType = \App\Core\Support\SqlSafe::stringInput(request('property_type'), 80);
+                    $activeBedrooms = \App\Core\Support\SqlSafe::stringInput(request('bedrooms'), 10);
+                    $rawMaxPrice = request('max_price');
+                    $activeMaxPrice = (is_scalar($rawMaxPrice) && is_numeric($rawMaxPrice) && (float) $rawMaxPrice >= 0) ? (float) $rawMaxPrice : null;
+                @endphp
+                @if($activeCity || $activeType || $activeBedrooms || $activeMaxPrice !== null)
                     <span class="text-slate-300">|</span>
-                    @if(request()->filled('city'))
+                    @if($activeCity)
                         <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
-                            <i class="fa-solid fa-location-dot text-[10px]"></i> {{ request('city') }}
+                            <i class="fa-solid fa-location-dot text-[10px]"></i> {{ $activeCity }}
                         </span>
                     @endif
-                    @if(request()->filled('property_type'))
+                    @if($activeType)
                         <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
-                            {{ request('property_type') }}
+                            {{ $activeType }}
                         </span>
                     @endif
-                    @if(request()->filled('bedrooms'))
+                    @if($activeBedrooms)
                         <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
-                            {{ request('bedrooms') }}+ Beds
+                            {{ $activeBedrooms }}+ Beds
                         </span>
                     @endif
-                    @if(request()->filled('max_price'))
+                    @if($activeMaxPrice !== null)
                         <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-brand-cyan">
-                            Up to ${{ number_format((float) request('max_price'), 0) }}
+                            Up to ${{ number_format($activeMaxPrice, 0) }}
                         </span>
                     @endif
                 @endif

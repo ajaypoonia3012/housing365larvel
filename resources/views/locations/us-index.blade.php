@@ -76,7 +76,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach($states as $state)
             @php
-                $stateCities = \App\Services\LocationCatalog::getCities($state['slug']);
+                $stateCities = \App\Website\Services\LocationCatalog::getCities($state['slug']);
             @endphp
             <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
                 <div class="h-52 bg-slate-900 relative overflow-hidden">
